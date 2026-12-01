@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: KIN-1.1
+title: Coordinate frames and transforms
+ka: KIN
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can represent robot and sensor poses in different coordinate frames and compute, compose and
+  invert rigid-body transforms between them.
+evidenced_by: Worked problems and a program that transforms sensor data between frames correctly.
+concepts: [transforms]
+reference_implementation: [tf2]
+example_assessment: Transform a camera detection into the map frame and verify it against a measured position.

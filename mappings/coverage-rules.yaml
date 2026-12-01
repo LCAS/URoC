@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema/coverage-rules.schema.json
+# Thresholds for stage 2 (community recognition). Illustrative values until
+# the steering group agrees them; changes need a steering group decision.
+status: illustrative, not yet agreed
+community_recognition:
+  min_core_assessed_share: 0.7
+  required_knowledge_areas: [SYS, SWE, AIE, SIM]

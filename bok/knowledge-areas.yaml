@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../schema/knowledge-areas.schema.json
+# Registry of Knowledge Areas, in display order. Adding or removing a
+# Knowledge Area is a steering group decision (see GOVERNANCE.md).
+knowledge_areas:
+  # Industry-gap Knowledge Areas: the distinctive part of URoC
+  - code: SYS
+    name: Systems thinking and architecture
+    group: industry-gap
+    tier: core
+    summary: >
+      Requirements and operational context; trade-offs across mechanical, electrical, software and human
+      factors; architecture, interfaces and contracts; hazard analysis and safety cases; verification and
+      validation; integration and field trials.
+    maintainers: []
+  - code: SWE
+    name: Professional robotics software development
+    group: industry-gap
+    tier: core
+    summary: >
+      Version control and review, build systems and packaging, reproducible environments, testing robot
+      software, continuous integration, observability and debugging of distributed systems, production-quality
+      code in a codebase the student did not write.
+    maintainers: []
+  - code: AIE
+    name: AI-assisted engineering
+    group: industry-gap
+    tier: core
+    summary: >
+      Competent and critical use of AI coding assistants: specification-first development, decomposition and
+      context management, verification of generated code, security and provenance, knowing when not to
+      delegate, and accountability for every commit.
+    maintainers: []
+  - code: SIM
+    name: Simulation and digital twins
+    group: industry-gap
+    tier: core
+    summary: >
+      Physics simulation and the limits of sensor models, the sim-to-real gap, scenario-based and regression
+      testing in simulation, software- and hardware-in-the-loop testing, and digital twins fed by real system data.
+    maintainers: []
+  - code: OPS
+    name: Deployment, operations and reliability
+    group: industry-gap
+    tier: extended
+    summary: >
+      Field deployment, fleet monitoring and updates, reliability metrics, incident analysis, networking and
+      edge compute.
+    maintainers: []
+  # Classical robotics core, kept lean
+  - code: MATH
+    name: Mathematics for robotics
+    group: classical
+    tier: core
+    summary: Linear algebra, probability, optimisation and numerical methods as used in robotics.
+    maintainers: []
+  - code: KIN
+    name: Kinematics and dynamics
+    group: classical
+    tier: core
+    summary: Transforms and coordinate frames, rigid-body motion, kinematic chains and dynamics.
+    maintainers: []
+  - code: CTRL
+    name: Control
+    group: classical
+    tier: core
+    summary: Feedback control from PID to introductory model predictive control; trajectory tracking.
+    maintainers: []
+  - code: PER
+    name: Perception
+    group: classical
+    tier: core
+    summary: Sensors, computer vision and point clouds.
+    maintainers: []
+  - code: EST
+    name: State estimation
+    group: classical
+    tier: core
+    summary: Filtering, localisation and mapping (SLAM).
+    maintainers: []
+  - code: PLAN
+    name: Planning
+    group: classical
+    tier: core
+    summary: Path and motion planning, navigation frameworks.
+    maintainers: []
+  - code: LRN
+    name: Learning for robotics
+    group: classical
+    tier: core-intro-extended-depth
+    summary: Machine learning, reinforcement learning, foundation and vision-language-action models and their limits.
+    maintainers: []
+  - code: HW
+    name: Hardware and embedded systems
+    group: classical
+    tier: core-intro-extended-depth
+    summary: Embedded systems, actuators, power and mechatronic integration.
+    maintainers: []
+  - code: MAN
+    name: Manipulation
+    group: classical
+    tier: extended
+    summary: Grasping and manipulation.
+    maintainers: []
+  - code: HRI
+    name: Human-robot interaction
+    group: classical
+    tier: extended
+    summary: Interaction design, human factors and user studies.
+    maintainers: []
+  # Cross-cutting
+  - code: PRO
+    name: Professional practice
+    group: cross-cutting
+    tier: core
+    summary: >
+      Ethics, regulation, cyber-security of robots, sustainability, teamwork and communication, threaded through
+      every Knowledge Area.
+    maintainers: []

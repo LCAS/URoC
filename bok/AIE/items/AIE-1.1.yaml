@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: AIE-1.1
+title: Specification-first development with AI assistants
+ka: AIE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can decompose a software task and write a precise specification, constraints and acceptance tests
+  that an AI coding assistant can work against, and manage the context the assistant is given.
+evidenced_by: Task specifications and acceptance tests written before code, with the resulting change and assistant log.
+concepts: [specification, ai-coding-assistants]
+requires: [SWE-1.1]
+reference_implementation: [agentic coding tools with repository instruction files (e.g. AGENTS.md)]
+example_assessment: Write the specification and tests for a ROS 2 node, then have an assistant implement it.

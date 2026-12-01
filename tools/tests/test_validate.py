@@ -1,0 +1,114 @@
+from pathlib import Path
+
+import yaml
+
+from uroc.cli import COMMANDS
+from uroc.generate import generate
+from uroc.model import load_repo
+from uroc.validate import run_all
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def errors(root):
+    return [f for f in run_all(load_repo(root), COMMANDS) if f.level == "error"]
+
+
+def edit_item(root, item_id, **changes):
+    ka = item_id.split("-")[0]
+    path = root / "bok" / ka / "items" / f"{item_id}.yaml"
+    data = yaml.safe_load(path.read_text())
+    data.update(changes)
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    return path
+
+
+def messages(root):
+    return " | ".join(f.message for f in errors(root))
+
+
+def test_repository_is_valid():
+    assert errors(ROOT) == []
+
+
+def test_generated_content_is_current():
+    assert generate(load_repo(ROOT), check=True) == []
+
+
+def test_unknown_prerequisite(repo_copy):
+    edit_item(repo_copy, "SWE-3.2", requires=["SWE-9.9"])
+    assert "unknown item SWE-9.9" in messages(repo_copy)
+
+
+def test_prerequisite_cycle(repo_copy):
+    edit_item(repo_copy, "SWE-1.1", requires=["SWE-3.2"])
+    assert "prerequisite cycle" in messages(repo_copy)
+
+
+def test_file_name_must_match_id(repo_copy):
+    src = repo_copy / "bok/SWE/items/SWE-1.1.yaml"
+    src.rename(src.with_name("SWE-1.9.yaml"))
+    assert "file name must match the id" in messages(repo_copy)
+
+
+def test_unknown_concept(repo_copy):
+    edit_item(repo_copy, "SIM-1.1", concepts=["teleportation"])
+    assert "unknown concept 'teleportation'" in messages(repo_copy)
+
+
+def test_schema_rejects_bad_tier(repo_copy):
+    edit_item(repo_copy, "KIN-1.1", tier="essential")
+    assert "schema: tier" in messages(repo_copy)
+
+
+def test_deprecated_needs_replacement(repo_copy):
+    edit_item(repo_copy, "PRO-1.1", status="deprecated")
+    assert "deprecated items need replaced_by" in messages(repo_copy)
+
+
+def test_crosswalk_unknown_outcome(repo_copy):
+    p = repo_copy / "mappings/crosswalks/bok-ahep4.csv"
+    p.write_text(p.read_text() + "SWE-1.1,C99,primary,made up\n")
+    assert "unknown ahep4 outcome 'C99'" in messages(repo_copy)
+
+
+def test_programme_unknown_item(repo_copy):
+    p = repo_copy / "mappings/programmes/example-university-beng-robotics.yaml"
+    data = yaml.safe_load(p.read_text())
+    data["modules"][0]["covers"]["XYZ-1.1"] = "taught"
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+    assert "unknown item XYZ-1.1" in messages(repo_copy)
+
+
+def test_missing_ka_readme(repo_copy):
+    (repo_copy / "bok/CTRL/README.md").unlink()
+    assert "every Knowledge Area needs a README.md" in messages(repo_copy)
+
+
+def test_unregistered_ka_folder(repo_copy):
+    (repo_copy / "bok/XYZ/items").mkdir(parents=True)
+    assert "not a registered Knowledge Area" in messages(repo_copy)
+
+
+def test_docs_reference_missing_path(repo_copy):
+    p = repo_copy / "AGENTS.md"
+    p.write_text(p.read_text() + "\nSee `bok/NOPE/README.md` and run `make frobnicate` or `uroc dance`.\n")
+    msg = messages(repo_copy)
+    assert "`bok/NOPE/README.md`" in msg
+    assert "make frobnicate" in msg
+    assert "uroc dance" in msg
+
+
+def test_stale_generated_content_detected(repo_copy):
+    edit_item(repo_copy, "SWE-1.1", title="A changed title")
+    stale = generate(load_repo(repo_copy), check=True)
+    assert "bok/SWE/README.md" in stale
+
+
+def test_shared_rules_are_synced(repo_copy):
+    p = repo_copy / "AGENTS.md"
+    p.write_text(p.read_text().replace("Data is the source of truth.", "Data is the single source of truth."))
+    stale = generate(load_repo(repo_copy), check=True)
+    assert "CLAUDE.md" in stale and ".github/copilot-instructions.md" in stale
+    generate(load_repo(repo_copy))
+    assert "single source of truth" in (repo_copy / "CLAUDE.md").read_text()

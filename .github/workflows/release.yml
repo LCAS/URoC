@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches VERSION
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(cat VERSION)"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION ($version). Update VERSION and CITATION.cff first."
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: pip install -e '.[pdf,dev]'
+      - run: npm ci
+      - run: python -m playwright install --with-deps chromium
+      - run: make check PY=python
+      - run: make report PY=python
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/report/*.pdf
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true

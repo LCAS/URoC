@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SWE-2.1
+title: Build, packaging and reproducible environments
+ka: SWE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can structure robot software into packages with declared dependencies, build it with the
+  ecosystem's tools, and provide a reproducible development environment that others can use unchanged.
+evidenced_by: A multi-package workspace that builds from a clean checkout inside a documented container.
+concepts: [build-systems, reproducible-environments]
+requires: [SWE-1.1]
+reference_implementation: [colcon and ament, CMake, Docker dev-containers]
+example_assessment: Package a team's code so that a marker can build and run it from a clean checkout in one command.

@@ -1,0 +1,13 @@
+{
+  "yaml.schemas": {
+    "./schema/item.schema.json": "bok/*/items/*.yaml",
+    "./schema/knowledge-areas.schema.json": "bok/knowledge-areas.yaml",
+    "./schema/concepts.schema.json": "bok/concepts.yaml",
+    "./schema/framework.schema.json": "mappings/frameworks/*.yaml",
+    "./schema/programme.schema.json": "mappings/programmes/*.yaml",
+    "./schema/labs.schema.json": "labs/registry.yaml",
+    "./schema/coverage-rules.schema.json": "mappings/coverage-rules.yaml"
+  },
+  "files.insertFinalNewline": true,
+  "[markdown]": { "editor.wordWrap": "on" }
+}

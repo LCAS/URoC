@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "URoC coverage rules",
+  "description": "mappings/coverage-rules.yaml: thresholds for community recognition (stage 2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["community_recognition"],
+  "properties": {
+    "status": {"type": "string"},
+    "community_recognition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_core_assessed_share"],
+      "properties": {
+        "min_core_assessed_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "required_knowledge_areas": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

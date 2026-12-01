@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SWE-3.2
+title: Testing robot software
+ka: SWE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can design and run unit, integration and system tests for a multi-component robot software
+  system, including regression tests on recorded sensor data, and automate them in continuous integration.
+evidenced_by: A CI pipeline that runs the tests on every change, with a short report on what the tests do and do not cover.
+concepts: [testing, regression-testing, continuous-integration]
+requires: [SWE-2.1]
+reference_implementation: [launch_testing, rosbag2, colcon test, GitHub Actions]
+example_assessment: Add tests and CI to an existing ROS 2 package and show a regression being caught.

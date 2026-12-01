@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../schema/concepts.schema.json
+# Tool-independent concepts. Items list the concepts they are written around;
+# this is what keeps outcomes stable when tools change, and what links items
+# across Knowledge Areas in the generated concept map (bok/concepts.md).
+# Ids are lower-case kebab-case and never change once released.
+concepts:
+  - id: requirements
+    name: Requirements
+    definition: Statements of what a system must do and the constraints it must meet, traceable to stakeholder needs.
+  - id: operational-context
+    name: Operational context
+    definition: The environment, users, conditions and duration in which a robot is expected to operate.
+  - id: architecture
+    name: System architecture
+    definition: Decomposition of a system into components and their relationships, with the rationale for the trade-offs made.
+  - id: interfaces
+    name: Interfaces and contracts
+    definition: Explicit definitions of what components exchange, including data types, timing and quality-of-service guarantees.
+    broader: [architecture]
+  - id: middleware
+    name: Robotics middleware
+    definition: Software layer for communication, discovery and composition of distributed robot components.
+    broader: [architecture]
+  - id: hazard-analysis
+    name: Hazard analysis
+    definition: Systematic identification of hazards, their causes and consequences, and the risk controls that address them.
+  - id: functional-safety
+    name: Functional safety
+    definition: Assurance that safety functions perform correctly in response to inputs and failures, as framed by standards such as IEC 61508.
+    broader: [hazard-analysis]
+  - id: security-by-design
+    name: Security by design
+    definition: Treating threats to confidentiality, integrity and availability as design requirements, including for physical systems.
+  - id: version-control
+    name: Version control
+    definition: Recording, branching and merging changes to code and configuration so that work is traceable and reversible.
+  - id: code-review
+    name: Code review
+    definition: Structured examination of changes by others before they are merged, to find defects and share knowledge.
+  - id: build-systems
+    name: Build systems and packaging
+    definition: Tools and conventions that turn source code into installable, versioned components with declared dependencies.
+  - id: reproducible-environments
+    name: Reproducible environments
+    definition: Environments, such as containers, that give every developer and machine the same tools and dependencies.
+  - id: testing
+    name: Software testing
+    definition: Checking that software behaves as intended at unit, integration and system level.
+  - id: regression-testing
+    name: Regression testing
+    definition: Re-running tests, including on recorded data, to show that changes have not broken existing behaviour.
+    broader: [testing]
+  - id: continuous-integration
+    name: Continuous integration
+    definition: Automatically building and testing every change so problems are found early.
+  - id: observability
+    name: Observability and debugging
+    definition: Logging, diagnostics and recorded data that let engineers understand and debug a running distributed system.
+  - id: specification
+    name: Specification-first development
+    definition: Writing precise task specifications, constraints and acceptance tests before code is produced, by a person or an AI assistant.
+  - id: ai-coding-assistants
+    name: AI coding assistants
+    definition: LLM-based tools that write, edit and run code from natural-language instructions.
+  - id: verification
+    name: Verification of generated work
+    definition: Gathering evidence that code or designs, especially AI-generated ones, are correct, including review and testing.
+    broader: [testing]
+  - id: accountability
+    name: Professional accountability
+    definition: The engineer remains responsible for every change they commit, whatever tools produced it.
+  - id: physics-simulation
+    name: Physics simulation
+    definition: Numerical simulation of robot dynamics, contact and environments for development and testing.
+  - id: sensor-models
+    name: Sensor models
+    definition: Simulated sensors and their noise and failure characteristics, and the limits of those models.
+    broader: [physics-simulation]
+  - id: sim-to-real
+    name: Sim-to-real transfer
+    definition: Moving behaviour from simulation to hardware and explaining the differences that appear.
+  - id: hardware-in-the-loop
+    name: Hardware-in-the-loop testing
+    definition: Testing software against real hardware components in a controlled loop with simulated parts.
+  - id: field-trials
+    name: Field trials
+    definition: Planned, time-boxed operation of a robot in its real environment to gather evidence about performance.
+  - id: reliability-metrics
+    name: Reliability metrics
+    definition: Quantities such as mean distance or time between interventions that characterise how dependably a robot operates.
+  - id: transforms
+    name: Coordinate frames and transforms
+    definition: Representing poses in different frames and converting between them with rigid-body transforms.
+  - id: state-estimation
+    name: State estimation
+    definition: Inferring a robot's state from noisy sensor data and motion models.
+  - id: localisation
+    name: Localisation
+    definition: Estimating a robot's pose relative to a map or reference frame.
+    broader: [state-estimation]
+  - id: path-planning
+    name: Path planning
+    definition: Computing collision-free paths from a start to a goal under constraints.
+  - id: navigation
+    name: Navigation
+    definition: Combining localisation, planning and control so a mobile robot reaches goals in its environment.
+  - id: ethics
+    name: Engineering ethics
+    definition: Reasoned ethical choices informed by professional codes of conduct and the impact of robots on people.

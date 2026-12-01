@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to the Body of Knowledge, by release. Item ids are listed so that programmes can see what affects their mappings. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Added
+- Repository structure, schemas, `uroc` tooling, CI and agent instructions.
+- Sixteen Knowledge Areas.
+- Example items:
+  - SYS-1.1, SYS-2.1, SYS-4.1;
+  - SWE-1.1, SWE-2.1, SWE-3.2, SWE-4.1;
+  - AIE-1.1, AIE-1.3;
+  - SIM-1.1, SIM-2.3;
+  - OPS-1.1;
+  - KIN-1.1, EST-1.1, PLAN-1.1;
+  - PRO-1.1.
+- Frameworks: AHEP4 (paraphrased, unverified), CS2023 (Knowledge Area level), ST1317 (placeholder).
+- Illustrative crosswalks to AHEP4 and CS2023, and a fictional programme mapping.

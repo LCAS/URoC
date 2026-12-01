@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/labs.schema.json
+# Catalogue of open labs. Each lab lives in its own repository, ideally
+# created from the lab template (see labs/README.md). CI checks that every
+# covered item exists.
+labs:
+  - id: lab-ros2-devcontainer-workspace
+    title: ROS 2 teaching workspace with dev-containers
+    repo: https://github.com/UoL-SoCS/cmp3103-ws
+    status: published
+    covers: [SWE-2.1, KIN-1.1]
+    platform: ROS 2, VS Code dev-containers, Gazebo
+    maintainers: []
+    licence: see repository
+    notes: Presented at the 2025 ROSCon UK Education Workshop. Needs a lab.yaml and rubric to meet the lab checklist.
+  - id: lab-sim-localisation-failure
+    title: Find a localisation failure in simulation, confirm it on a shared robot
+    status: proposed
+    covers: [SIM-2.3, EST-1.1, SWE-3.2]
+    platform: ROS 2, Gazebo, Nav2, shared low-cost robots
+    maintainers: []
+    notes: Example of a lab that would fit the first small-grant round.

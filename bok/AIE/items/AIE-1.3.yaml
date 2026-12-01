@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: AIE-1.3
+title: Verifying AI-generated code
+ka: AIE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can produce evidence that AI-generated code is correct, detect invented APIs and plausible but
+  wrong mathematics or physics, and explain or modify any line of the code they submit.
+evidenced_by: Review notes, tests and a viva or live modification of submitted AI-assisted code.
+concepts: [verification, ai-coding-assistants, accountability]
+requires: [AIE-1.1, SWE-3.2]
+example_assessment: In a viva, explain and change a function from an AI-assisted submission and show the test that proves it.

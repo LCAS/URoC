@@ -1,0 +1,44 @@
+name: Propose a new item
+description: Suggest a competency the Body of Knowledge is missing
+title: "[New item, KA]: "
+labels: ["type:new-item"]
+body:
+  - type: input
+    id: ka
+    attributes:
+      label: Knowledge Area code
+      description: See bok/README.md (for example SWE, SIM, PER).
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Short title
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Start with "The graduate can". Name no tools.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would it be evidenced?
+      description: What would a student produce that shows the outcome?
+  - type: input
+    id: requires
+    attributes:
+      label: Prerequisite items (ids)
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Suggested tier
+      options: [Core, Extended, Not sure]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it needed?
+      description: Evidence from hiring, teaching or published work.

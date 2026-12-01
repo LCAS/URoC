@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "URoC open lab registry",
+  "description": "labs/registry.yaml: catalogue of open labs; the labs themselves live in their own repositories.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["labs"],
+  "properties": {
+    "labs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "status", "covers", "maintainers"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^lab-[a-z0-9-]+$"},
+          "title": {"type": "string"},
+          "repo": {"type": "string", "format": "uri"},
+          "status": {"enum": ["proposed", "in-development", "piloted", "published"]},
+          "covers": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]+\\.[0-9]+$"}},
+          "platform": {"type": "string"},
+          "maintainers": {"type": "array", "items": {"type": "string"}},
+          "licence": {"type": "string"},
+          "funded_by": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

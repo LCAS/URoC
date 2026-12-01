@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: EST-1.1
+title: Probabilistic localisation
+ka: EST
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can explain and apply probabilistic filtering to estimate a mobile robot's pose from odometry and
+  range data, and diagnose common failure modes.
+evidenced_by: A localisation experiment with quantified error and a diagnosis of at least one failure.
+concepts: [state-estimation, localisation]
+requires: [KIN-1.1]
+reference_implementation: [AMCL in Nav2]
+example_assessment: Tune a particle filter on recorded data and explain a kidnapped-robot failure.

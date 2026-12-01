@@ -1,0 +1,51 @@
+name: Programme report
+
+on:
+  pull_request:
+    paths:
+      - "mappings/**"
+      - "bok/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Build reports for changed programme mappings
+        id: build
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}" -- 'mappings/programmes/*.yaml' | grep -v '/_' || true)
+          if [ -z "$changed" ]; then
+            echo "No programme mapping changed; reporting on all mappings affected by BoK or crosswalk changes."
+            changed=$(ls mappings/programmes/*.yaml | grep -v '/_')
+          fi
+          mkdir -p build/programmes
+          {
+            echo "## Programme mapping reports"
+            echo
+            for f in $changed; do
+              [ -f "$f" ] || continue
+              echo "<details><summary><code>$f</code></summary>"
+              echo
+              python -m uroc programme "$f"
+              echo
+              echo "</details>"
+            done
+          } > build/programmes/comment.md
+      - uses: marocchino/sticky-pull-request-comment@v2
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          header: programme-report
+          path: build/programmes/comment.md
+      - name: Job summary
+        run: cat build/programmes/comment.md >> "$GITHUB_STEP_SUMMARY"

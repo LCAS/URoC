@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SWE-1.1
+title: Version control and code review
+ka: SWE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can use a distributed version control workflow with branches, pull requests and issues, and give
+  and respond to constructive code review.
+evidenced_by: Repository history and review threads showing small, reviewed changes linked to issues.
+concepts: [version-control, code-review]
+reference_implementation: [Git, GitHub or GitLab pull requests]
+example_assessment: Contribute three reviewed pull requests to a team repository, each linked to an issue.

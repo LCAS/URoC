@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "URoC Knowledge Area registry",
+  "description": "bok/knowledge-areas.yaml: the list of Knowledge Areas, in display order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["knowledge_areas"],
+  "properties": {
+    "knowledge_areas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name", "group", "tier", "summary", "maintainers"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z]{2,4}$"},
+          "name": {"type": "string"},
+          "group": {"enum": ["industry-gap", "classical", "cross-cutting"]},
+          "tier": {"enum": ["core", "extended", "core-intro-extended-depth"]},
+          "summary": {"type": "string"},
+          "maintainers": {"type": "array", "items": {"type": "string"}, "description": "GitHub handles; empty while vacant."},
+          "review_panel": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

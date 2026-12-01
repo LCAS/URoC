@@ -1,0 +1,72 @@
+site_name: "URoC: the UK Robotics Curriculum"
+site_description: An open reference curriculum for undergraduate robotic systems education in the UK
+repo_url: https://github.com/LCAS/URoC
+edit_uri: ""
+docs_dir: build/site_src
+site_dir: build/site
+theme:
+  name: material
+  language: en
+  palette:
+    primary: indigo
+  features: [navigation.sections, navigation.top, search.highlight, content.code.copy]
+markdown_extensions:
+  - tables
+  - attr_list
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - How it works: how-it-works.md
+  - Getting started: getting-started.md
+  - Body of Knowledge:
+      - Overview: bok/index.md
+      - Concept map: bok/concepts.md
+      - SYS: bok/SYS.md
+      - SWE: bok/SWE.md
+      - AIE: bok/AIE.md
+      - SIM: bok/SIM.md
+      - OPS: bok/OPS.md
+      - MATH: bok/MATH.md
+      - KIN: bok/KIN.md
+      - CTRL: bok/CTRL.md
+      - PER: bok/PER.md
+      - EST: bok/EST.md
+      - PLAN: bok/PLAN.md
+      - LRN: bok/LRN.md
+      - HW: bok/HW.md
+      - MAN: bok/MAN.md
+      - HRI: bok/HRI.md
+      - PRO: bok/PRO.md
+  - Mappings:
+      - Frameworks: mappings/frameworks.md
+      - Crosswalks: mappings/crosswalks.md
+      - Programmes: mappings/programmes.md
+      - "Example report": mappings/report-example-university-beng-robotics.md
+  - Labs: labs/index.md
+  - Teaching patterns:
+      - Overview: patterns/index.md
+      - PBL at scale: patterns/pbl-at-scale.md
+      - Sim-to-real with shared robots: patterns/sim-to-real-shared-robots.md
+      - Assessment with AI assistants: patterns/assessment-with-ai-assistants.md
+  - Scope:
+      - Overview: scope/index.md
+      - Scope document: scope/scope.md
+      - "Workshop 2026": scope/workshops/2026-10-22-edinburgh.md
+  - Guides:
+      - Writing items: writing-items.md
+      - Mapping a programme: mapping-a-programme.md
+      - Review and release: review-and-release.md
+      - CI: ci.md
+      - AI agents: agents.md
+validation:
+  links:
+    not_found: info
+    unrecognized_links: info
+  omitted_files: info

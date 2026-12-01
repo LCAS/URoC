@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/programme.schema.json
+# Copy this file to <institution>-<programme>.yaml (lower case, hyphens),
+# fill it in, and open a pull request. CI will comment with your coverage
+# report and evidence matrix. See docs/mapping-a-programme.md.
+programme: BEng (Hons) Robotics
+institution: Your University
+award: BEng (Hons)
+fictional: false
+bok_version: "0.1"
+contact: your-github-handle
+accreditation: [IET]
+accreditation_frameworks: [ahep4]
+modules:
+  - code: ABC1001
+    title: Module title
+    credits: 20
+    level: 4
+    covers:
+      SWE-1.1: assessed   # assessed = a summative assessment evidences the item
+      SYS-1.1: taught     # taught = covered in teaching but not assessed
