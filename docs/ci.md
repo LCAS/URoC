@@ -11,7 +11,8 @@ All workflows are in `.github/workflows/`. They call the same `make` targets you
 | `links.yml` | Weekly, manual | Checks external links in Markdown and YAML; opens an issue listing broken links |
 | `triage.yml` | New issues | Labels issues with `ka:<code>` for every item id mentioned, and comments on unknown ids |
 | `labels.yml` | Changes to `.github/labels.yml` | Keeps the repository labels in sync with `.github/labels.yml` |
-| `release.yml` | Tags `v*` | Checks the tag against `VERSION`, builds the PDF and creates a GitHub release |
+| `vscode-extension.yml` | Pull requests and pushes that change `tooling/vscode-uroc/`, `schema/` or the `uroc` tool | Type-checks and unit-tests the extension, runs its integration tests in a real VS Code under a virtual display, and uploads the `.vsix` package as an artefact |
+| `release.yml` | Tags `v*` | Checks the tag against `VERSION`, builds the PDF and the VS Code extension, and creates a GitHub release with both |
 
 ## Automatic regeneration
 

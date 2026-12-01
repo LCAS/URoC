@@ -224,6 +224,9 @@ def build_site_source(repo: Repo, out: Path) -> Path:
     for f in (repo.root / "docs").glob("*.md"):
         if f.name != "README.md":
             shutil.copy(f, out / f.name)
+    ext_readme = repo.root / "tooling" / "vscode-uroc" / "README.md"
+    if ext_readme.exists():
+        shutil.copy(ext_readme, out / "vscode-extension.md")
     (out / "bok").mkdir()
     bok_index = (repo.root / "bok" / "README.md").read_text(encoding="utf-8")
     (out / "bok" / "index.md").write_text(bok_index.replace("/README.md)", ".md)"), encoding="utf-8")

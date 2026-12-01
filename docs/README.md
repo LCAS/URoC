@@ -12,4 +12,5 @@ Hand-written guides for contributors, maintainers and programme teams. They are 
 | `job-profiles.md` | Employers, recruiters and programme teams: job profiles and programme fit |
 | `review-and-release.md` | Maintainers: triage, public review and releases |
 | `ci.md` | Maintainers: every automated check and workflow |
+| `vscode-extension.md` | Generated on site builds from `tooling/vscode-uroc/README.md` |
 | `agents.md` | Anyone using AI coding agents in this repository |

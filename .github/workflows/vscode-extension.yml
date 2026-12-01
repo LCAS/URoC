@@ -1,0 +1,47 @@
+name: VS Code extension
+
+on:
+  pull_request:
+    paths: ["tooling/vscode-uroc/**", "schema/**", "tools/uroc/**", ".github/workflows/vscode-extension.yml"]
+  push:
+    branches: [main]
+    paths: ["tooling/vscode-uroc/**", "schema/**", "tools/uroc/**", ".github/workflows/vscode-extension.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tooling/vscode-uroc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: tooling/vscode-uroc/package-lock.json
+      - name: Install uroc tools (used by validation in the integration tests)
+        working-directory: .
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -e .
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Integration tests in VS Code
+        run: xvfb-run -a npm run test:integration
+      - name: Package
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uroc-vscode-extension
+          path: build/uroc-*.vsix
+          if-no-files-found: error

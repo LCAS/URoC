@@ -1,0 +1,91 @@
+{
+  "name": "uroc",
+  "displayName": "URoC: UK Robotics Curriculum",
+  "description": "Write and check URoC Body of Knowledge files: data-model completion, validation, local builds and an item browser.",
+  "version": "0.1.0",
+  "publisher": "lcas",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {"type": "git", "url": "https://github.com/LCAS/URoC.git", "directory": "tooling/vscode-uroc"},
+  "engines": {"vscode": "^1.90.0"},
+  "categories": ["Linters", "Programming Languages", "Other"],
+  "keywords": ["robotics", "curriculum", "yaml", "uroc"],
+  "icon": "media/uroc.png",
+  "main": "./out/extension.js",
+  "activationEvents": ["workspaceContains:bok/knowledge-areas.yaml"],
+  "extensionDependencies": ["redhat.vscode-yaml"],
+  "contributes": {
+    "commands": [
+      {"command": "uroc.validate", "title": "Validate", "category": "URoC", "icon": "$(check)"},
+      {"command": "uroc.generate", "title": "Generate tables and diagrams", "category": "URoC", "icon": "$(sync)"},
+      {"command": "uroc.check", "title": "Run all checks (make check)", "category": "URoC", "icon": "$(checklist)"},
+      {"command": "uroc.programmeReports", "title": "Build programme reports", "category": "URoC"},
+      {"command": "uroc.profileReports", "title": "Build job profile reports", "category": "URoC"},
+      {"command": "uroc.report", "title": "Build PDF report", "category": "URoC", "icon": "$(file-pdf)"},
+      {"command": "uroc.site", "title": "Build documentation website", "category": "URoC"},
+      {"command": "uroc.setup", "title": "Set up local tools (make setup)", "category": "URoC"},
+      {"command": "uroc.newItem", "title": "New Body of Knowledge item", "category": "URoC", "icon": "$(add)"},
+      {"command": "uroc.refresh", "title": "Refresh", "category": "URoC", "icon": "$(refresh)"}
+    ],
+    "viewsContainers": {
+      "activitybar": [{"id": "uroc", "title": "URoC", "icon": "media/uroc.svg"}]
+    },
+    "views": {
+      "uroc": [
+        {"id": "uroc.items", "name": "Body of Knowledge"},
+        {"id": "uroc.profiles", "name": "Job profiles"},
+        {"id": "uroc.programmes", "name": "Programme mappings"}
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {"command": "uroc.newItem", "when": "view == uroc.items", "group": "navigation@1"},
+        {"command": "uroc.validate", "when": "view == uroc.items", "group": "navigation@2"},
+        {"command": "uroc.generate", "when": "view == uroc.items", "group": "navigation@3"},
+        {"command": "uroc.refresh", "when": "view == uroc.items", "group": "navigation@4"}
+      ]
+    },
+    "configuration": {
+      "title": "URoC",
+      "properties": {
+        "uroc.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python interpreter with the uroc tools installed. Empty: use .venv/bin/python (or .venv\\Scripts\\python.exe) in the workspace, else python3."
+        },
+        "uroc.validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run `uroc validate` when a URoC data file is saved and show findings in the Problems panel."
+        },
+        "uroc.generateOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run `uroc generate` after a URoC data file is saved, so tables and diagrams stay current."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {"type": "uroc", "required": ["target"], "properties": {"target": {"type": "string", "description": "Makefile target, e.g. check"}}}
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/unit/*.test.js",
+    "test:integration": "npm run compile && node ./out/test/integration/run.js",
+    "package": "mkdir -p ../../build && vsce package --out ../../build/"
+  },
+  "dependencies": {
+    "yaml": "2.6.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.9",
+    "@types/node": "20.17.6",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "2.4.1",
+    "@vscode/vsce": "3.2.1",
+    "mocha": "10.8.2",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run URoC extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/tooling/vscode-uroc", "${workspaceFolder}"],
+      "outFiles": ["${workspaceFolder}/tooling/vscode-uroc/out/**/*.js"],
+      "preLaunchTask": "URoC: compile VS Code extension"
+    }
+  ]
+}
