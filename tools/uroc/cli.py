@@ -13,7 +13,7 @@ from .model import load_repo
 from .programme import markdown_report
 from .validate import run_all
 
-COMMANDS = ["validate", "generate", "programme", "report", "site", "stats"]
+COMMANDS = ["validate", "generate", "programme", "profile", "report", "site", "stats"]
 
 
 def _root(args) -> Path:
@@ -74,6 +74,25 @@ def cmd_programme(args) -> int:
     return status
 
 
+def cmd_profile(args) -> int:
+    from .profiles import markdown_report as profile_report
+    repo = load_repo(_root(args))
+    targets = [Path(p).resolve() for p in args.files] if args.files else [p["_path"] for p in repo.profiles]
+    out_dir = Path(args.out) if args.out else None
+    for prof in repo.profiles:
+        if prof["_path"] not in targets:
+            continue
+        text = profile_report(repo, prof)
+        if out_dir:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            dest = out_dir / f"{prof['id']}.md"
+            dest.write_text(text, encoding="utf-8")
+            print(f"wrote {dest}")
+        else:
+            print(text)
+    return 0
+
+
 def cmd_report(args) -> int:
     repo = load_repo(_root(args))
     written = render.build_report(repo, Path(args.out), pdf=not args.no_pdf)
@@ -113,6 +132,11 @@ def main(argv=None) -> int:
     s.add_argument("files", nargs="*", help="programme YAML files (default: all)")
     s.add_argument("--out", help="write Markdown reports to this directory instead of stdout")
     s.set_defaults(func=cmd_programme)
+
+    s = sub.add_parser("profile", help="job profile reports: needs and programme fit")
+    s.add_argument("files", nargs="*", help="profile YAML files (default: all)")
+    s.add_argument("--out", help="write Markdown reports to this directory instead of stdout")
+    s.set_defaults(func=cmd_profile)
 
     s = sub.add_parser("report", help="build the BoK and programme reports (Markdown, HTML, PDF)")
     s.add_argument("--out", default="build/report", help="output directory")

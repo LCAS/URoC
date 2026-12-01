@@ -24,13 +24,14 @@ SCHEMA_FOR_KIND = {
     "programme": "programme.schema.json",
     "labs": "labs.schema.json",
     "coverage-rules": "coverage-rules.schema.json",
+    "profile": "profile.schema.json",
 }
 
 # Every one of these directories must contain a README.md
 README_DIRS = [
     "scope", "scope/workshops", "scope/position-papers", "scope/surveys",
     "bok", "mappings", "mappings/frameworks", "mappings/crosswalks",
-    "mappings/programmes", "labs", "patterns", "schema", "tools", "docs",
+    "mappings/programmes", "labs", "patterns", "profiles", "schema", "tools", "docs",
     ".claude", ".github/workflows",
 ]
 KA_README_HEADINGS = ["## Scope", "## Maintainers"]
@@ -40,7 +41,7 @@ AGENT_DOC_GLOBS = [
     "AGENTS.md", "CLAUDE.md", "README.md", "CONTRIBUTING.md", "GOVERNANCE.md",
     ".github/copilot-instructions.md", ".github/instructions/*.md",
     ".claude/commands/*.md", "docs/*.md", "*/README.md", "bok/*/README.md",
-    "mappings/*/README.md",
+    "mappings/*/README.md", "profiles/README.md",
 ]
 
 
@@ -275,6 +276,34 @@ def check_labs(repo: Repo) -> list[Finding]:
     return out
 
 
+def check_profiles(repo: Repo) -> list[Finding]:
+    out = []
+    ids = set()
+    for prof in repo.profiles:
+        path = repo.rel(prof["_path"])
+        pid = prof.get("id")
+        if pid in ids:
+            out.append(_err(path, f"duplicate profile id {pid}"))
+        ids.add(pid)
+        if pid and prof["_path"].stem != pid:
+            out.append(_err(path, f"file name must match the id: rename to {pid}.yaml"))
+        for item_id in (prof.get("needs") or {}):
+            if item_id not in repo.items:
+                out.append(_err(path, f"needs unknown item {item_id}"))
+            elif repo.items[item_id].get("status") == "deprecated":
+                out.append(_warn(path, f"needs deprecated item {item_id}; point to its replacement"))
+        if prof.get("status") == "validated":
+            ev = prof.get("evidence") or {}
+            if prof.get("fictional"):
+                out.append(_err(path, "a fictional profile cannot be validated"))
+            if (ev.get("employers_consulted") or 0) < 2:
+                out.append(_err(path, "validated profiles need at least two employers consulted (docs/job-profiles.md)"))
+        for std in (prof.get("evidence") or {}).get("standards") or []:
+            if std not in repo.frameworks:
+                out.append(_warn(path, f"standard '{std}' is not a framework in mappings/frameworks/"))
+    return out
+
+
 def check_readmes(repo: Repo) -> list[Finding]:
     out = []
     for d in README_DIRS:
@@ -340,7 +369,7 @@ def _looks_like_path(tok: str) -> bool:
         return True
     if "/" in tok:
         first = tok.split("/")[0]
-        return first in {"bok", "mappings", "labs", "patterns", "scope", "schema", "tools",
+        return first in {"bok", "mappings", "labs", "patterns", "profiles", "scope", "schema", "tools",
                          "docs", ".github", ".claude", "build"} and not tok.startswith("build/")
     return False
 
@@ -355,6 +384,7 @@ def run_all(repo: Repo, uroc_commands: list[str]) -> list[Finding]:
     findings += check_crosswalks(repo)
     findings += check_programmes(repo)
     findings += check_labs(repo)
+    findings += check_profiles(repo)
     findings += check_readmes(repo)
     findings += check_docs_references(repo, uroc_commands)
     return findings

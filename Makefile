@@ -5,7 +5,7 @@ PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 UROC = $(PY) -m uroc
 export NO_MKDOCS_2_WARNING = 1
 
-.PHONY: help setup validate generate check-generated test check programme-reports report report-html site serve clean
+.PHONY: help setup validate generate check-generated test check programme-reports profile-reports report report-html site serve clean
 
 help: ## List the available commands
 	@grep -E '^[a-z][a-z0-9-]*:.*## ' Makefile | sed 's/:.*## /\t/' | expand -t 22
@@ -33,6 +33,9 @@ check: validate check-generated test ## Everything CI checks on a pull request
 
 programme-reports: ## Coverage and evidence-matrix reports for every programme mapping
 	$(UROC) programme --out build/programmes
+
+profile-reports: ## Needs and programme fit for every job profile
+	$(UROC) profile --out build/profiles
 
 report: ## Build the BoK and programme reports as Markdown, HTML and PDF in build/report
 	$(UROC) report --out build/report

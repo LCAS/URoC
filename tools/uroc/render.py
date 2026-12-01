@@ -113,6 +113,14 @@ def bok_markdown(repo: Repo, include_programmes: bool = True) -> str:
         gen.lab_gaps(repo),
         "",
     ]
+    if repo.profiles:
+        from .profiles import markdown_report as profile_report
+        parts += ["## Job profiles", "", "Roles described in Body of Knowledge items, informed by employers and recruiters.", "",
+                  gen.profile_table(repo).replace("](profile-", "](#profile-"), "", "### Demand for each item", "",
+                  gen.item_demand(repo), ""]
+        for prof in sorted(repo.profiles, key=lambda p: p["id"]):
+            rep = profile_report(repo, prof)
+            parts.append(re.sub(r"^(#+) ", lambda m: "#" * (len(m.group(1)) + 2) + " ", rep, flags=re.M))
     if include_programmes and repo.programmes:
         parts += ["## Programme mappings", ""]
         for p in repo.programmes:
@@ -233,6 +241,13 @@ def build_site_source(repo: Repo, out: Path) -> Path:
         (out / "mappings" / f"{sub}.md").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     for p in repo.programmes:
         (out / "mappings" / f"report-{p['_path'].stem}.md").write_text(markdown_report(repo, p), encoding="utf-8")
+    if repo.profiles:
+        from .profiles import markdown_report as profile_report
+        (out / "profiles").mkdir()
+        idx = (repo.root / "profiles" / "README.md").read_text(encoding="utf-8")
+        (out / "profiles" / "index.md").write_text(re.sub(r"\]\((profile-[a-z0-9-]+)\.yaml\)", r"](\1.md)", idx), encoding="utf-8")
+        for prof in repo.profiles:
+            (out / "profiles" / f"{prof['id']}.md").write_text(profile_report(repo, prof), encoding="utf-8")
     for area in ("scope", "labs", "patterns"):
         (out / area).mkdir()
         for f in (repo.root / area).rglob("*.md"):

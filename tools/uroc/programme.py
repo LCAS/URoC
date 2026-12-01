@@ -135,4 +135,13 @@ def markdown_report(repo: Repo, prog: dict) -> str:
             "Outcomes with no BoK evidence are not necessarily missing from the programme: they may be met by "
             "content outside the BoK (for example general engineering science). Check them in the programme's own matrix.",
         ]
+    if repo.profiles:
+        from .profiles import fit
+        lines += ["", "## Fit to job profiles", "",
+                  "How well the programme covers each job profile in `profiles/`. Taught counts as *aware*, assessed as *apply*.", "",
+                  "| Profile | Fit | Missing |", "|---|---|---|"]
+        for prof in sorted(repo.profiles, key=lambda p: p["id"]):
+            f = fit(repo, prog, prof)
+            label = prof.get("title") + (" (fictional)" if prof.get("fictional") else "")
+            lines.append(f"| {label} | {f['score']:.0%} | {', '.join(i for i, _ in f['missing']) or '-'} |")
     return "\n".join(lines) + "\n"

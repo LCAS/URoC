@@ -16,6 +16,7 @@ import yaml
 ID_RE = re.compile(r"^(?P<ka>[A-Z]{2,4})-(?P<major>\d+)\.(?P<minor>\d+)$")
 ID_IN_TEXT_RE = re.compile(r"\b[A-Z]{2,4}-\d+\.\d+\b")
 
+PROFICIENCY = ["aware", "apply", "lead"]
 STATUS_ORDER = ["draft", "review", "stable", "deprecated"]
 COVERAGE_LEVELS = ["taught", "assessed"]
 
@@ -37,6 +38,7 @@ class Repo:
     crosswalks: dict[str, list[dict]] = field(default_factory=dict)
     programmes: list[dict] = field(default_factory=list)
     labs: list[dict] = field(default_factory=list)
+    profiles: list[dict] = field(default_factory=list)
     coverage_rules: dict = field(default_factory=dict)
     load_errors: list[LoadError] = field(default_factory=list)
     # raw documents keyed by path, for schema validation
@@ -173,5 +175,14 @@ def load_repo(root: Path | str = ".") -> Repo:
     if labs_file.exists():
         data = _load_yaml(repo, labs_file, "labs") or {}
         repo.labs = list(data.get("labs", []) or [])
+
+    # Job profiles
+    for path in sorted((root / "profiles").glob("*.yaml")):
+        if path.name.startswith("_"):
+            continue
+        data = _load_yaml(repo, path, "profile")
+        if isinstance(data, dict):
+            data["_path"] = path
+            repo.profiles.append(data)
 
     return repo

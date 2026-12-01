@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema/profile.schema.json
+# Copy to profiles/profile-<role>.yaml. Describe the role in Body of
+# Knowledge items, not tools. See docs/job-profiles.md.
+id: profile-example-role
+title: Example role
+level: graduate              # technician | graduate | experienced
+summary: Two or three sentences on what people in this role do day to day.
+sectors: [agri-food]
+fictional: false
+status: draft                # draft | validated (see the endorsement rule)
+evidence:
+  employers_consulted: 0
+  recruiters_consulted: 0
+  adverts_analysed: 0
+  standards: []
+endorsed_by: []              # only organisations that agreed to be named
+needs:
+  SWE-1.1: apply             # aware | apply | lead
+current_tools: []
+last_reviewed: "2026-12-01"

@@ -2,7 +2,7 @@ name: PDF report
 
 on:
   pull_request:
-    paths: ["bok/**", "mappings/**", "labs/**", "tools/**"]
+    paths: ["bok/**", "mappings/**", "profiles/**", "labs/**", "tools/**"]
   push:
     branches: [main]
   workflow_dispatch:

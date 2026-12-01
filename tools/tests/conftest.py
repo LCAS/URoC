@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-COPY = ["bok", "mappings", "labs", "schema", "scope", "patterns", "docs", "tools", ".claude", ".github",
+COPY = ["bok", "mappings", "labs", "profiles", "schema", "scope", "patterns", "docs", "tools", ".claude", ".github",
         "AGENTS.md", "CLAUDE.md", "README.md", "CONTRIBUTING.md", "GOVERNANCE.md", "Makefile", "VERSION",
         "CHANGELOG.md", "CITATION.cff", "LICENSE", "LICENSE-CODE", "CODE_OF_CONDUCT.md", "mkdocs.yml",
         "pyproject.toml", "package.json"]

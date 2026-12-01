@@ -11,8 +11,8 @@ This repository holds URoC, the UK Robotics Curriculum: a Body of Knowledge stor
 2. **Run `make check` before proposing a change.** It runs the same validation, generated-content check and tests as CI.
 3. **Item ids are permanent.** Never renumber, rename or reuse an id such as `SWE-3.2`. To retire an item, set `status: deprecated` and `replaced_by`. The file name must equal the id.
 4. **Outcomes are tool-independent.** Start each outcome with "The graduate can". Name tools only in `reference_implementation`. Every item lists `concepts` from `bok/concepts.yaml`; add a concept only if no existing one fits.
-5. **Mappings live only in `mappings/crosswalks/`.** Never invent framework outcome codes; copy them from the official source. Paraphrased framework text stays `verified: false`.
-6. **No real institution data without consent.** Worked examples are fictional and marked `fictional: true`. Do not add details of a real programme, institution or person unless its owner contributes them.
+5. **Mappings live only in `mappings/crosswalks/`; job needs live only in `profiles/`.** Never invent framework outcome codes; copy them from the official source. Paraphrased framework text stays `verified: false`.
+6. **No real institution or company data without consent.** Worked examples are fictional and marked `fictional: true`. Do not add details of a real programme, company, institution or person unless its owner contributes them, and name organisations in `endorsed_by` only with recorded consent.
 7. **Writing style:** British English, no em dashes (use commas or parentheses), plain and concise. Explain acronyms on first use in documents.
 8. **Governance-sensitive files** need steering group approval; say so in the pull request: `schema/`, `bok/knowledge-areas.yaml`, `mappings/coverage-rules.yaml`, `GOVERNANCE.md`, `LICENSE`.
 9. **Keep instructions current.** When you add a folder, Makefile target, `uroc` command, workflow or file format, update `AGENTS.md` (and the README of the area) in the same pull request. CI checks that every path, `make` target and `uroc` command mentioned in these files exists.
