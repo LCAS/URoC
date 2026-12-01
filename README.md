@@ -20,6 +20,7 @@ It is **not** a national syllabus. Programmes adopt it voluntarily and map it to
 |---|---|
 | [`bok/`](bok/README.md) | The Body of Knowledge: 16 Knowledge Areas, one YAML file per item, plus a concept registry |
 | [`mappings/`](mappings/README.md) | Frameworks (AHEP4, CS2023, ST1317), crosswalks from items to their outcomes, and programme mappings |
+| [`profiles/`](profiles/README.md) | Job profiles informed by employers and recruiters: what roles need, and how programmes fit them |
 | [`labs/`](labs/README.md) | Registry of open labs that put items into practice |
 | [`patterns/`](patterns/README.md) | Teaching patterns, e.g. project-based learning at scale, sim-to-real with shared robots |
 | [`scope/`](scope/README.md) | Public scoping: the scope document, workshop notes, position papers, surveys |
@@ -34,7 +35,7 @@ It is **not** a national syllabus. Programmes adopt it voluntarily and map it to
 - Knowledge Areas: **16**, items: **16** (core 15, extended 1)
 - Status: draft 16, review 0, stable 0, deprecated 0
 - Concepts: **32**, frameworks: **3**, crosswalk rows: **41**
-- Programme mappings: **1**, labs registered: **2**
+- Programme mappings: **1**, job profiles: **2**, labs registered: **2**
 <!-- END GENERATED:stats -->
 
 ## How to take part

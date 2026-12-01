@@ -6,7 +6,8 @@
     "./schema/framework.schema.json": "mappings/frameworks/*.yaml",
     "./schema/programme.schema.json": "mappings/programmes/*.yaml",
     "./schema/labs.schema.json": "labs/registry.yaml",
-    "./schema/coverage-rules.schema.json": "mappings/coverage-rules.yaml"
+    "./schema/coverage-rules.schema.json": "mappings/coverage-rules.yaml",
+    "./schema/profile.schema.json": "profiles/*.yaml"
   },
   "files.insertFinalNewline": true,
   "[markdown]": { "editor.wordWrap": "on" }

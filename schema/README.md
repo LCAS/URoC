@@ -11,6 +11,7 @@ JSON Schemas (draft 2020-12) that define every data file in the repository. `mak
 | `programme.schema.json` | `mappings/programmes/*.yaml` |
 | `labs.schema.json` | `labs/registry.yaml` |
 | `coverage-rules.schema.json` | `mappings/coverage-rules.yaml` |
+| `profile.schema.json` | `profiles/*.yaml`, one job profile each |
 
 Schemas check the shape of each file. Rules that need more than one file (for example "every `requires` id exists" or "no prerequisite cycles") are in `tools/uroc/validate.py`.
 

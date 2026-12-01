@@ -9,6 +9,7 @@ Hand-written guides for contributors, maintainers and programme teams. They are 
 | `getting-started.md` | Contributors: first contribution, with or without Git |
 | `writing-items.md` | Authors and maintainers: how to write a good item |
 | `mapping-a-programme.md` | Programme teams: mapping a degree and reading the report |
+| `job-profiles.md` | Employers, recruiters and programme teams: job profiles and programme fit |
 | `review-and-release.md` | Maintainers: triage, public review and releases |
 | `ci.md` | Maintainers: every automated check and workflow |
 | `agents.md` | Anyone using AI coding agents in this repository |

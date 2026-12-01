@@ -5,6 +5,7 @@ on:
     paths:
       - "mappings/**"
       - "bok/**"
+      - "profiles/**"
 
 permissions:
   contents: read

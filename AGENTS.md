@@ -13,8 +13,8 @@ URoC, the UK Robotics Curriculum, is an open, versioned reference curriculum (Bo
 2. **Run `make check` before proposing a change.** It runs the same validation, generated-content check and tests as CI.
 3. **Item ids are permanent.** Never renumber, rename or reuse an id such as `SWE-3.2`. To retire an item, set `status: deprecated` and `replaced_by`. The file name must equal the id.
 4. **Outcomes are tool-independent.** Start each outcome with "The graduate can". Name tools only in `reference_implementation`. Every item lists `concepts` from `bok/concepts.yaml`; add a concept only if no existing one fits.
-5. **Mappings live only in `mappings/crosswalks/`.** Never invent framework outcome codes; copy them from the official source. Paraphrased framework text stays `verified: false`.
-6. **No real institution data without consent.** Worked examples are fictional and marked `fictional: true`. Do not add details of a real programme, institution or person unless its owner contributes them.
+5. **Mappings live only in `mappings/crosswalks/`; job needs live only in `profiles/`.** Never invent framework outcome codes; copy them from the official source. Paraphrased framework text stays `verified: false`.
+6. **No real institution or company data without consent.** Worked examples are fictional and marked `fictional: true`. Do not add details of a real programme, company, institution or person unless its owner contributes them, and name organisations in `endorsed_by` only with recorded consent.
 7. **Writing style:** British English, no em dashes (use commas or parentheses), plain and concise. Explain acronyms on first use in documents.
 8. **Governance-sensitive files** need steering group approval; say so in the pull request: `schema/`, `bok/knowledge-areas.yaml`, `mappings/coverage-rules.yaml`, `GOVERNANCE.md`, `LICENSE`.
 9. **Keep instructions current.** When you add a folder, Makefile target, `uroc` command, workflow or file format, update `AGENTS.md` (and the README of the area) in the same pull request. CI checks that every path, `make` target and `uroc` command mentioned in these files exists.
@@ -31,6 +31,7 @@ URoC, the UK Robotics Curriculum, is an open, versioned reference curriculum (Bo
 | `labs/` | Open labs put the Body of Knowledge into practice: each one is a ready-to-teach exercise with a brief, a starter repository, a reproducible environment, automated checks and a marking rubric. |
 | `mappings/` | Mappings connect the Body of Knowledge to the frameworks universities are accredited against, and to real programmes. |
 | `patterns/` | Patterns describe how to teach parts of the Body of Knowledge at scale, as distinct from what to teach. |
+| `profiles/` | Job profiles describe roles that robotics graduates and technicians go into, in terms of Body of Knowledge items and the depth each role needs. |
 | `schema/` | JSON Schemas (draft 2020-12) that define every data file in the repository. |
 | `scope/` | This folder is the evidence trail for why the Body of Knowledge looks the way it does. |
 | `tools/` | `uroc` is the command-line tool that keeps the repository consistent. |
@@ -49,6 +50,8 @@ flowchart LR
   F["mappings/frameworks/FW.yaml"] --> X
   I --> P["mappings/programmes/*.yaml"]
   I --> L["labs/registry.yaml"]
+  I --> JP["profiles/*.yaml"]
+  JP --> R
   X --> R["reports, matrices, PDF, website"]
   P --> R
   I --> R
@@ -56,7 +59,7 @@ flowchart LR
 
 - An item belongs to exactly one Knowledge Area: its id prefix, its `ka` field and its folder must agree.
 - `requires` links items across Knowledge Areas and must not form cycles. `concepts` links items through shared ideas.
-- Crosswalks, programme mappings and labs refer to items by id. Validation fails if an id does not exist.
+- Crosswalks, programme mappings, job profiles and labs refer to items by id. Validation fails if an id does not exist.
 
 ## Item fields
 
@@ -106,6 +109,14 @@ A complete example is `bok/SWE/items/SWE-3.2.yaml`.
 
 **Map a programme.** Copy `mappings/programmes/_template.yaml`, fill in the modules and run `make programme-reports`. See `docs/mapping-a-programme.md`.
 
+**Add a job profile.**
+1. Copy `profiles/_template.yaml` to `profiles/profile-<role>.yaml`.
+2. List the items the role needs, each with a depth (aware, apply or lead), and put tools in `current_tools`.
+3. Record the evidence. Use `endorsed_by` only with consent, and never mark a fictional profile as validated.
+4. Run `make generate` and `make check`.
+
+See `docs/job-profiles.md`.
+
 **Register a lab.** Add an entry to `labs/registry.yaml`. See `labs/README.md` for the lab checklist.
 
 **Add a framework.**
@@ -135,6 +146,7 @@ Generated from the `Makefile`. Set up once with `make setup`, which creates `.ve
 | `make test` | Run the tooling tests |
 | `make check` | Everything CI checks on a pull request |
 | `make programme-reports` | Coverage and evidence-matrix reports for every programme mapping |
+| `make profile-reports` | Needs and programme fit for every job profile |
 | `make report` | Build the BoK and programme reports as Markdown, HTML and PDF in build/report |
 | `make report-html` | Same as report, without PDF rendering |
 | `make site` | Build the documentation website into build/site |
@@ -142,7 +154,7 @@ Generated from the `Makefile`. Set up once with `make setup`, which creates `.ve
 | `make clean` | Remove build outputs |
 <!-- END GENERATED:commands -->
 
-The underlying CLI is `python -m uroc` (installed as `uroc`). Its commands are: `uroc validate`, `uroc generate`, `uroc programme`, `uroc report`, `uroc site` and `uroc stats`.
+The underlying CLI is `python -m uroc` (installed as `uroc`). Its commands are: `uroc validate`, `uroc generate`, `uroc programme`, `uroc profile`, `uroc report`, `uroc site` and `uroc stats`.
 
 ## What CI checks
 
@@ -154,7 +166,7 @@ See `docs/ci.md` for the full list. In short, a pull request must pass `make che
 - generated content being up to date;
 - tests.
 
-Pull requests that change programme mappings get a coverage report as a comment. Pull requests that change content get a PDF report as an artefact.
+Pull requests that change programme mappings or job profiles get a coverage and fit report as a comment. Pull requests that change content get a PDF report as an artefact.
 
 ## Keeping these instructions up to date
 

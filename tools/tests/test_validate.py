@@ -112,3 +112,29 @@ def test_shared_rules_are_synced(repo_copy):
     assert "CLAUDE.md" in stale and ".github/copilot-instructions.md" in stale
     generate(load_repo(repo_copy))
     assert "single source of truth" in (repo_copy / "CLAUDE.md").read_text()
+
+
+def test_profile_unknown_item(repo_copy):
+    p = repo_copy / "profiles/profile-field-robotics-engineer.yaml"
+    data = yaml.safe_load(p.read_text())
+    data["needs"]["XYZ-9.9"] = "apply"
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+    assert "needs unknown item XYZ-9.9" in messages(repo_copy)
+
+
+def test_fictional_profile_cannot_be_validated(repo_copy):
+    p = repo_copy / "profiles/profile-robotics-software-engineer.yaml"
+    data = yaml.safe_load(p.read_text())
+    data["status"] = "validated"
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+    msg = messages(repo_copy)
+    assert "fictional profile cannot be validated" in msg
+    assert "at least two employers" in msg
+
+
+def test_profile_bad_depth(repo_copy):
+    p = repo_copy / "profiles/profile-field-robotics-engineer.yaml"
+    data = yaml.safe_load(p.read_text())
+    data["needs"]["SWE-1.1"] = "expert"
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+    assert "schema: needs/SWE-1.1" in messages(repo_copy)

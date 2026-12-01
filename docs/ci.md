@@ -5,7 +5,7 @@ All workflows are in `.github/workflows/`. They call the same `make` targets you
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | Every pull request and push to `main` | `make validate`, `make check-generated` and `make test`. Findings appear as annotations on the changed lines. For pull requests from this repository, stale generated content is regenerated and committed automatically |
-| `programme-report.yml` | Pull requests that change `mappings/` | Builds the programme reports and posts them as a single, updated pull request comment |
+| `programme-report.yml` | Pull requests that change `mappings/`, `profiles/` or `bok/` | Builds the programme reports and posts them, including the fit to each job profile, as a single, updated pull request comment |
 | `report.yml` | Pull requests that change content, pushes to `main`, manual | Builds the BoK and programme reports as PDF and uploads them as an artefact |
 | `docs.yml` | Pull requests, pushes to `main` | Builds the website with `make site`; deploys it to GitHub Pages from `main` |
 | `links.yml` | Weekly, manual | Checks external links in Markdown and YAML; opens an issue listing broken links |

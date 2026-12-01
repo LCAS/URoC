@@ -8,6 +8,7 @@
 | `tools/uroc/validate.py` | Every consistency check (see below) |
 | `tools/uroc/generate.py` | Generated tables, Mermaid diagrams, the concept map and the synced agent rules |
 | `tools/uroc/programme.py` | Programme coverage reports and framework evidence matrices |
+| `tools/uroc/profiles.py` | Job profile reports, programme fit and item demand |
 | `tools/uroc/render.py` | Markdown, HTML and PDF reports; staging of the documentation site |
 | `tools/uroc/cli.py` | The `uroc` command-line interface |
 
@@ -18,6 +19,7 @@
 | `uroc validate [--strict]` | Runs all checks; exits 1 on errors (or warnings with `--strict`) |
 | `uroc generate [--check]` | Updates generated content, or reports stale files |
 | `uroc programme [FILES] [--out DIR]` | Coverage and evidence-matrix reports |
+| `uroc profile [FILES] [--out DIR]` | Job profile reports with programme fit |
 | `uroc report [--out DIR] [--no-pdf]` | BoK and programme reports as Markdown, HTML and PDF |
 | `uroc site [--out DIR]` | Stages Markdown for the MkDocs website |
 | `uroc stats` | Summary statistics |
@@ -41,6 +43,7 @@
   - strength values are valid;
   - there are no duplicate pairs.
 - **Programmes:** item ids and coverage levels are valid, module codes are unique, and frameworks exist.
+- **Job profiles:** ids are unique and match file names; needed items exist; validated profiles are not fictional and have at least two employers consulted; standards exist as frameworks.
 - **Labs:** ids are unique, covered items exist, and piloted or published labs have a repository URL.
 - **READMEs:** every area listed in `tools/uroc/validate.py` has a README.
 - **Documentation references:** paths, `make` targets and `uroc` commands mentioned in `AGENTS.md`, `CLAUDE.md`, Copilot instructions, Claude commands, READMEs and `docs/` exist.

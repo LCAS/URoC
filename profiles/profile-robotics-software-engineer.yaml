@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/profile.schema.json
+# Illustrative example only: not yet built from employer or recruiter input.
+id: profile-robotics-software-engineer
+title: Robotics software engineer
+level: graduate
+summary: >
+  Develops and maintains the software of robotic products in a team: designs components and interfaces,
+  writes tested production code, uses AI coding assistants responsibly, and validates changes in simulation
+  before they reach hardware.
+sectors: [logistics, manufacturing, agri-food, healthcare]
+fictional: true
+status: draft
+evidence:
+  employers_consulted: 0
+  recruiters_consulted: 0
+  adverts_analysed: 0
+  standards: []
+  notes: Worked example to show the format. Replace with employer-validated content.
+endorsed_by: []
+needs:
+  SYS-2.1: apply
+  SWE-1.1: apply
+  SWE-2.1: apply
+  SWE-3.2: apply
+  SWE-4.1: apply
+  AIE-1.1: apply
+  AIE-1.3: apply
+  SIM-1.1: apply
+  SIM-2.3: aware
+  KIN-1.1: apply
+  EST-1.1: aware
+  PLAN-1.1: aware
+  PRO-1.1: apply
+current_tools: [ROS 2, C++, Python, Git, CI pipelines, Gazebo, AI coding assistants]
+last_reviewed: "2026-12-01"

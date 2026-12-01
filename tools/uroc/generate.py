@@ -177,7 +177,7 @@ def stats_block(repo: Repo) -> str:
         "- Status: " + ", ".join(f"{s} {status.get(s, 0)}" for s in ("draft", "review", "stable", "deprecated")),
         f"- Concepts: **{len(repo.concepts)}**, frameworks: **{len(repo.frameworks)}**, "
         f"crosswalk rows: **{sum(len(r) for r in repo.crosswalks.values())}**",
-        f"- Programme mappings: **{len(repo.programmes)}**, labs registered: **{len(repo.labs)}**",
+        f"- Programme mappings: **{len(repo.programmes)}**, job profiles: **{len(repo.profiles)}**, labs registered: **{len(repo.labs)}**",
     ]
     return "\n".join(parts)
 
@@ -249,6 +249,41 @@ def lab_gaps(repo: Repo) -> str:
         lines.append(f"- **{code}**: {len(items) - len(missing)} of {len(items)} items have a lab"
                      + (f"; still needed for {', '.join(missing)}" if missing else ""))
     return "\n".join(lines)
+
+
+def profile_table(repo: Repo) -> str:
+    if not repo.profiles:
+        return "_No job profiles yet._"
+    rows = ["| Profile | Level | Status | Items needed | Evidence | Fictional example |", "|---|---|---|---|---|---|"]
+    for p in sorted(repo.profiles, key=lambda p: p["id"]):
+        ev = p.get("evidence") or {}
+        evidence = f"{ev.get('employers_consulted', 0)} employers, {ev.get('recruiters_consulted', 0)} recruiters"
+        rows.append(f"| [{p['title']}]({p['_path'].name}) | {p.get('level')} | {p.get('status')} | "
+                    f"{len(p.get('needs') or {})} | {evidence} | {'yes' if p.get('fictional') else 'no'} |")
+    return "\n".join(rows)
+
+
+def item_demand(repo: Repo) -> str:
+    from .profiles import demand
+    if not repo.profiles:
+        return "_No job profiles yet._"
+    rows = [f"Share of the {len(repo.profiles)} profiles that need each item. Hints flag tier questions for maintainers; "
+            "they are not decisions, and they only mean something once profiles are employer-validated.", "",
+            "| Item | Title | Tier | Profiles needing it | At apply or lead | Hint |", "|---|---|---|---|---|---|"]
+    for r in demand(repo):
+        rows.append(f"| {r['id']} | {r['title']} | {r['tier']} | {r['count']} ({r['share']:.0%}) | {r['apply_or_lead']} | {r['hint']} |")
+    return "\n".join(rows)
+
+
+def programme_fit(repo: Repo) -> str:
+    from .profiles import fit
+    if not repo.profiles or not repo.programmes:
+        return "_Needs at least one profile and one programme mapping._"
+    profs = sorted(repo.profiles, key=lambda p: p["id"])
+    rows = ["| Programme | " + " | ".join(p["title"] for p in profs) + " |", "|---|" + "---|" * len(profs)]
+    for prog in repo.programmes:
+        rows.append(f"| {prog.get('programme')} | " + " | ".join(f"{fit(repo, prog, p)['score']:.0%}" for p in profs) + " |")
+    return "\n".join(rows)
 
 
 # --------------------------------------------------------------------------
@@ -359,6 +394,11 @@ def planned_outputs(repo: Repo) -> dict[Path, str]:
     block(root / "labs" / "README.md", "lab-table", lab_table(repo))
     block(root / "labs" / "README.md", "lab-gaps", lab_gaps(repo))
     block(root / "README.md", "stats", stats_block(repo))
+    prof_readme = root / "profiles" / "README.md"
+    if prof_readme.exists():
+        block(prof_readme, "profile-table", profile_table(repo))
+        block(prof_readme, "programme-fit", programme_fit(repo))
+        block(prof_readme, "item-demand", item_demand(repo))
 
     agents = root / "AGENTS.md"
     block(agents, "repo-map", repo_map(repo))

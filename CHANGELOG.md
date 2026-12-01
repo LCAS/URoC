@@ -4,6 +4,13 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 
 ## Unreleased
 
+### Added (job profiles, issue #5)
+- `profiles/` with a schema and two fictional example profiles (field robotics engineer, robotics software engineer).
+- Validation, generated profile index, programme-by-profile fit matrix and item demand table.
+- `uroc profile` command and `make profile-reports`.
+- Fit to job profiles in programme reports and in the PDF report.
+- `docs/job-profiles.md`.
+
 ### Added
 - Repository structure, schemas, `uroc` tooling, CI and agent instructions.
 - Sixteen Knowledge Areas.

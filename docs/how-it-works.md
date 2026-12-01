@@ -21,11 +21,13 @@ flowchart LR
   F["Framework outcome<br/>mappings/frameworks/FW.yaml"] --> X
   I --> P["Programme mapping<br/>mappings/programmes/*.yaml"]
   I --> L["Lab<br/>labs/registry.yaml"]
+  I --> J["Job profile<br/>profiles/*.yaml"]
 ```
 
 - **Item:** one competency, for example `SIM-2.3` Sim-to-real validation. It has an outcome ("The graduate can ..."), what evidences it, an example assessment, prerequisites (`requires`), and the concepts it is written around.
 - **Concept:** a tool-independent idea such as `sim-to-real` or `interfaces`. Concepts link items across Knowledge Areas and keep outcomes stable when tools change. Tools appear only as an item's `reference_implementation`.
 - **Crosswalk row:** "item `SYS-4.1` provides primary evidence for AHEP4 outcome `C9`", with a rationale.
+- **Job profile:** "a field robotics engineer needs `SIM-2.3` at *apply*", informed by employers and recruiters. Profiles show how well programmes prepare for roles, and which items employers need most. See [Job profiles](job-profiles.md).
 - **Programme mapping:** "module ROB2001 assesses `SWE-3.2`". Combined with the crosswalks, this produces the module by outcome matrix that accreditation panels ask for.
 
 ## Everything is checked and generated

@@ -49,6 +49,10 @@ nav:
       - Crosswalks: mappings/crosswalks.md
       - Programmes: mappings/programmes.md
       - "Example report": mappings/report-example-university-beng-robotics.md
+  - Job profiles:
+      - Overview: profiles/index.md
+      - Field robotics engineer (example): profiles/profile-field-robotics-engineer.md
+      - Robotics software engineer (example): profiles/profile-robotics-software-engineer.md
   - Labs: labs/index.md
   - Teaching patterns:
       - Overview: patterns/index.md
@@ -62,6 +66,7 @@ nav:
   - Guides:
       - Writing items: writing-items.md
       - Mapping a programme: mapping-a-programme.md
+      - Job profiles: job-profiles.md
       - Review and release: review-and-release.md
       - CI: ci.md
       - AI agents: agents.md
