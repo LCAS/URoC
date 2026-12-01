@@ -5,7 +5,9 @@ PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 UROC = $(PY) -m uroc
 export NO_MKDOCS_2_WARNING = 1
 
-.PHONY: help setup validate generate check-generated test check programme-reports profile-reports report report-html site serve clean
+EXT = tooling/vscode-uroc
+
+.PHONY: help setup validate generate check-generated test check programme-reports profile-reports report report-html site serve clean extension extension-install extension-test
 
 help: ## List the available commands
 	@grep -E '^[a-z][a-z0-9-]*:.*## ' Makefile | sed 's/:.*## /\t/' | expand -t 22
@@ -50,6 +52,15 @@ site: ## Build the documentation website into build/site
 serve: ## Preview the documentation website locally
 	$(UROC) site --out build/site_src
 	$(PY) -m mkdocs serve -f mkdocs.yml
+
+extension: ## Build the VS Code extension into build/uroc-<version>.vsix
+	cd $(EXT) && npm ci --no-audit --no-fund && npm run package
+
+extension-install: extension ## Build the VS Code extension and install it with the code command
+	code --install-extension $$(ls -t build/uroc-*.vsix | head -1) --force
+
+extension-test: ## Unit tests of the VS Code extension
+	cd $(EXT) && npm ci --no-audit --no-fund && npm test
 
 clean: ## Remove build outputs
 	rm -rf build

@@ -138,3 +138,14 @@ def test_profile_bad_depth(repo_copy):
     data["needs"]["SWE-1.1"] = "expert"
     p.write_text(yaml.safe_dump(data, sort_keys=False))
     assert "schema: needs/SWE-1.1" in messages(repo_copy)
+
+
+def test_validate_json_output(repo_copy, capsys):
+    import json as _json
+
+    from uroc.cli import main
+    edit_item(repo_copy, "SWE-3.2", requires=["SWE-9.9"])
+    code = main(["--root", str(repo_copy), "validate", "--format", "json"])
+    data = _json.loads(capsys.readouterr().out)
+    assert code == 1
+    assert any("SWE-9.9" in f["message"] and f["path"].endswith("SWE-3.2.yaml") for f in data["findings"])

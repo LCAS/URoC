@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -26,6 +27,10 @@ def cmd_validate(args) -> int:
     style = args.format or ("github" if os.environ.get("GITHUB_ACTIONS") else "text")
     errors = [f for f in findings if f.level == "error"]
     warnings = [f for f in findings if f.level == "warning"]
+    if style == "json":
+        print(json.dumps({"items": len(repo.items), "knowledge_areas": len(repo.kas),
+                          "findings": [vars(f) for f in errors + warnings]}, indent=1))
+        return 1 if errors or (args.strict and warnings) else 0
     for f in errors + warnings:
         print(f.format(style))
     print(f"\n{len(repo.items)} items in {len(repo.kas)} Knowledge Areas checked: "
@@ -121,7 +126,7 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("validate", help="check schemas, references and consistency")
     s.add_argument("--strict", action="store_true", help="treat warnings as errors")
-    s.add_argument("--format", choices=["text", "github"], help="output style (default: github in Actions)")
+    s.add_argument("--format", choices=["text", "github", "json"], help="output style (default: github in Actions; json for editors)")
     s.set_defaults(func=cmd_validate)
 
     s = sub.add_parser("generate", help="update generated indexes, diagrams and agent rules")

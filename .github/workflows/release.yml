@@ -33,8 +33,11 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: make check PY=python
       - run: make report PY=python
+      - run: make extension
       - uses: softprops/action-gh-release@v2
         with:
-          files: build/report/*.pdf
+          files: |
+            build/report/*.pdf
+            build/uroc-*.vsix
           prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true

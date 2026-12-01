@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "URoC: build and install VS Code extension",
+      "detail": "Builds tooling/vscode-uroc and installs it into this VS Code (needs Node.js and the code command)",
+      "type": "shell",
+      "command": "make extension-install",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "URoC: compile VS Code extension",
+      "detail": "Used by the 'Run URoC extension' launch configuration",
+      "type": "shell",
+      "command": "npm ci --no-audit --no-fund && npm run compile",
+      "options": { "cwd": "${workspaceFolder}/tooling/vscode-uroc" },
+      "problemMatcher": "$tsc",
+      "presentation": { "reveal": "silent", "panel": "shared" }
+    },
+    {
+      "label": "URoC: make check",
+      "type": "shell",
+      "command": "make check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "URoC: make generate",
+      "type": "shell",
+      "command": "make generate",
+      "problemMatcher": []
+    },
+    {
+      "label": "URoC: make report",
+      "type": "shell",
+      "command": "make report",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

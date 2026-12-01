@@ -11,4 +11,5 @@ GitHub Actions workflows that check, generate, report on and publish the Body of
 | `links.yml` | Weekly external link check |
 | `triage.yml` | Labels new issues by Knowledge Area |
 | `labels.yml` | Syncs repository labels from `.github/labels.yml` |
+| `vscode-extension.yml` | Tests and packages the VS Code extension in `tooling/vscode-uroc/` |
 | `release.yml` | Builds release assets for `v*` tags |

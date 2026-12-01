@@ -26,4 +26,13 @@ A useful first exercise is to read `bok/SWE/items/SWE-3.2.yaml`, the README of `
 
 ## Editors
 
-VS Code picks up the schemas from `.vscode/settings.json` (install the recommended YAML extension), so you get autocompletion and errors while you type. Every data file also starts with a `yaml-language-server` comment, which other editors understand.
+**VS Code (recommended).** The URoC extension in `tooling/vscode-uroc/` gives you:
+- schema validation, and completion of real item ids, concepts and outcome codes;
+- hover and go to definition;
+- validation findings on save;
+- build commands;
+- an item browser.
+
+Install it with the task "URoC: build and install VS Code extension" or with `make extension-install`. See [the extension guide](vscode-extension.md).
+
+**Other editors.** Every data file starts with a `yaml-language-server` comment pointing to its schema, which most YAML-aware editors understand.

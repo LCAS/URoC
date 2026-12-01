@@ -4,6 +4,18 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 
 ## Unreleased
 
+### Added (VS Code extension, issue #7)
+- `tooling/vscode-uroc/`: VS Code extension with:
+  - schema validation;
+  - completion, hover and go to definition against the data model;
+  - `uroc validate` findings in the Problems panel;
+  - local build commands and tasks;
+  - Body of Knowledge, job profile and programme browsers;
+  - a New item command.
+- `.vscode/` tasks and launch configuration to build, install and run the extension.
+- `uroc validate --format json`.
+- `make extension`, `make extension-install`, `make extension-test`; CI workflow `vscode-extension.yml`.
+
 ### Added (job profiles, issue #5)
 - `profiles/` with a schema and two fictional example profiles (field robotics engineer, robotics software engineer).
 - Validation, generated profile index, programme-by-profile fit matrix and item demand table.

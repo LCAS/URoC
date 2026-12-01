@@ -69,6 +69,7 @@ nav:
       - Job profiles: job-profiles.md
       - Review and release: review-and-release.md
       - CI: ci.md
+      - VS Code extension: vscode-extension.md
       - AI agents: agents.md
 validation:
   links:

@@ -34,6 +34,7 @@ URoC, the UK Robotics Curriculum, is an open, versioned reference curriculum (Bo
 | `profiles/` | Job profiles describe roles that robotics graduates and technicians go into, in terms of Body of Knowledge items and the depth each role needs. |
 | `schema/` | JSON Schemas (draft 2020-12) that define every data file in the repository. |
 | `scope/` | This folder is the evidence trail for why the Body of Knowledge looks the way it does. |
+| `tooling/` | Editor and authoring tools that make it easier to write URoC content. |
 | `tools/` | `uroc` is the command-line tool that keeps the repository consistent. |
 | `.github/` | GitHub Actions workflows that check, generate, report on and publish the Body of Knowledge, documented in detail in `docs/ci.md`. |
 | `.claude/` | Project configuration for Claude Code. |
@@ -126,8 +127,18 @@ See `docs/job-profiles.md`.
 
 **Add a Knowledge Area.** This is a steering group decision. Add it to `bok/knowledge-areas.yaml`, then create `bok/<KA>/README.md` (copy another and keep its headings and markers) and `bok/<KA>/items/`.
 
+**Work in VS Code.**
+- Open the repository and run the task "URoC: build and install VS Code extension", or `make extension-install`.
+- The extension gives schema validation, completion of item ids, concepts and outcome codes, hover, go to definition, `uroc validate` findings on save, build commands and an item browser.
+- See `tooling/vscode-uroc/README.md`.
+
+**Change the VS Code extension.**
+- Source is in `tooling/vscode-uroc/src/`. Keep data-model logic in `src/core/`, which has no VS Code imports, and add unit tests in `src/test/unit/`.
+- Run `make extension-test`, and the integration tests described in the extension README.
+- New commands or settings go in `tooling/vscode-uroc/package.json` and its README.
+
 **Change the tooling.**
-- Code is in `tools/uroc/` and tests are in `tools/tests/`.
+- Code is in `tools/uroc/` and tests are in `tools/tests/`. The VS Code extension reads `uroc validate --format json`, so keep that output stable.
 - Add a test for every new check.
 - Keep check messages actionable: say what is wrong and how to fix it.
 
@@ -151,6 +162,9 @@ Generated from the `Makefile`. Set up once with `make setup`, which creates `.ve
 | `make report-html` | Same as report, without PDF rendering |
 | `make site` | Build the documentation website into build/site |
 | `make serve` | Preview the documentation website locally |
+| `make extension` | Build the VS Code extension into build/uroc-<version>.vsix |
+| `make extension-install` | Build the VS Code extension and install it with the code command |
+| `make extension-test` | Unit tests of the VS Code extension |
 | `make clean` | Remove build outputs |
 <!-- END GENERATED:commands -->
 

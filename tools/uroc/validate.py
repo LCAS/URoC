@@ -31,7 +31,7 @@ SCHEMA_FOR_KIND = {
 README_DIRS = [
     "scope", "scope/workshops", "scope/position-papers", "scope/surveys",
     "bok", "mappings", "mappings/frameworks", "mappings/crosswalks",
-    "mappings/programmes", "labs", "patterns", "profiles", "schema", "tools", "docs",
+    "mappings/programmes", "labs", "patterns", "profiles", "tooling", "tooling/vscode-uroc", "schema", "tools", "docs",
     ".claude", ".github/workflows",
 ]
 KA_README_HEADINGS = ["## Scope", "## Maintainers"]
@@ -41,7 +41,7 @@ AGENT_DOC_GLOBS = [
     "AGENTS.md", "CLAUDE.md", "README.md", "CONTRIBUTING.md", "GOVERNANCE.md",
     ".github/copilot-instructions.md", ".github/instructions/*.md",
     ".claude/commands/*.md", "docs/*.md", "*/README.md", "bok/*/README.md",
-    "mappings/*/README.md", "profiles/README.md",
+    "mappings/*/README.md", "profiles/README.md", "tooling/README.md", "tooling/*/README.md",
 ]
 
 
@@ -369,7 +369,7 @@ def _looks_like_path(tok: str) -> bool:
         return True
     if "/" in tok:
         first = tok.split("/")[0]
-        return first in {"bok", "mappings", "labs", "patterns", "profiles", "scope", "schema", "tools",
+        return first in {"bok", "mappings", "labs", "patterns", "profiles", "tooling", "scope", "schema", "tools",
                          "docs", ".github", ".claude", "build"} and not tok.startswith("build/")
     return False
 
