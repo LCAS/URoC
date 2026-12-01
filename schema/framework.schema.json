@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "URoC external framework",
+  "description": "mappings/frameworks/<id>.yaml: an external framework's outcome list (AHEP4, ST1317, CS2023, ...).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "short_name", "version", "source", "verified", "outcomes"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Must equal the file name and the crosswalk suffix (bok-<id>.csv)."},
+    "name": {"type": "string"},
+    "short_name": {"type": "string"},
+    "version": {"type": "string"},
+    "source": {"type": "string", "format": "uri"},
+    "verified": {"type": "boolean", "description": "true once checked word for word against the official source."},
+    "note": {"type": "string"},
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "title"],
+        "properties": {
+          "code": {"type": "string"},
+          "title": {"type": "string", "description": "Short title or paraphrase; use 'text' for official wording."},
+          "text": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schema/programme.schema.json
+# A fictional programme that shows how a mapping works. It is deliberately
+# incomplete so that the generated report shows gaps.
+programme: BEng (Hons) Robotics (worked example)
+institution: Example University
+award: BEng (Hons)
+fictional: true
+bok_version: "0.1"
+contact: example-contact  # fictional example, no real person
+accreditation: [IET]
+accreditation_frameworks: [ahep4]
+modules:
+  - code: ROB1001
+    title: Robotics Project 1, design and collaboration
+    credits: 20
+    level: 4
+    covers:
+      SYS-1.1: assessed
+      SWE-1.1: assessed
+      PRO-1.1: taught
+  - code: ROB1002
+    title: Mathematics and Kinematics for Robotics
+    credits: 20
+    level: 4
+    covers:
+      KIN-1.1: assessed
+  - code: ROB2001
+    title: Robot Software Engineering
+    credits: 20
+    level: 5
+    covers:
+      SWE-2.1: assessed
+      SWE-3.2: assessed
+      AIE-1.1: assessed
+      AIE-1.3: taught
+  - code: ROB2002
+    title: Mobile Robotics
+    credits: 20
+    level: 5
+    covers:
+      EST-1.1: assessed
+      PLAN-1.1: assessed
+      SIM-1.1: assessed
+  - code: ROB3001
+    title: Robotics Project 3, deployment
+    credits: 40
+    level: 6
+    covers:
+      SYS-2.1: assessed
+      SIM-2.3: assessed
+      OPS-1.1: assessed
+      PRO-1.1: assessed

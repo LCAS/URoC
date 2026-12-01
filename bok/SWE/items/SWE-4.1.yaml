@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SWE-4.1
+title: Contributing to an existing codebase
+ka: SWE
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can read, debug and extend a multi-component robot codebase they did not write, delivering a
+  tested, reviewed change that respects its existing architecture and interfaces.
+evidenced_by: A merged change to an unfamiliar codebase, with tests, review responses and a debugging log.
+concepts: [code-review, observability, interfaces]
+requires: [SWE-3.2, SYS-2.1]
+reference_implementation: [ROS 2 tooling (ros2 topic, ros2 bag, rqt), a debugger]
+example_assessment: Fix a seeded fault and add a small feature to a shared navigation stack, through a pull request.

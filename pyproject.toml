@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uroc-tools"
+version = "0.1.0"
+description = "Validation, generation and reporting tools for URoC, the UK Robotics Curriculum"
+readme = "tools/README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.21",
+  "Markdown>=3.5",
+]
+
+[project.optional-dependencies]
+pdf = ["playwright>=1.44"]
+docs = ["mkdocs-material>=9.5"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+uroc = "uroc.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "tools"}
+packages = ["uroc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tools/tests"]

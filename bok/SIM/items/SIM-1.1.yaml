@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SIM-1.1
+title: Physics simulation and sensor models
+ka: SIM
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can build a simulation of a robot and its environment, configure sensor models with realistic
+  noise, and state which behaviours the simulation can and cannot be trusted to predict.
+evidenced_by: A working simulation with documented assumptions and known limitations of its sensor models.
+concepts: [physics-simulation, sensor-models]
+requires: [KIN-1.1]
+reference_implementation: [Gazebo, Isaac Sim, MuJoCo, Webots]
+example_assessment: Model a teaching robot in simulation and compare its simulated lidar with a real scan.

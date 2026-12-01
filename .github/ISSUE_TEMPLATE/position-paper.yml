@@ -1,0 +1,33 @@
+name: Position paper
+description: Scoping input on what the Body of Knowledge should contain
+title: "[Position paper]: "
+labels: ["type:position-paper"]
+body:
+  - type: markdown
+    attributes:
+      value: One to two pages is ideal. Accepted papers are published in scope/position-papers/ under CC BY 4.0 with your name.
+  - type: input
+    id: authors
+    attributes:
+      label: Authors and organisations
+    validations:
+      required: true
+  - type: dropdown
+    id: perspective
+    attributes:
+      label: Perspective
+      options: [Educator, Employer or industry, Student or graduate, Other]
+  - type: textarea
+    id: paper
+    attributes:
+      label: Your position
+      description: What graduates lack, what URoC should include or change, and your evidence.
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree to publication under CC BY 4.0
+          required: true

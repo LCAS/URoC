@@ -1,0 +1,39 @@
+# Mapping a programme
+
+Mapping your degree to URoC gives you:
+- an external reference point for validation and periodic review;
+- a draft evidence matrix for accreditation;
+- stage 1 recognition: self-declared alignment.
+
+## Steps
+
+1. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution>-<programme>.yaml`.
+2. List your modules with code, title, credits and FHEQ level.
+3. For each module, add the BoK items it covers under `covers`:
+   - `assessed`: a summative assessment provides evidence for the item's outcome;
+   - `taught`: the item is covered in teaching but not assessed.
+4. Set `accreditation_frameworks` to the frameworks you want matrices for (for example `[ahep4]`).
+5. Run `make validate` and `make programme-reports`, or just open a pull request. CI comments with the report.
+
+## Reading the report
+
+The report for the fictional example (`mappings/programmes/example-university-beng-robotics.yaml`) shows each section:
+
+- **Core coverage.** This is the share of Core items that are assessed, compared with `mappings/coverage-rules.yaml`. Stage 2 (community recognition) also requires at least one assessed Core item in each listed Knowledge Area.
+- **Taught but not assessed.** These are candidates for an extra assessment component.
+- **Not covered.** These are Core items your programme does not address.
+- **Evidence matrix.** This is modules against framework outcomes, derived through the crosswalks:
+  - **A**: assessed, primary mapping;
+  - **a**: assessed, supporting;
+  - **T**: taught, primary;
+  - **t**: taught, supporting.
+
+  Outcomes with no BoK evidence may still be met by content outside the BoK, such as general engineering science.
+
+## Keeping it current
+
+Record the `bok_version` you mapped against. When a new version is released, the changelog lists new and deprecated item ids, and validation warns about mappings that use deprecated items.
+
+## Confidentiality
+
+Only the programme's own team should publish its mapping. If you would like feedback before publishing, ask a maintainer for a private review.

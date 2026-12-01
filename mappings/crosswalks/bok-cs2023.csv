@@ -1,0 +1,16 @@
+bok_id,outcome,strength,rationale
+SYS-2.1,SE,primary,Software architecture and interfaces
+SYS-2.1,PDC,supporting,Distributed components and messaging
+SYS-4.1,SEC,supporting,Security weaknesses as hazards
+SWE-1.1,SE,primary,Version control and review
+SWE-2.1,SE,primary,Build and packaging
+SWE-3.2,SE,primary,Testing and continuous integration
+SWE-4.1,SE,primary,Working in an existing codebase
+AIE-1.1,SE,primary,Specification-first development
+AIE-1.3,SE,primary,Verification of generated code
+AIE-1.3,SEP,supporting,Accountability
+SIM-1.1,SPD,primary,Robot platforms and simulation
+KIN-1.1,MSF,primary,Linear algebra for transforms
+EST-1.1,AI,primary,Probabilistic reasoning
+PLAN-1.1,AI,primary,Search and planning
+PRO-1.1,SEP,primary,Ethics and professionalism

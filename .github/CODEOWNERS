@@ -1,0 +1,23 @@
+# Code owners: each Knowledge Area maintainer team reviews changes to its
+# folder, enforced when branch protection requires code owner review.
+# No owners are assigned yet. Teams will be created once the working group
+# has appointed maintainers (see GOVERNANCE.md); then uncomment the lines.
+
+# Default owners (repository maintainers)
+# *                             @LCAS/uroc-maintainers
+
+# Knowledge Area maintainers
+# /bok/SYS/                     @LCAS/uroc-ka-sys
+# /bok/SWE/                     @LCAS/uroc-ka-swe
+# /bok/AIE/                     @LCAS/uroc-ka-aie
+# /bok/SIM/                     @LCAS/uroc-ka-sim
+# /bok/OPS/                     @LCAS/uroc-ka-ops
+
+# Mappings team
+# /mappings/                    @LCAS/uroc-mappings
+
+# Governance-sensitive files: steering group
+# /schema/                      @LCAS/uroc-steering
+# /bok/knowledge-areas.yaml     @LCAS/uroc-steering
+# /mappings/coverage-rules.yaml @LCAS/uroc-steering
+# /GOVERNANCE.md                @LCAS/uroc-steering

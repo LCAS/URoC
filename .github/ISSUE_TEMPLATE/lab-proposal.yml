@@ -1,0 +1,40 @@
+name: Lab proposal
+description: Propose an open lab, or apply for a lab bursary
+title: "[Lab]: "
+labels: ["type:lab"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Lab title
+    validations:
+      required: true
+  - type: input
+    id: covers
+    attributes:
+      label: Items covered (ids)
+      placeholder: SIM-2.3, EST-1.1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What students do
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and hardware
+      placeholder: ROS 2, Gazebo, shared low-cost robots
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Current state
+      options: [Idea, Used locally and could be opened up, Already open source]
+  - type: checkboxes
+    id: bursary
+    attributes:
+      label: Funding
+      options:
+        - label: I would like to apply for a lab bursary when a round is open

@@ -1,0 +1,16 @@
+name: Tooling, CI or documentation
+description: Problems or ideas for the uroc tool, workflows, website or guides
+title: "[Tooling]: "
+labels: ["type:tooling"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command or workflow and its output
+      render: shell

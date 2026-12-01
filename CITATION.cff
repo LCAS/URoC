@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "URoC: the UK Robotics Curriculum"
+message: "If you align a programme with URoC or build on it, please cite the version you used."
+type: dataset
+authors:
+  - name: "UK ROS Education working group"
+  - family-names: Hanheide
+    given-names: Marc
+    affiliation: "Lincoln Centre for Autonomous Systems, University of Lincoln"
+repository-code: "https://github.com/LCAS/URoC"
+license: CC-BY-4.0
+version: 0.1.0-draft
+keywords: [robotics, curriculum, body of knowledge, education, ROS 2, accreditation]

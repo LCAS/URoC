@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LCAS/URoC/schema/item.schema.json",
+  "title": "URoC Body of Knowledge item",
+  "description": "One competency in the Body of Knowledge. Stored as bok/<KA>/items/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "ka", "tier", "status", "since", "outcome", "evidenced_by", "concepts"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]+\\.[0-9]+$", "description": "Stable identifier <KA>-<major>.<minor>, e.g. SWE-3.2. Never reused or renumbered."},
+    "title": {"type": "string", "minLength": 3, "maxLength": 80, "description": "Short title, sentence case."},
+    "ka": {"type": "string", "pattern": "^[A-Z]{2,4}$", "description": "Knowledge Area code; must match the folder and the id prefix."},
+    "tier": {"enum": ["core", "extended"], "description": "core: every robotic systems graduate; extended: programmes choose depth."},
+    "status": {"enum": ["draft", "review", "stable", "deprecated"], "description": "Lifecycle state; see docs/review-and-release.md."},
+    "since": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$", "description": "BoK version in which the item first appeared, e.g. 0.1."},
+    "outcome": {"type": "string", "minLength": 20, "description": "Learning outcome starting 'The graduate can ...', tool-independent."},
+    "evidenced_by": {"type": "string", "minLength": 10, "description": "What a student produces that shows the outcome is met."},
+    "concepts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}, "description": "Concept ids from bok/concepts.yaml; link items across Knowledge Areas."},
+    "indicative_content": {"type": "array", "items": {"type": "string"}, "description": "Topics a module would typically cover."},
+    "reference_implementation": {"type": "array", "items": {"type": "string"}, "description": "Current tools used to teach it (e.g. ROS 2 packages); reviewed every release, never part of the outcome."},
+    "example_assessment": {"type": "string", "description": "One concrete assessment that would evidence the outcome."},
+    "requires": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]+\\.[0-9]+$"}, "description": "Prerequisite items (any Knowledge Area). Must not form cycles."},
+    "related": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]+\\.[0-9]+$"}, "description": "Related items that are not prerequisites."},
+    "replaced_by": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]+\\.[0-9]+$"}, "description": "Only for deprecated items: what replaces them."},
+    "deprecation_note": {"type": "string", "description": "Only for deprecated items without a replacement: why it was removed."},
+    "notes": {"type": "string", "description": "Editorial notes for maintainers; not shown as part of the outcome."}
+  }
+}

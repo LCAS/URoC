@@ -1,0 +1,40 @@
+name: Comment on an item
+description: Question, criticism or improvement for an existing Body of Knowledge item
+title: "[ITEM-ID]: "
+labels: ["type:item-comment"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reviewing! Put the item id in the title and the field below (for example SWE-3.2). The issue is labelled for its Knowledge Area automatically.
+  - type: input
+    id: item
+    attributes:
+      label: Item id
+      placeholder: SWE-3.2
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of comment?
+      options:
+        - Outcome wording is unclear or wrong
+        - Tier (Core or Extended) should change
+        - Prerequisites are missing or wrong
+        - Evidence or example assessment does not fit
+        - Mapping to a framework is wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment
+      description: What should change, and why? Suggested wording is very welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: perspective
+    attributes:
+      label: Your perspective
+      options: [Educator, Employer or industry, Student or graduate, Other]

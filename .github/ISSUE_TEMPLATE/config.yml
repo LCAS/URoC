@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discuss an open question
+    url: https://github.com/LCAS/URoC/discussions
+    about: Open-ended questions about scope, Knowledge Areas or governance.
+  - name: How URoC works
+    url: https://github.com/LCAS/URoC/blob/main/docs/how-it-works.md
+    about: The repository structure, data model and process.

@@ -1,0 +1,24 @@
+name: Mapping correction
+description: A crosswalk row or framework entry is wrong or missing
+title: "[Mapping]: "
+labels: ["type:mapping"]
+body:
+  - type: input
+    id: framework
+    attributes:
+      label: Framework
+      placeholder: ahep4, cs2023, st1317, ...
+    validations:
+      required: true
+  - type: input
+    id: rows
+    attributes:
+      label: Item ids and outcome codes concerned
+      placeholder: SYS-4.1 -> C9
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change and why
+      description: For framework text, please cite the official source.
+    validations:
+      required: true

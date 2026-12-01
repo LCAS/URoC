@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: OPS-1.1
+title: Field trials and incident reporting
+ka: OPS
+tier: extended
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can plan and run a time-boxed field trial, collect logs and reliability metrics, and write an
+  incident and performance report that identifies root causes.
+evidenced_by: A trial plan, the recorded data and an incident and performance report.
+concepts: [field-trials, reliability-metrics, observability]
+requires: [SIM-2.3, SYS-4.1]
+example_assessment: Run a one-day trial of a team robot and report interventions per kilometre with root causes.

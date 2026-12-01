@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SIM-2.3
+title: Sim-to-real validation
+ka: SIM
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can design a simulation test campaign that exposes a failure mode, confirm or refute it on
+  physical hardware, and explain the differences between simulated and real behaviour.
+evidenced_by: A test plan, simulation and hardware logs, and a short gap analysis.
+concepts: [sim-to-real, physics-simulation, hardware-in-the-loop]
+requires: [SIM-1.1, SWE-3.2]
+reference_implementation: [Gazebo with ros_gz bridge, shared teaching robots booked in slots]
+example_assessment: Find a localisation failure in simulation, then reproduce it on a shared robot in a booked slot.
+notes: >
+  Also a way to manage hardware cost: students develop in simulation and validate on shared robots, rather than
+  each needing a robot (2026 workshop discussion).

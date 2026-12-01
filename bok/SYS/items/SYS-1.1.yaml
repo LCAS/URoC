@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SYS-1.1
+title: Requirements and operational context
+ka: SYS
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can elicit, write and prioritise requirements for a robotic system from an application brief,
+  including the operational context, constraints and acceptance criteria, and trace them to design decisions.
+evidenced_by: A requirements specification with operational context and acceptance criteria, traced to a design.
+concepts: [requirements, operational-context]
+indicative_content:
+  - Stakeholders, use cases and concept of operations
+  - Functional and non-functional requirements; measurable acceptance criteria
+  - Traceability from requirements to architecture and tests
+example_assessment: Given a brief for a crop-monitoring robot, produce a requirements specification and defend the priorities in a review.

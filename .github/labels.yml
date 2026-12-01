@@ -1,0 +1,26 @@
+# Repository labels, synced by .github/workflows/labels.yml.
+- {name: "ka:SYS", color: "002D5F", description: "Systems thinking and architecture"}
+- {name: "ka:SWE", color: "002D5F", description: "Professional robotics software development"}
+- {name: "ka:AIE", color: "002D5F", description: "AI-assisted engineering"}
+- {name: "ka:SIM", color: "002D5F", description: "Simulation and digital twins"}
+- {name: "ka:OPS", color: "002D5F", description: "Deployment, operations and reliability"}
+- {name: "ka:MATH", color: "0096FF", description: "Mathematics for robotics"}
+- {name: "ka:KIN", color: "0096FF", description: "Kinematics and dynamics"}
+- {name: "ka:CTRL", color: "0096FF", description: "Control"}
+- {name: "ka:PER", color: "0096FF", description: "Perception"}
+- {name: "ka:EST", color: "0096FF", description: "State estimation"}
+- {name: "ka:PLAN", color: "0096FF", description: "Planning"}
+- {name: "ka:LRN", color: "0096FF", description: "Learning for robotics"}
+- {name: "ka:HW", color: "0096FF", description: "Hardware and embedded systems"}
+- {name: "ka:MAN", color: "0096FF", description: "Manipulation"}
+- {name: "ka:HRI", color: "0096FF", description: "Human-robot interaction"}
+- {name: "ka:PRO", color: "6F42C1", description: "Professional practice"}
+- {name: "type:item-comment", color: "E8EFF7", description: "Comment on an existing item"}
+- {name: "type:new-item", color: "E8EFF7", description: "Proposal for a new item"}
+- {name: "type:mapping", color: "E8EFF7", description: "Framework, crosswalk or programme mapping"}
+- {name: "type:lab", color: "E8EFF7", description: "Open lab proposal or registration"}
+- {name: "type:position-paper", color: "E8EFF7", description: "Scoping input"}
+- {name: "type:tooling", color: "E8EFF7", description: "Tools, CI or documentation"}
+- {name: "type:links", color: "E8EFF7", description: "Broken links"}
+- {name: "governance", color: "D93F0B", description: "Needs a steering group decision"}
+- {name: "public-review", color: "FBCA04", description: "Raised during a release's public review window"}

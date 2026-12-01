@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schema/framework.schema.json
+id: st1317
+name: Robotics engineer (degree) apprenticeship standard, Level 6
+short_name: ST1317
+version: "1.2"
+source: https://skillsengland.education.gov.uk/apprenticeships/st1317-v1-2
+verified: false
+note: >
+  Placeholder. The knowledge, skills and behaviours (KSBs) are to be copied from the published standard by a
+  maintainer, with their official codes, before a crosswalk is added. Do not invent codes.
+outcomes: []

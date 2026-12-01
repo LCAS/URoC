@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PLAN-1.1
+title: Navigation in a known map
+ka: PLAN
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can configure and evaluate a navigation system that combines localisation, global and local
+  planning and control to reach goals in a known map.
+evidenced_by: A navigation configuration with evaluation results across repeated runs.
+concepts: [path-planning, navigation]
+requires: [EST-1.1, SYS-2.1]
+reference_implementation: [Nav2]
+example_assessment: Configure a navigation stack for a teaching robot and report success rate over twenty goals.

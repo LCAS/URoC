@@ -1,0 +1,9 @@
+{
+  "name": "uroc-render",
+  "private": true,
+  "description": "Front-end assets used to render Mermaid diagrams in URoC PDF reports",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "mermaid": "11.4.1"
+  }
+}

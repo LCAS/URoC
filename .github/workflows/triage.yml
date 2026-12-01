@@ -1,0 +1,39 @@
+name: Issue triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const body = `${context.payload.issue.title}\n${context.payload.issue.body || ''}`;
+            const ids = [...new Set(body.match(/\b[A-Z]{2,4}-\d+\.\d+\b/g) || [])];
+            const kas = fs.readdirSync('bok').filter(d => fs.statSync(path.join('bok', d)).isDirectory());
+            const labels = new Set();
+            const unknown = [];
+            for (const id of ids) {
+              const ka = id.split('-')[0];
+              if (!kas.includes(ka)) { unknown.push(id); continue; }
+              labels.add(`ka:${ka}`);
+              if (!fs.existsSync(path.join('bok', ka, 'items', `${id}.yaml`))) unknown.push(id);
+            }
+            if (labels.size) {
+              await github.rest.issues.addLabels({...context.repo, issue_number: context.issue.number, labels: [...labels]});
+            }
+            if (unknown.length && context.payload.action === 'opened') {
+              await github.rest.issues.createComment({...context.repo, issue_number: context.issue.number,
+                body: `Thanks! These ids do not match an existing item: ${unknown.join(', ')}. ` +
+                      `If you are proposing new items that is fine; otherwise please check the id in \`bok/<KA>/README.md\`.`});
+            }

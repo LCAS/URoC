@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/framework.schema.json
+id: ahep4
+name: Engineering Council AHEP fourth edition, learning outcomes for BEng (Hons) degrees accredited for CEng
+short_name: AHEP4
+version: "4th edition (in force from 2024)"
+source: https://www.engc.org.uk/media/1bvlh55m/defining-characteristics-and-learning-outcomes-aaqa-first-edition-and-ahep-fourth-edition-v15.pdf
+verified: false
+note: >
+  Titles are short paraphrases of outcomes C1 to C18 for orientation only. Before any accreditation use, a
+  maintainer must check them against the official table and add the exact wording in 'text', then set
+  verified to true. M outcomes (MEng) can be added as a separate framework file.
+outcomes:
+  - {code: C1, title: "Apply mathematics, science and engineering principles to complex problems"}
+  - {code: C2, title: "Formulate and analyse complex problems to reach substantiated conclusions"}
+  - {code: C3, title: "Select and apply computational and analytical techniques; recognise their limitations"}
+  - {code: C4, title: "Select and evaluate technical literature and other sources"}
+  - {code: C5, title: "Design solutions for complex problems that meet a combination of needs"}
+  - {code: C6, title: "Apply an integrated or systems approach to complex problems"}
+  - {code: C7, title: "Evaluate environmental and societal impact; minimise adverse impacts"}
+  - {code: C8, title: "Identify and analyse ethical concerns; make reasoned ethical choices"}
+  - {code: C9, title: "Use a risk management process to identify, evaluate and mitigate risks"}
+  - {code: C10, title: "Adopt a holistic and proportionate approach to mitigating security risks"}
+  - {code: C11, title: "Adopt an inclusive approach to engineering practice"}
+  - {code: C12, title: "Use practical laboratory and workshop skills to investigate complex problems"}
+  - {code: C13, title: "Select and apply materials, equipment, technologies and processes; recognise limitations"}
+  - {code: C14, title: "Discuss quality management systems and continuous improvement"}
+  - {code: C15, title: "Apply engineering management principles, commercial context and legal matters"}
+  - {code: C16, title: "Function effectively as an individual and as a member or leader of a team"}
+  - {code: C17, title: "Communicate effectively with technical and non-technical audiences"}
+  - {code: C18, title: "Plan and record self-learning and development"}

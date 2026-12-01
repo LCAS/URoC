@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SYS-4.1
+title: Hazard analysis and the hazard log
+ka: SYS
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can identify hazards of a robot operating near people or property, including those caused by
+  software faults and security weaknesses, assess the risks and record proportionate controls in a hazard log.
+evidenced_by: A hazard log linked to the system architecture, with risk ratings and controls.
+concepts: [hazard-analysis, functional-safety, security-by-design]
+requires: [SYS-2.1]
+indicative_content:
+  - Hazard identification methods (e.g. FMEA, HAZOP-style reviews)
+  - Awareness of ISO 10218, ISO 3691-4, ISO 13482 and IEC 61508
+  - Cyber-security weaknesses as safety hazards in physical systems
+example_assessment: Extend a team's architecture with a hazard log and present the three highest risks and their controls.
+notes: >
+  The 2026 workshop asked whether safe and secure physical systems should become a separate Knowledge Area.
+  Until that is decided, this item carries the security-by-design concept. See scope/scope.md.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/framework.schema.json
+id: cs2023
+name: ACM/IEEE-CS/AAAI Computer Science Curricula 2023, Knowledge Areas
+short_name: CS2023
+version: "2023"
+source: https://csed.acm.org/final-report/
+verified: false
+note: Mapped at Knowledge Area level only. Mapping to individual knowledge units can be added later.
+outcomes:
+  - {code: AI, title: "Artificial Intelligence"}
+  - {code: AL, title: "Algorithmic Foundations"}
+  - {code: AR, title: "Architecture and Organization"}
+  - {code: DM, title: "Data Management"}
+  - {code: FPL, title: "Foundations of Programming Languages"}
+  - {code: GIT, title: "Graphics and Interactive Techniques"}
+  - {code: HCI, title: "Human-Computer Interaction"}
+  - {code: MSF, title: "Mathematical and Statistical Foundations"}
+  - {code: NC, title: "Networking and Communication"}
+  - {code: OS, title: "Operating Systems"}
+  - {code: PDC, title: "Parallel and Distributed Computing"}
+  - {code: SDF, title: "Software Development Fundamentals"}
+  - {code: SE, title: "Software Engineering"}
+  - {code: SEC, title: "Security"}
+  - {code: SEP, title: "Society, Ethics and Professionalism"}
+  - {code: SF, title: "Systems Fundamentals"}
+  - {code: SPD, title: "Specialized Platform Development"}

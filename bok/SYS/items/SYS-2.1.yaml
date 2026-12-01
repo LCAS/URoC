@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: SYS-2.1
+title: System architecture and interfaces
+ka: SYS
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can design a component architecture for a robotic system, specify the interfaces between
+  components, including data, timing and quality-of-service, and justify the trade-offs made.
+evidenced_by: An architecture description with interface specifications and a rationale for the main trade-offs.
+concepts: [architecture, interfaces, middleware]
+requires: [SYS-1.1]
+reference_implementation: [ROS 2 interfaces (msg, srv, action), ROS 2 QoS profiles]
+example_assessment: Produce and defend an architecture with interface specifications for a delivery robot.

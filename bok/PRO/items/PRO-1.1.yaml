@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-1.1
+title: Ethics and accountability in AI-assisted engineering
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can identify the ethical, legal and safety implications of a robotic system and of their own use
+  of AI tools, and make reasoned choices informed by professional codes of conduct.
+evidenced_by: A reflective statement on a project's ethical issues and the student's own use of AI tools.
+concepts: [ethics, accountability]
+example_assessment: Write a one-page reflection on the risks of a team robot and how AI tools were used and checked.
