@@ -97,7 +97,7 @@ Open the repository folder in VS Code, then run the task **URoC: build and insta
 make extension-install
 ```
 
-This needs Node.js 20 or later and the `code` command on your PATH. In VS Code, run "Shell Command: Install 'code' command in PATH" from the Command Palette if it is missing. Reload the window afterwards.
+This needs Node.js 20 or later and the `code` command on your PATH. In VS Code, run "Shell Command: Install 'code' command in PATH" from the Command Palette if it is missing. **Reload the window afterwards**.
 
 Alternatively, download the `.vsix` file from the latest run of the "VS Code extension" workflow on GitHub (artefact `uroc-vscode-extension`). Then use **Extensions > ... > Install from VSIX**.
 
