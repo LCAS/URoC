@@ -13,6 +13,7 @@ dependencies = [
   "PyYAML>=6.0",
   "jsonschema>=4.21",
   "Markdown>=3.5",
+  "pytest>=9.2.0",
 ]
 
 [project.optional-dependencies]
