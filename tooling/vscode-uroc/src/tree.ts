@@ -113,7 +113,7 @@ export class ProgrammesTree extends BaseTree {
           return mn;
         }),
       );
-      n.description = `${p.institution}${p.fictional ? " · example" : ""}`;
+      n.description = `${p.institutionName}${p.fictional ? " · example" : ""}`;
       n.iconPath = new vscode.ThemeIcon("mortar-board");
       n.command = openCommand(p.file);
       return n;

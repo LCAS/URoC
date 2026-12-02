@@ -22,6 +22,7 @@ SCHEMA_FOR_KIND = {
     "concepts": "concepts.schema.json",
     "framework": "framework.schema.json",
     "programme": "programme.schema.json",
+    "institutions": "institutions.schema.json",
     "labs": "labs.schema.json",
     "coverage-rules": "coverage-rules.schema.json",
     "profile": "profile.schema.json",
@@ -254,11 +255,30 @@ def check_programmes(repo: Repo) -> list[Finding]:
                     out.append(_warn(path, f"module {mod.get('code')}: {item_id} is deprecated"))
                 if level not in COVERAGE_LEVELS:
                     out.append(_err(path, f"module {mod.get('code')}: {item_id} must be 'taught' or 'assessed'"))
+        inst_id = prog.get("institution")
+        inst = repo.institutions.get(inst_id)
+        if inst is None:
+            out.append(_err(path, f"unknown institution '{inst_id}': add it to mappings/institutions.yaml "
+                                  "or use an existing institution id"))
+        else:
+            if bool(inst.get("fictional")) != bool(prog.get("fictional")):
+                out.append(_err(path, f"programme fictional={bool(prog.get('fictional'))} but institution "
+                                      f"'{inst_id}' fictional={bool(inst.get('fictional'))}: fictional programmes "
+                                      "belong to fictional institutions and real ones to real institutions"))
+            if not prog["_path"].stem.startswith(f"{inst_id}-"):
+                out.append(_warn(path, f"file name should start with the institution id: {inst_id}-<programme>.yaml"))
         fws = prog.get("accreditation_frameworks", []) or []
         for fw in fws:
             if fw not in repo.frameworks:
                 out.append(_err(path, f"unknown framework '{fw}'"))
     return out
+
+
+def check_institutions(repo: Repo) -> list[Finding]:
+    used = {p.get("institution") for p in repo.programmes}
+    path = "mappings/institutions.yaml"
+    return [_warn(path, f"institution '{i}' has no programme mapping; remove it or add a mapping")
+            for i in repo.institutions if i not in used]
 
 
 def check_labs(repo: Repo) -> list[Finding]:
@@ -382,6 +402,7 @@ def run_all(repo: Repo, uroc_commands: list[str]) -> list[Finding]:
     findings += check_knowledge_areas(repo)
     findings += check_items(repo)
     findings += check_crosswalks(repo)
+    findings += check_institutions(repo)
     findings += check_programmes(repo)
     findings += check_labs(repo)
     findings += check_profiles(repo)

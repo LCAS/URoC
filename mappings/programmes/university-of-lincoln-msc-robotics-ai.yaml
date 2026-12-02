@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/programme.schema.json
+# MSc Robotics and Artificial Intelligence, University of Lincoln, 2025-26.
+# Contributed by a member of the delivering school (L-CAS). Sources: the
+# programme specification (v1.1), curriculum map and assessment map for
+# 2025-26. Item coverage is inferred from the programme learning outcomes
+# (PLOs) each module delivers and assesses, so it is a first draft for the
+# module leaders to confirm. Modules with empty `covers` teach content that
+# BoK 0.1 has no items for yet (perception, machine learning, AI).
+programme: MSc Robotics and Artificial Intelligence
+institution: university-of-lincoln
+url: https://www.lincoln.ac.uk/course/robasyms/
+award: MSc
+fictional: false
+bok_version: "0.1"
+contact: marc-hanheide
+accreditation: []
+accreditation_frameworks: [cs2023]
+modules:
+  - code: CMP9765M
+    title: Foundations of Robotics
+    credits: 15
+    level: 7
+    covers:
+      KIN-1.1: assessed    # PLOs KU4, PS18; exam (100%)
+  - code: CMP9767M
+    title: Robot Programming
+    credits: 15
+    level: 7
+    covers:
+      KIN-1.1: taught      # PLO KU1
+      SIM-1.1: assessed    # PLO PS19, tools for autonomous systems
+      PLAN-1.1: assessed   # PLOs PS15, PS17; coursework (60% + 40%)
+      SWE-1.1: assessed    # PLOs PS21, TS26, team software development
+      SWE-2.1: assessed    # PLO PS21
+      SWE-3.2: assessed    # PLO PS21
+      AIE-1.1: assessed    # PLOs PS19, PS21, confirmed by the school
+      AIE-1.3: assessed    # PLOs PS19, PS21, confirmed by the school
+  - code: CMP9764M
+    title: Advanced Robotics
+    credits: 15
+    level: 7
+    covers:
+      EST-1.1: assessed    # PLOs KU6, PS17; exam (100%)
+      PLAN-1.1: taught     # PLO KU6
+  - code: CMP9135M
+    title: Computer Vision
+    credits: 15
+    level: 7
+    covers: {}             # perception: no BoK 0.1 items yet
+  - code: CMP9794M
+    title: Advanced Artificial Intelligence
+    credits: 15
+    level: 7
+    covers: {}             # AI reasoning: no BoK 0.1 items yet
+  - code: CMP9137M
+    title: Advanced Machine Learning
+    credits: 15
+    level: 7
+    covers: {}             # learning: no BoK 0.1 items yet
+  - code: CMP9766M
+    title: Frontiers of Robotics Research
+    credits: 15
+    level: 7
+    covers:
+      PRO-1.1: assessed    # PLOs IS12, IS14, TS27; coursework (100%)
+  - code: CMP9139M
+    title: Research Methods (MSc Computer Science)
+    credits: 15
+    level: 7
+    covers:
+      PRO-1.1: taught      # research ethics
+      SYS-4.1: taught      # PLO TS24, risk assessment
+  - code: CMP9140M
+    title: Research Project
+    credits: 60
+    level: 7
+    covers:
+      SYS-1.1: assessed    # PLOs IS9, PS15; dissertation (100%)
+      PRO-1.1: assessed    # PLO TS27
+      SYS-4.1: assessed    # PLO TS24, hazard log in the project

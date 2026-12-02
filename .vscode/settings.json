@@ -5,6 +5,7 @@
     "./schema/concepts.schema.json": "bok/concepts.yaml",
     "./schema/framework.schema.json": "mappings/frameworks/*.yaml",
     "./schema/programme.schema.json": "mappings/programmes/*.yaml",
+    "./schema/institutions.schema.json": "mappings/institutions.yaml",
     "./schema/labs.schema.json": "labs/registry.yaml",
     "./schema/coverage-rules.schema.json": "mappings/coverage-rules.yaml",
     "./schema/profile.schema.json": "profiles/*.yaml"

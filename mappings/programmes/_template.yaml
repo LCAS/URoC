@@ -3,7 +3,8 @@
 # fill it in, and open a pull request. CI will comment with your coverage
 # report and evidence matrix. See docs/mapping-a-programme.md.
 programme: BEng (Hons) Robotics
-institution: Your University
+institution: your-university   # id from mappings/institutions.yaml
+url: https://www.example.ac.uk/your-programme   # optional, public programme page
 award: BEng (Hons)
 fictional: false
 bok_version: "0.1"

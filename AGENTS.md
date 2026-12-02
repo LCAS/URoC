@@ -50,6 +50,7 @@ flowchart LR
   I --> X["mappings/crosswalks/bok-FW.csv"]
   F["mappings/frameworks/FW.yaml"] --> X
   I --> P["mappings/programmes/*.yaml"]
+  IN["mappings/institutions.yaml"] --> P
   I --> L["labs/registry.yaml"]
   I --> JP["profiles/*.yaml"]
   JP --> R
@@ -60,6 +61,7 @@ flowchart LR
 
 - An item belongs to exactly one Knowledge Area: its id prefix, its `ka` field and its folder must agree.
 - `requires` links items across Knowledge Areas and must not form cycles. `concepts` links items through shared ideas.
+- A programme mapping belongs to exactly one institution in `mappings/institutions.yaml`, referred to by id. Its file name starts with that id.
 - Crosswalks, programme mappings, job profiles and labs refer to items by id. Validation fails if an id does not exist.
 
 ## Item fields
@@ -108,7 +110,7 @@ A complete example is `bok/SWE/items/SWE-3.2.yaml`.
 
 **Add a concept.** Add an entry to `bok/concepts.yaml`, with a kebab-case id, a name and a definition of at least one sentence, plus optional `broader`. Unused concepts produce a warning.
 
-**Map a programme.** Copy `mappings/programmes/_template.yaml`, fill in the modules and run `make programme-reports`. See `docs/mapping-a-programme.md`.
+**Map a programme.** Add the institution to `mappings/institutions.yaml` if it is not there yet. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution id>-<programme>.yaml`, set `institution` to the id and `url` to the public programme page, fill in the modules and run `make programme-reports`. See `docs/mapping-a-programme.md`.
 
 **Add a job profile.**
 1. Copy `profiles/_template.yaml` to `profiles/profile-<role>.yaml`.

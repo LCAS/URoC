@@ -241,7 +241,13 @@ def build_site_source(repo: Repo, out: Path) -> Path:
     (out / "mappings").mkdir()
     for sub in ("frameworks", "crosswalks", "programmes"):
         src = repo.root / "mappings" / sub / "README.md"
-        (out / "mappings" / f"{sub}.md").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        text = src.read_text(encoding="utf-8")
+        if sub == "programmes":
+            # programme YAML files are not published; link to their generated reports instead
+            stems = {p["_path"].stem for p in repo.programmes}
+            text = re.sub(r"\]\(([a-z0-9-]+)\.yaml\)",
+                          lambda m: f"](report-{m.group(1)}.md)" if m.group(1) in stems else m.group(0), text)
+        (out / "mappings" / f"{sub}.md").write_text(text, encoding="utf-8")
     for p in repo.programmes:
         (out / "mappings" / f"report-{p['_path'].stem}.md").write_text(markdown_report(repo, p), encoding="utf-8")
     if repo.profiles:

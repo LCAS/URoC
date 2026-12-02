@@ -9,6 +9,7 @@ JSON Schemas (draft 2020-12) that define every data file in the repository. `mak
 | `concepts.schema.json` | `bok/concepts.yaml` |
 | `framework.schema.json` | `mappings/frameworks/*.yaml` |
 | `programme.schema.json` | `mappings/programmes/*.yaml` |
+| `institutions.schema.json` | `mappings/institutions.yaml` |
 | `labs.schema.json` | `labs/registry.yaml` |
 | `coverage-rules.schema.json` | `mappings/coverage-rules.yaml` |
 | `profile.schema.json` | `profiles/*.yaml`, one job profile each |

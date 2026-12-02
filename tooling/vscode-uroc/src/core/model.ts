@@ -64,9 +64,20 @@ export interface Module {
   covers: Record<string, string>;
 }
 
+export interface Institution {
+  id: string;
+  name: string;
+  url?: string;
+  fictional?: boolean;
+}
+
 export interface Programme {
   programme: string;
+  /** Institution id from mappings/institutions.yaml. */
   institution: string;
+  /** Display name of the institution, or the id if it is not registered. */
+  institutionName: string;
+  url?: string;
   fictional?: boolean;
   modules: Module[];
   file: string;
@@ -80,6 +91,7 @@ export interface UrocModel {
   concepts: Map<string, Concept>;
   frameworks: Map<string, Framework>;
   profiles: Profile[];
+  institutions: Map<string, Institution>;
   programmes: Programme[];
   errors: string[];
 }
@@ -118,6 +130,7 @@ export function loadModel(root: string): UrocModel {
     concepts: new Map(),
     frameworks: new Map(),
     profiles: [],
+    institutions: new Map(),
     programmes: [],
     errors,
   };
@@ -186,12 +199,23 @@ export function loadModel(root: string): UrocModel {
     }
   }
 
+  const instFile = path.join(root, "mappings", "institutions.yaml");
+  if (fs.existsSync(instFile)) {
+    for (const i of readYaml(instFile, errors)?.institutions ?? []) {
+      if (i?.id) {
+        model.institutions.set(i.id, { id: i.id, name: i.name ?? i.id, url: i.url, fictional: i.fictional });
+      }
+    }
+  }
+
   for (const file of list(path.join(root, "mappings", "programmes"), ".yaml")) {
     const d = readYaml(file, errors);
     if (d?.programme) {
       model.programmes.push({
         programme: d.programme,
         institution: d.institution ?? "",
+        institutionName: model.institutions.get(d.institution)?.name ?? d.institution ?? "",
+        url: d.url,
         fictional: d.fictional,
         modules: (d.modules ?? []).map((m: any) => ({ code: m.code, title: m.title ?? "", covers: m.covers ?? {} })),
         file,

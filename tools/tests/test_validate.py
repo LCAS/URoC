@@ -80,6 +80,41 @@ def test_programme_unknown_item(repo_copy):
     assert "unknown item XYZ-1.1" in messages(repo_copy)
 
 
+def edit_example_programme(root, **changes):
+    p = root / "mappings/programmes/example-university-beng-robotics.yaml"
+    data = yaml.safe_load(p.read_text())
+    data.update(changes)
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+def test_programme_unknown_institution(repo_copy):
+    edit_example_programme(repo_copy, institution="nowhere-university")
+    assert "unknown institution 'nowhere-university'" in messages(repo_copy)
+
+
+def test_programme_institution_must_be_an_id(repo_copy):
+    edit_example_programme(repo_copy, institution="Example University")
+    assert "schema: institution" in messages(repo_copy)
+
+
+def test_fictional_programme_needs_fictional_institution(repo_copy):
+    edit_example_programme(repo_copy, institution="university-of-lincoln")
+    assert "fictional programmes belong to fictional institutions" in messages(repo_copy)
+
+
+def test_programme_url_must_be_a_string(repo_copy):
+    edit_example_programme(repo_copy, url=42)
+    assert "schema: url" in messages(repo_copy)
+
+
+def test_duplicate_institution_id(repo_copy):
+    p = repo_copy / "mappings/institutions.yaml"
+    data = yaml.safe_load(p.read_text())
+    data["institutions"].append(dict(data["institutions"][0]))
+    p.write_text(yaml.safe_dump(data, sort_keys=False))
+    assert "duplicate institution id example-university" in messages(repo_copy)
+
+
 def test_missing_ka_readme(repo_copy):
     (repo_copy / "bok/CTRL/README.md").unlink()
     assert "every Knowledge Area needs a README.md" in messages(repo_copy)

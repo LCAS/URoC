@@ -71,12 +71,17 @@ def _rank(mark: str) -> int:
     return {"t": 1, "T": 2, "a": 3, "A": 4}[mark]
 
 
+def _link(text: str, url: str | None) -> str:
+    return f"[{text}]({url})" if url else text
+
+
 def markdown_report(repo: Repo, prog: dict) -> str:
     res = analyse(repo, prog)
     lines = [
         f"# Programme mapping report: {prog.get('programme')}",
         "",
-        f"**Institution:** {prog.get('institution')}  ",
+        f"**Institution:** {_link(repo.institution_name(prog), (repo.institution(prog) or {}).get('url'))}  ",
+        *([f"**Programme page:** <{prog['url']}>  "] if prog.get("url") else []),
         f"**Mapped against BoK version:** {prog.get('bok_version')} (repository version {repo.version})  ",
         f"**File:** `{repo.rel(prog['_path'])}`",
     ]

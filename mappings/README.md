@@ -6,7 +6,8 @@ Mappings connect the Body of Knowledge to the frameworks universities are accred
 |---|---|---|
 | `frameworks/` | One YAML file per external framework with its outcome codes (AHEP4, CS2023, ST1317, ...) | Mappings team |
 | `crosswalks/` | `bok-<framework>.csv`: which BoK items give evidence for which framework outcomes | Mappings team, reviewed by KA maintainers |
-| `programmes/` | `<institution>-<programme>.yaml`: how a degree's modules cover BoK items | Each programme's own team |
+| `institutions.yaml` | Institutions that deliver mapped programmes: id, name, optional web page | Each programme's own team |
+| `programmes/` | `<institution id>-<programme>.yaml`: how a degree's modules cover BoK items, with an optional link to the programme page | Each programme's own team |
 | `coverage-rules.yaml` | Thresholds for stage 2, community recognition | Steering group |
 
 How it fits together:

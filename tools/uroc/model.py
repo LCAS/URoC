@@ -36,6 +36,7 @@ class Repo:
     concepts: dict[str, dict] = field(default_factory=dict)
     frameworks: dict[str, dict] = field(default_factory=dict)
     crosswalks: dict[str, list[dict]] = field(default_factory=dict)
+    institutions: dict[str, dict] = field(default_factory=dict)
     programmes: list[dict] = field(default_factory=list)
     labs: list[dict] = field(default_factory=list)
     profiles: list[dict] = field(default_factory=list)
@@ -69,6 +70,19 @@ class Repo:
             if hits:
                 out[fw] = hits
         return out
+
+    def institution(self, prog: dict) -> dict | None:
+        """The registry entry for a programme's institution, if it exists."""
+        return self.institutions.get(prog.get("institution"))
+
+    def institution_name(self, prog: dict) -> str:
+        inst = self.institution(prog)
+        return inst["name"] if inst else str(prog.get("institution") or "")
+
+    def programme_label(self, prog: dict) -> str:
+        """'Programme, Institution': programme titles alone are not unique."""
+        name = self.institution_name(prog)
+        return f"{prog.get('programme')}, {name}" if name else str(prog.get("programme"))
 
     def rel(self, path: Path) -> str:
         try:
@@ -156,6 +170,18 @@ def load_repo(root: Path | str = ".") -> Repo:
                 row["_line"] = lineno
                 rows.append(row)
         repo.crosswalks[fw] = rows
+
+    # Institutions
+    inst_file = root / "mappings" / "institutions.yaml"
+    if inst_file.exists():
+        data = _load_yaml(repo, inst_file, "institutions") or {}
+        for inst in data.get("institutions", []) or []:
+            if not isinstance(inst, dict) or "id" not in inst:
+                continue
+            if inst["id"] in repo.institutions:
+                repo.load_errors.append(LoadError(inst_file, f"duplicate institution id {inst['id']}"))
+                continue
+            repo.institutions[inst["id"]] = inst
 
     # Programmes
     for path in sorted((root / "mappings" / "programmes").glob("*.yaml")):
