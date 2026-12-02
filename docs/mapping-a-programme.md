@@ -7,13 +7,14 @@ Mapping your degree to URoC gives you:
 
 ## Steps
 
-1. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution>-<programme>.yaml`.
-2. List your modules with code, title, credits and FHEQ level.
-3. For each module, add the BoK items it covers under `covers`:
+1. Add your institution to `mappings/institutions.yaml` if it is not there yet: a kebab-case `id` (for example `university-of-lincoln`), its `name` and, optionally, its `url`.
+2. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution id>-<programme>.yaml`. Set `institution` to the institution id and, optionally, `url` to the programme's public web page.
+3. List your modules with code, title, credits and FHEQ level.
+4. For each module, add the BoK items it covers under `covers`:
    - `assessed`: a summative assessment provides evidence for the item's outcome;
    - `taught`: the item is covered in teaching but not assessed.
-4. Set `accreditation_frameworks` to the frameworks you want matrices for (for example `[ahep4]`).
-5. Run `make validate` and `make programme-reports`, or just open a pull request. CI comments with the report.
+5. Set `accreditation_frameworks` to the frameworks you want matrices for (for example `[ahep4]`).
+6. Run `make validate` and `make programme-reports`, or just open a pull request. CI comments with the report.
 
 ## Reading the report
 

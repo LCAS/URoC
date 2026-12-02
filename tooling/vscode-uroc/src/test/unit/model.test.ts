@@ -16,6 +16,9 @@ test("loads the repository data model", () => {
   assert.ok(m.frameworks.get("ahep4")!.outcomes.some((o) => o.code === "C9"));
   assert.ok(m.profiles.length >= 1);
   assert.ok(m.programmes.length >= 1);
+  assert.equal(m.institutions.get("example-university")!.fictional, true);
+  const example = m.programmes.find((p) => p.institution === "example-university")!;
+  assert.equal(example.institutionName, "Example University");
 });
 
 test("sorts items by major and minor number", () => {

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "URoC institution registry",
+  "description": "mappings/institutions.yaml: institutions that deliver mapped programmes. Programme mappings refer to an institution by id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["institutions"],
+  "properties": {
+    "institutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable kebab-case id, e.g. university-of-lincoln. Used as the prefix of programme file names."},
+          "name": {"type": "string", "description": "Official name of the institution."},
+          "url": {"type": "string", "format": "uri", "description": "Institution home page."},
+          "fictional": {"type": "boolean", "description": "true for institutions used only in worked examples."},
+          "notes": {"type": "string", "description": "Editorial notes for maintainers, e.g. who contributed the entry."}
+        }
+      }
+    }
+  }
+}

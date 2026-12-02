@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "URoC programme mapping",
-  "description": "mappings/programmes/<institution>-<programme>.yaml: how a degree's modules cover BoK items.",
+  "description": "mappings/programmes/<institution id>-<programme>.yaml: how a degree's modules cover BoK items.",
   "type": "object",
   "additionalProperties": false,
   "required": ["programme", "institution", "award", "bok_version", "contact", "modules"],
   "properties": {
     "programme": {"type": "string"},
-    "institution": {"type": "string"},
+    "institution": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Id of the delivering institution in mappings/institutions.yaml, e.g. university-of-lincoln."},
+    "url": {"type": "string", "format": "uri", "description": "Public web page of the programme."},
     "award": {"type": "string", "description": "e.g. BEng (Hons), BSc (Hons), MEng."},
     "fictional": {"type": "boolean", "description": "true for worked examples that are not real programmes."},
     "bok_version": {"type": "string", "description": "BoK version the mapping was made against."},

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schema/institutions.schema.json
+# Institutions that deliver mapped programmes. Programme mappings in
+# programmes/ refer to these by id. Add a real institution only when its own
+# staff contribute a programme mapping (see AGENTS.md, core rule 6).
+institutions:
+  - id: example-university
+    name: Example University
+    fictional: true
+  - id: university-of-lincoln
+    name: University of Lincoln
+    url: https://www.lincoln.ac.uk/

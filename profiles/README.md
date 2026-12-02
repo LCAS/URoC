@@ -32,7 +32,8 @@ Share of each profile's needs that a programme meets at the required depth, with
 <!-- BEGIN GENERATED:programme-fit -->
 | Programme | Field robotics engineer | Robotics software engineer |
 |---|---|---|
-| BEng (Hons) Robotics (worked example) | 87% | 88% |
+| BEng (Hons) Robotics (worked example), Example University | 87% | 88% |
+| MSc Robotics and Artificial Intelligence, University of Lincoln | 73% | 77% |
 <!-- END GENERATED:programme-fit -->
 
 ## Demand for each item

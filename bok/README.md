@@ -104,7 +104,7 @@ flowchart LR
 - Knowledge Areas: **16**, items: **16** (core 15, extended 1)
 - Status: draft 16, review 0, stable 0, deprecated 0
 - Concepts: **32**, frameworks: **3**, crosswalk rows: **41**
-- Programme mappings: **1**, job profiles: **2**, labs registered: **2**
+- Programme mappings: **2**, job profiles: **2**, labs registered: **2**
 <!-- END GENERATED:stats -->
 
 See also the generated [concept map](concepts.md).

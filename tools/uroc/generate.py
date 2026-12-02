@@ -223,7 +223,10 @@ def programme_list(repo: Repo) -> str:
         return "_No programme mappings yet._"
     rows = ["| File | Programme | Institution | BoK version | Modules | Fictional example |", "|---|---|---|---|---|---|"]
     for p in sorted(repo.programmes, key=lambda p: p["_path"].name):
-        rows.append(f'| [{p["_path"].name}]({p["_path"].name}) | {p.get("programme")} | {p.get("institution")} | '
+        inst = repo.institution(p) or {}
+        name = f'[{p.get("programme")}]({p["url"]})' if p.get("url") else p.get("programme")
+        where = f'[{inst["name"]}]({inst["url"]})' if inst.get("url") else repo.institution_name(p)
+        rows.append(f'| [{p["_path"].name}]({p["_path"].name}) | {name} | {where} | '
                     f'{p.get("bok_version")} | {len(p.get("modules") or [])} | {"yes" if p.get("fictional") else "no"} |')
     return "\n".join(rows)
 
@@ -282,7 +285,7 @@ def programme_fit(repo: Repo) -> str:
     profs = sorted(repo.profiles, key=lambda p: p["id"])
     rows = ["| Programme | " + " | ".join(p["title"] for p in profs) + " |", "|---|" + "---|" * len(profs)]
     for prog in repo.programmes:
-        rows.append(f"| {prog.get('programme')} | " + " | ".join(f"{fit(repo, prog, p)['score']:.0%}" for p in profs) + " |")
+        rows.append(f"| {repo.programme_label(prog)} | " + " | ".join(f"{fit(repo, prog, p)['score']:.0%}" for p in profs) + " |")
     return "\n".join(rows)
 
 

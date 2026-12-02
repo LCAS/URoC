@@ -95,7 +95,7 @@ def markdown_report(repo: Repo, profile: dict) -> str:
                   "", "| Programme | Fit | Met | Lower depth | Missing |", "|---|---|---|---|---|"]
         for prog in repo.programmes:
             f = fit(repo, prog, profile)
-            lines.append(f"| {prog.get('programme')} | {f['score']:.0%} | {len(f['met'])} of {f['total']} | "
+            lines.append(f"| {repo.programme_label(prog)} | {f['score']:.0%} | {len(f['met'])} of {f['total']} | "
                          f"{', '.join(f'{i} ({h} of {n})' for i, n, h in f['partial']) or '-'} | "
                          f"{', '.join(i for i, _ in f['missing']) or '-'} |")
     return "\n".join(lines) + "\n"

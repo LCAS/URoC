@@ -4,6 +4,12 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 
 ## Unreleased
 
+### Added (institutions)
+- `mappings/institutions.yaml` and `schema/institutions.schema.json`: a registry of institutions that deliver mapped programmes.
+- Programme mappings refer to their institution by id and may give a `url` for the programme page. Validation checks the id exists, that fictional programmes belong to fictional institutions, and that the file name starts with the institution id.
+- Reports, the programme list and job-profile fit tables show programmes as "programme, institution", with links where given.
+- First real programme mapping: MSc Robotics and Artificial Intelligence, University of Lincoln (draft).
+
 ### Added (VS Code extension, issue #7)
 - `tooling/vscode-uroc/`: VS Code extension with:
   - schema validation;

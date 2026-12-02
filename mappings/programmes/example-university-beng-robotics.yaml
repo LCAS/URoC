@@ -2,7 +2,7 @@
 # A fictional programme that shows how a mapping works. It is deliberately
 # incomplete so that the generated report shows gaps.
 programme: BEng (Hons) Robotics (worked example)
-institution: Example University
+institution: example-university
 award: BEng (Hons)
 fictional: true
 bok_version: "0.1"
