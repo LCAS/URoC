@@ -4,6 +4,14 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 
 ## Unreleased
 
+### Changed (AHEP4 alignment)
+- `mappings/crosswalks/bok-ahep4.csv` audited against the AHEP4 C outcomes. SWE-2.1 to C13, SWE-3.2 to C12 and AIE-1.1 to C3 are now `supporting`. New supporting rows: SWE-1.1 to C14, AIE-1.3 to C4, OPS-1.1 to C2 and C14, PRO-1.1 to C15.
+- The crosswalk README defines when a mapping is `primary`, for every framework.
+
+### Added (framework coverage rules)
+- `framework_coverage` in `mappings/coverage-rules.yaml` (and its schema): for each listed framework, the minimum crosswalk strength every outcome needs from at least one Core item. `uroc validate` warns about outcomes that fall short. AHEP4 requires `primary`.
+- Optional `compulsory` flag on programme modules (default true). Programme reports mark optional modules and classify each framework outcome by the evidence every graduate is guaranteed, including outcomes assessed only in optional modules.
+
 ### Added (institutions)
 - `mappings/institutions.yaml` and `schema/institutions.schema.json`: a registry of institutions that deliver mapped programmes.
 - Programme mappings refer to their institution by id and may give a `url` for the programme page. Validation checks the id exists, that fictional programmes belong to fictional institutions, and that the file name starts with the institution id.

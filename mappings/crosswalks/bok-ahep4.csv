@@ -6,18 +6,22 @@ SYS-2.1,C5,supporting,Architectural trade-offs are design decisions
 SYS-4.1,C9,primary,Hazard log is a risk management process
 SYS-4.1,C10,primary,Security weaknesses treated as hazards
 SWE-1.1,C16,primary,Branches and review are team working
-SWE-2.1,C13,primary,Selecting and applying build and packaging technologies
-SWE-3.2,C12,primary,Testing is systematic practical investigation of software behaviour
+SWE-1.1,C14,supporting,Code review is a routine quality control practice
+SWE-2.1,C13,supporting,Selecting and applying build and packaging technologies; does not evidence equipment or materials
+SWE-3.2,C12,supporting,Systematic investigation of software behaviour; not laboratory or workshop work on its own
 SWE-3.2,C14,supporting,Continuous integration supports quality management
-SWE-4.1,C2,primary,Debugging an unfamiliar system is problem analysis
+SWE-4.1,C2,primary,Debugging an unfamiliar system is problem analysis with substantiated conclusions
 SWE-4.1,C16,supporting,Working within another team's codebase and review process
-AIE-1.1,C3,primary,Choosing and directing computational tools for a problem
+AIE-1.1,C3,supporting,Directing a computational tool through a precise specification; limitations evidenced in AIE-1.3
 AIE-1.3,C3,primary,Recognising the limitations of the techniques employed
+AIE-1.3,C4,supporting,Critical evaluation of generated code as a source of information
 AIE-1.3,C8,supporting,Accountability for submitted work
 SIM-1.1,C3,primary,Modelling with computational techniques and stating their limits
 SIM-2.3,C12,primary,Practical investigation on hardware
 SIM-2.3,C2,supporting,Substantiated conclusions about the sim-to-real gap
 OPS-1.1,C12,primary,Field trial as practical investigation
+OPS-1.1,C2,supporting,Root-cause analysis of incidents
+OPS-1.1,C14,supporting,Incident reporting feeds continuous improvement
 OPS-1.1,C17,supporting,Incident and performance report
 KIN-1.1,C1,primary,Applying mathematical principles
 EST-1.1,C1,primary,Applying probability to estimation
@@ -25,3 +29,4 @@ EST-1.1,C2,supporting,Diagnosing failure modes
 PLAN-1.1,C6,primary,Integrating localisation planning and control
 PRO-1.1,C8,primary,Reasoned ethical choices
 PRO-1.1,C7,supporting,Societal impact of robots
+PRO-1.1,C15,supporting,Identifying legal implications of a robotic system

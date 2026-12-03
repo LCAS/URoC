@@ -53,3 +53,19 @@ def test_site_programme_list_links_to_reports(tmp_path):
     for p in repo.programmes:
         assert f"report-{p['_path'].stem}.md" in targets
         assert (out / "mappings" / f"report-{p['_path'].stem}.md").exists()
+
+
+def test_outcome_status_respects_optional_modules():
+    from uroc.programme import outcome_status
+
+    prog = {"modules": [{"code": "M1"}, {"code": "M2", "compulsory": False}, {"code": "M3"}]}
+    rows = [("M1", {"X1": "A", "X2": "a"}), ("M2", {"X3": "A", "X1": "A"}), ("M3", {"X4": "T"})]
+    status = outcome_status(prog, ["X1", "X2", "X3", "X4", "X5"], rows)
+    assert status == {"X1": "met", "X2": "supporting", "X3": "optional", "X4": "taught", "X5": "none"}
+
+
+def test_report_flags_optional_modules():
+    repo, prog = example()
+    text = markdown_report(repo, prog)
+    assert "*(optional)*" in text
+    assert "Assessed only in optional modules: C17" in text

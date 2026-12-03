@@ -34,7 +34,7 @@ It is **not** a national syllabus. Programmes adopt it voluntarily and map it to
 - Version: **0.1.0-draft**
 - Knowledge Areas: **16**, items: **16** (core 15, extended 1)
 - Status: draft 16, review 0, stable 0, deprecated 0
-- Concepts: **32**, frameworks: **3**, crosswalk rows: **41**
+- Concepts: **32**, frameworks: **3**, crosswalk rows: **46**
 - Programme mappings: **2**, job profiles: **2**, labs registered: **2**
 <!-- END GENERATED:stats -->
 

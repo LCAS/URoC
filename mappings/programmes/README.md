@@ -16,6 +16,6 @@ The full guide is `docs/mapping-a-programme.md`.
 <!-- BEGIN GENERATED:programme-list -->
 | File | Programme | Institution | BoK version | Modules | Fictional example |
 |---|---|---|---|---|---|
-| [example-university-beng-robotics.yaml](example-university-beng-robotics.yaml) | BEng (Hons) Robotics (worked example) | Example University | 0.1 | 5 | yes |
+| [example-university-beng-robotics.yaml](example-university-beng-robotics.yaml) | BEng (Hons) Robotics (worked example) | Example University | 0.1 | 6 | yes |
 | [university-of-lincoln-msc-robotics-ai.yaml](university-of-lincoln-msc-robotics-ai.yaml) | [MSc Robotics and Artificial Intelligence](https://www.lincoln.ac.uk/course/robasyms/) | [University of Lincoln](https://www.lincoln.ac.uk/) | 0.1 | 9 | no |
 <!-- END GENERATED:programme-list -->

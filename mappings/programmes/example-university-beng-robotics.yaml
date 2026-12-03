@@ -48,5 +48,11 @@ modules:
     covers:
       SYS-2.1: assessed
       SIM-2.3: assessed
-      OPS-1.1: assessed
       PRO-1.1: assessed
+  - code: ROB3002
+    title: Field Robotics (option)
+    credits: 20
+    level: 6
+    compulsory: false
+    covers:
+      OPS-1.1: assessed

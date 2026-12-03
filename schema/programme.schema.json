@@ -27,6 +27,7 @@
           "title": {"type": "string"},
           "credits": {"type": "integer", "minimum": 1},
           "level": {"type": "integer", "minimum": 3, "maximum": 7, "description": "FHEQ level (4 = first year of a bachelor's degree)."},
+          "compulsory": {"type": "boolean", "default": true, "description": "false for optional modules. Accreditation usually requires outcomes to be met whatever options a student takes, so the report flags outcomes evidenced only by optional modules."},
           "covers": {"type": "object", "additionalProperties": {"enum": ["taught", "assessed"]}, "description": "BoK item id -> taught | assessed."}
         }
       }

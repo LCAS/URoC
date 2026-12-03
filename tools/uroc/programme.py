@@ -61,6 +61,39 @@ def framework_matrix(repo: Repo, prog: dict, fw_id: str) -> tuple[list[str], lis
     return codes, rows
 
 
+# Outcome statuses in a programme, best first
+OUTCOME_STATUS = {
+    "met": "Assessed with primary evidence in a compulsory module",
+    "supporting": "Assessed in compulsory modules, but only through supporting mappings",
+    "optional": "Assessed only in optional modules",
+    "taught": "Taught but not assessed",
+    "none": "No evidence from BoK items",
+}
+
+
+def is_compulsory(mod: dict) -> bool:
+    return mod.get("compulsory", True) is not False
+
+
+def outcome_status(prog: dict, codes: list[str], rows: list[tuple[str, dict]]) -> dict[str, str]:
+    """Classify each outcome by the best evidence a graduate is guaranteed to have, whatever options they take."""
+    compulsory = {m["code"]: is_compulsory(m) for m in prog.get("modules") or []}
+    status = {}
+    for code in codes:
+        marks = [(cells[code], compulsory.get(mod, True)) for mod, cells in rows if code in cells]
+        if any(m == "A" and c for m, c in marks):
+            status[code] = "met"
+        elif any(m == "a" and c for m, c in marks):
+            status[code] = "supporting"
+        elif any(m in "Aa" for m, _ in marks):
+            status[code] = "optional"
+        elif marks:
+            status[code] = "taught"
+        else:
+            status[code] = "none"
+    return status
+
+
 def _mark(level: str, strength: str) -> str:
     if level == "assessed":
         return "A" if strength == "primary" else "a"
@@ -121,21 +154,28 @@ def markdown_report(repo: Repo, prog: dict) -> str:
             "",
             "Derived from the module mapping and `mappings/crosswalks/"
             f"bok-{fw_id}.csv`. **A** assessed (primary mapping), **a** assessed (supporting), "
-            "**T** taught (primary), **t** taught (supporting).",
+            "**T** taught (primary), **t** taught (supporting). Optional modules are marked *(optional)*.",
             "",
             "| Module | " + " | ".join(codes) + " |",
             "|---|" + "---|" * len(codes),
         ]
+        optional = {m["code"] for m in prog.get("modules") or [] if not is_compulsory(m)}
         for code, cells in rows:
-            lines.append(f"| {code} | " + " | ".join(cells.get(c, "") for c in codes) + " |")
-        hit = {c for _, cells in rows for c in cells}
-        assessed_hit = {c for _, cells in rows for c, m in cells.items() if m in "Aa"}
-        gaps = [c for c in codes if c not in hit]
-        weak = [c for c in codes if c in hit and c not in assessed_hit]
+            label = f"{code} *(optional)*" if code in optional else code
+            lines.append(f"| {label} | " + " | ".join(cells.get(c, "") for c in codes) + " |")
+        status = outcome_status(prog, codes, rows)
+        met = sum(1 for s in status.values() if s == "met")
         lines += [
             "",
-            f"- Outcomes with no evidence from BoK items: {', '.join(gaps) or 'none'}",
-            f"- Outcomes taught but not assessed: {', '.join(weak) or 'none'}",
+            f"**{met} of {len(codes)}** outcomes are assessed with primary evidence in compulsory modules, "
+            "so every graduate meets them whatever options they take.",
+            "",
+        ]
+        for key, label in OUTCOME_STATUS.items():
+            if key == "met":
+                continue
+            lines.append(f"- {label}: {', '.join(c for c in codes if status[c] == key) or 'none'}")
+        lines += [
             "",
             "Outcomes with no BoK evidence are not necessarily missing from the programme: they may be met by "
             "content outside the BoK (for example general engineering science). Check them in the programme's own matrix.",

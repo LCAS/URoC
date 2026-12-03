@@ -8,7 +8,7 @@ Mappings connect the Body of Knowledge to the frameworks universities are accred
 | `crosswalks/` | `bok-<framework>.csv`: which BoK items give evidence for which framework outcomes | Mappings team, reviewed by KA maintainers |
 | `institutions.yaml` | Institutions that deliver mapped programmes: id, name, optional web page | Each programme's own team |
 | `programmes/` | `<institution id>-<programme>.yaml`: how a degree's modules cover BoK items, with an optional link to the programme page | Each programme's own team |
-| `coverage-rules.yaml` | Thresholds for stage 2, community recognition | Steering group |
+| `coverage-rules.yaml` | Thresholds for stage 2, community recognition, and per-framework rules on how strongly Core items must cover every outcome | Steering group |
 
 How it fits together:
 

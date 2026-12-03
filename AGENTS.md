@@ -110,7 +110,7 @@ A complete example is `bok/SWE/items/SWE-3.2.yaml`.
 
 **Add a concept.** Add an entry to `bok/concepts.yaml`, with a kebab-case id, a name and a definition of at least one sentence, plus optional `broader`. Unused concepts produce a warning.
 
-**Map a programme.** Add the institution to `mappings/institutions.yaml` if it is not there yet. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution id>-<programme>.yaml`, set `institution` to the id and `url` to the public programme page, fill in the modules and run `make programme-reports`. See `docs/mapping-a-programme.md`.
+**Map a programme.** Add the institution to `mappings/institutions.yaml` if it is not there yet. Copy `mappings/programmes/_template.yaml` to `mappings/programmes/<institution id>-<programme>.yaml`, set `institution` to the id and `url` to the public programme page, fill in the modules (set `compulsory: false` on optional ones) and run `make programme-reports`. See `docs/mapping-a-programme.md`.
 
 **Add a job profile.**
 1. Copy `profiles/_template.yaml` to `profiles/profile-<role>.yaml`.

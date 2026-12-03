@@ -16,6 +16,7 @@ modules:
     title: Module title
     credits: 20
     level: 4
+    compulsory: true   # false for optional modules
     covers:
       SWE-1.1: assessed   # assessed = a summative assessment evidences the item
       SYS-1.1: taught     # taught = covered in teaching but not assessed
