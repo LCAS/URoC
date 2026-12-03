@@ -6,6 +6,57 @@ version: "1.2"
 source: https://skillsengland.education.gov.uk/apprenticeships/st1317-v1-2
 verified: false
 note: >
-  Placeholder. The knowledge, skills and behaviours (KSBs) are to be copied from the published standard by a
-  maintainer, with their official codes, before a crosswalk is added. Do not invent codes.
-outcomes: []
+  Knowledge (K), skills (S) and behaviours (B) of ST1317 version 1.2 (approved for delivery, earliest start
+  18 November 2024; integrated degree, Level 6), taken from the Skills England apprenticeship standards API
+  (https://skillsengland.education.gov.uk/api/apprenticeshipstandards/st1317) in December 2026. The API gives
+  no KSB codes, so K1 to K20, S1 to S19 and B1 to B8 follow the order in which it lists them. Titles are the
+  official text, shortened where it is long. Before accreditation use, a maintainer must check the codes against
+  the Occupational standard tab, add the exact wording in 'text' and set verified to true. Duties are not listed.
+outcomes:
+  - {code: K1, title: "Principles of mechanical design: material selection, manufacturing processes, robot types and configurations"}
+  - {code: K2, title: "Engineering mathematics to model robotic systems using advanced mathematical techniques"}
+  - {code: K3, title: "Principles of electronic engineering: networks and electronic circuit design"}
+  - {code: K4, title: "Principles of robotics control: kinematics, dynamics, robot programming structure and control algorithms"}
+  - {code: K5, title: "Robot and computer program design, structure, concepts, compilers and logic, and programming languages for robotics"}
+  - {code: K6, title: "Principles of software engineering: object-oriented programming, software architecture and version control"}
+  - {code: K7, title: "Principles of safety: safety standards, hazard identification, risk assessment and risk mitigation"}
+  - {code: K8, title: "Communication techniques, protocols and interface methods for integrating robotic systems"}
+  - {code: K9, title: "Computer and machine vision for robotics: 3D computer vision and point clouds"}
+  - {code: K10, title: "Human factors for robotics: ergonomics, safety design, trust, acceptance and situational awareness"}
+  - {code: K11, title: "Principles of human-robot interaction: user-centred design, human-robot and human-computer interfaces"}
+  - {code: K12, title: "Artificial intelligence and machine learning algorithms and techniques for robotics"}
+  - {code: K13, title: "Autonomous systems design: perception, decision making, locomotion and robot ethics"}
+  - {code: K14, title: "Systems thinking for sustainability in robotics: energy management, waste reduction and circular economy"}
+  - {code: K15, title: "Industrial research and strategy: factory planning, scheduling, processes, lean production and supply chain"}
+  - {code: K16, title: "Project management: planning, scheduling, budgeting, risk management and resource management"}
+  - {code: K17, title: "Communication techniques: oral, written and presentations"}
+  - {code: K18, title: "Robot sensors and how to select and install them in robotic systems"}
+  - {code: K19, title: "Data analysis: selecting and using measurement devices and interpreting data"}
+  - {code: K20, title: "Critical thinking and problem-solving techniques"}
+  - {code: S1, title: "Communicate and guide others through design models, reports, drawings, specifications and presentations"}
+  - {code: S2, title: "Manage competing interests inside and outside the organisation, for example by negotiation"}
+  - {code: S3, title: "Seek input from others to manage relationships"}
+  - {code: S4, title: "Apply analytical and critical thinking to developing technology solutions"}
+  - {code: S5, title: "Apply structured problem-solving techniques to systems and situations"}
+  - {code: S6, title: "Plan, lead and conduct industrial research using literature and other media"}
+  - {code: S7, title: "Design robotic processes considering human factors, sustainability, efficiency and safety, through modelling"}
+  - {code: S8, title: "Produce robot designs at component and system level using CAD and robot simulation"}
+  - {code: S9, title: "Generate and present business cases to support design decisions and show return on investment"}
+  - {code: S10, title: "Manage planning, budgeting and organisation of tasks, people and resources using management systems"}
+  - {code: S11, title: "Select appropriate components and vendors for robot system development"}
+  - {code: S12, title: "Manage project risks through identification, assessment, mitigation and monitoring"}
+  - {code: S13, title: "Assess robot system safety compliance through hazard identification, risk assessment and mitigation"}
+  - {code: S14, title: "Generate robot programs to perform tasks"}
+  - {code: S15, title: "Apply systems engineering techniques and software development methodologies in robot system development"}
+  - {code: S16, title: "Develop and test robotic systems by integrating off-the-shelf or bespoke components"}
+  - {code: S17, title: "Evaluate robotic systems for human-robot interaction with regard to human factors, safety and ethics"}
+  - {code: S18, title: "Install and integrate sensors and instrumentation in robotic systems"}
+  - {code: S19, title: "Perform measurements and analyse data using measurement devices and analytical software"}
+  - {code: B1, title: "Act as a role model and advocate for health and safety across the team"}
+  - {code: B2, title: "Act in a professional and ethical manner"}
+  - {code: B3, title: "Collaborate and promote teamwork across disciplines"}
+  - {code: B4, title: "Commit to their own and support others' professional development"}
+  - {code: B5, title: "Lead by example to promote innovation"}
+  - {code: B6, title: "Lead by example to promote accessibility, equality, diversity and inclusion"}
+  - {code: B7, title: "Adapt and show resilience to challenging or changing situations"}
+  - {code: B8, title: "Act as a role model and advocate for environmental and sustainable practices"}

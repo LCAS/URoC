@@ -1,0 +1,69 @@
+bok_id,outcome,strength,rationale
+HW-1.1,K1,primary,Selecting materials and components against requirements
+KIN-1.1,K2,primary,Mathematical modelling of robot and sensor poses
+EST-1.1,K2,supporting,Probabilistic models of robot state
+KIN-1.1,K4,supporting,Kinematics only; dynamics and control algorithms are not covered
+PLAN-1.1,K4,supporting,Uses control within a navigation system
+SWE-4.1,K5,supporting,Reading and extending robot programs; languages and compilers not covered
+SWE-1.1,K6,supporting,Version control only
+SYS-2.1,K6,supporting,Software architecture
+SWE-3.2,K6,supporting,Testing as part of software engineering
+SYS-4.1,K7,primary,Hazard identification and risk assessment against safety standards
+PRO-3.2,K7,supporting,Role of safety standards in regulation
+SYS-2.1,K8,primary,Interfaces and communication between components including timing and quality of service
+PRO-1.3,K10,supporting,Users' characteristics and accessibility
+PRO-1.3,K11,supporting,Inclusive and user-centred design
+EST-1.1,K13,supporting,Perception and estimation in autonomous systems
+PLAN-1.1,K13,supporting,Decision making and locomotion in navigation
+PRO-1.1,K13,supporting,Robot ethics
+PRO-1.2,K14,primary,Lifecycle and sustainability thinking for robotic systems
+PRO-3.3,K15,supporting,Continuous improvement as part of lean production
+PRO-3.1,K16,primary,Planning scheduling budgeting and risk management
+PRO-2.1,K17,primary,Written and oral communication
+HW-1.1,K18,primary,Selecting sensors from specifications and testing them
+SIM-1.1,K18,supporting,Sensor models and their limits
+HW-1.1,K19,supporting,Bench measurements compared with datasheets
+OPS-1.1,K19,supporting,Analysis of trial logs and reliability metrics
+SWE-4.1,K20,primary,Debugging an unfamiliar system is structured problem solving
+PRO-2.2,K20,supporting,Critical evaluation of sources
+PRO-2.1,S1,primary,Reports and briefings for different audiences
+SYS-2.1,S1,supporting,Architecture descriptions and interface specifications
+SYS-1.1,S2,supporting,Prioritising requirements from different stakeholders
+SWE-1.1,S3,supporting,Seeking and responding to code review
+PRO-2.2,S4,supporting,Critical thinking about evidence for a technical choice
+SIM-2.3,S4,supporting,Analysis of the sim-to-real gap
+SWE-4.1,S5,primary,Structured diagnosis of faults in a complex system
+OPS-1.1,S5,supporting,Root-cause analysis of incidents
+PRO-2.2,S6,primary,Research using literature and other sources
+SYS-2.1,S7,supporting,Design trade-offs at system level
+SYS-4.1,S7,supporting,Safety considered in design
+PRO-1.2,S7,supporting,Sustainability considered in design
+SIM-1.1,S8,supporting,Robot simulation; CAD not covered
+PRO-3.1,S9,primary,Business case for a robotic product
+PRO-3.1,S10,primary,Planning budgeting and tracking project resources
+HW-1.1,S11,primary,Selecting components against requirements
+PRO-3.1,S12,primary,Risk register maintained through a project
+SYS-4.1,S13,primary,Hazard log with risk ratings and controls
+PRO-3.2,S13,supporting,Regulatory and standards compliance
+PLAN-1.1,S14,supporting,Configuring a robot to reach navigation goals
+SWE-4.1,S14,supporting,Extending robot programs
+SYS-1.1,S15,supporting,Requirements engineering
+SWE-1.1,S15,supporting,Software development workflow
+SWE-3.2,S15,supporting,Testing and continuous integration methodology
+PLAN-1.1,S16,primary,Integrating and evaluating off-the-shelf navigation components
+SWE-3.2,S16,supporting,Integration and system testing
+SIM-2.3,S16,supporting,Testing on physical hardware
+PRO-1.1,S17,supporting,Ethical implications of a robotic system
+PRO-1.3,S17,supporting,Human factors of diverse users
+SYS-4.1,S17,supporting,Safety of robots operating near people
+HW-1.1,S18,supporting,Bench testing of selected sensors; installation not covered
+KIN-1.1,S18,supporting,Sensor frames and transforms for integration
+HW-1.1,S19,primary,Measuring performance with test equipment and analysing it
+OPS-1.1,S19,primary,Collecting and analysing trial data and reliability metrics
+SIM-2.3,S19,supporting,Comparing simulated and real measurements
+SYS-4.1,B1,supporting,Safety analysis on behalf of a team
+PRO-1.1,B2,supporting,Reasoned ethical choices; behaviour itself is shown in the workplace
+SWE-1.1,B3,supporting,Team working through review
+PRO-2.3,B4,supporting,Own professional development; supporting others not covered
+PRO-1.3,B6,supporting,Inclusive design practices
+PRO-1.2,B8,supporting,Sustainable design practices
