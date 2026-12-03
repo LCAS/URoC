@@ -69,3 +69,13 @@ def test_report_flags_optional_modules():
     text = markdown_report(repo, prog)
     assert "*(optional)*" in text
     assert "Assessed only in optional modules: C17" in text
+
+
+def test_site_cross_ka_requires_link_to_other_pages(tmp_path):
+    from uroc.render import build_site_source
+
+    repo = load_repo(ROOT)
+    out = build_site_source(repo, tmp_path / "site")
+    page = (out / "bok" / "AIE.md").read_text()
+    assert "[SWE-1.1](SWE.md#swe-1-1)" in page
+    assert "[AIE-1.1](#aie-1-1)" in page

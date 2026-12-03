@@ -28,7 +28,17 @@ def anchor(item_id: str) -> str:
     return item_id.lower().replace(".", "-")
 
 
-def item_markdown(repo: Repo, it: dict, level: int = 3) -> str:
+def item_link(item_id: str, from_ka: str | None = None) -> str:
+    """Link target for an item: same-page anchor, or the other Knowledge Area's page on the site."""
+    ka = item_id.split("-")[0]
+    if from_ka is None or ka == from_ka:
+        return f"#{anchor(item_id)}"
+    return f"{ka}.md#{anchor(item_id)}"
+
+
+def item_markdown(repo: Repo, it: dict, level: int = 3, per_ka_pages: bool = False) -> str:
+    """One item as Markdown. per_ka_pages: links to other KAs point at their own pages (website)."""
+    from_ka = it["ka"] if per_ka_pages else None
     h = "#" * level
     lines = [f"{h} {it['id']}: {it['title']} {{#{anchor(it['id'])}}}", ""]
     meta = f"*Tier:* {it.get('tier')} · *Status:* {it.get('status')} · *Since:* {it.get('since')}"
@@ -41,7 +51,7 @@ def item_markdown(repo: Repo, it: dict, level: int = 3) -> str:
         lines += ["**Indicative content.**", ""] + [f"- {c}" for c in it["indicative_content"]] + [""]
     facts = []
     if it.get("requires"):
-        facts.append("Requires: " + ", ".join(f"[{r}](#{anchor(r)})" for r in it["requires"]))
+        facts.append("Requires: " + ", ".join(f"[{r}]({item_link(r, from_ka)})" for r in it["requires"]))
     if it.get("concepts"):
         facts.append("Concepts: " + ", ".join(repo.concepts.get(c, {}).get("name", c) for c in it["concepts"]))
     if it.get("reference_implementation"):
@@ -236,7 +246,7 @@ def build_site_source(repo: Repo, out: Path) -> Path:
         text = readme.read_text(encoding="utf-8") if readme.exists() else f"# {ka['code']}\n"
         text = re.sub(r"\(items/([A-Z]{2,4}-\d+\.\d+)\.yaml\)", lambda m: f"(#{anchor(m.group(1))})", text)
         text = text.replace("](../", "](../")
-        details = "\n".join(item_markdown(repo, it) for it in repo.items_in(ka["code"]))
+        details = "\n".join(item_markdown(repo, it, per_ka_pages=True) for it in repo.items_in(ka["code"]))
         (out / "bok" / f"{ka['code']}.md").write_text(text + "\n\n## Item details\n\n" + details, encoding="utf-8")
     (out / "mappings").mkdir()
     for sub in ("frameworks", "crosswalks", "programmes"):
