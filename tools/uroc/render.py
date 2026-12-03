@@ -28,6 +28,20 @@ FENCE_RE = re.compile(r"```mermaid\n(.*?)```", re.S)
 CROSSWALK_ITEM_LINK = re.compile(r"\(\.\./\.\./bok/([A-Z]{2,4})/items/([A-Z]{2,4}-\d+\.\d+)\.yaml\)")
 
 
+# A Markdown link whose text is an item id and that has no title yet
+ITEM_LINK = re.compile(r"\[([A-Z]{2,4}-\d+\.\d+)\]\(([^)\s\"]+)\)")
+
+
+def add_item_titles(repo: Repo, text: str) -> str:
+    """Give every link to an item its full title, shown when the mouse hovers over it."""
+    def sub(m: re.Match) -> str:
+        it = repo.items.get(m.group(1))
+        if not it:
+            return m.group(0)
+        return f'[{m.group(1)}]({m.group(2)} "{it["title"].replace(chr(34), chr(39))}")'
+    return ITEM_LINK.sub(sub, text)
+
+
 def anchor(item_id: str) -> str:
     return item_id.lower().replace(".", "-")
 
@@ -141,7 +155,7 @@ def bok_markdown(repo: Repo, include_programmes: bool = True) -> str:
         for p in repo.programmes:
             rep = markdown_report(repo, p)
             parts.append(re.sub(r"^(#+) ", lambda m: "#" * (len(m.group(1)) + 2) + " ", rep, flags=re.M))
-    return "\n".join(parts)
+    return add_item_titles(repo, "\n".join(parts))
 
 
 def markdown_to_html(text: str, title: str, mermaid_js: str | None) -> str:
@@ -280,4 +294,9 @@ def build_site_source(repo: Repo, out: Path) -> Path:
             dest = out / area / ("index.md" if f.name == "README.md" and f.parent.name == area else f.relative_to(repo.root / area))
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, dest)
+    for page in out.rglob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        titled = add_item_titles(repo, text)
+        if titled != text:
+            page.write_text(titled, encoding="utf-8")
     return out
