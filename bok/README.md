@@ -46,10 +46,10 @@ Ids take the form `<KA>-<major>.<minor>`, for example `SWE-3.2`.
 | [EST](EST/README.md) | State estimation | Classical core | core | 1 | _vacant_ |
 | [PLAN](PLAN/README.md) | Planning | Classical core | core | 1 | _vacant_ |
 | [LRN](LRN/README.md) | Learning for robotics | Classical core | core-intro-extended-depth | 0 | _vacant_ |
-| [HW](HW/README.md) | Hardware and embedded systems | Classical core | core-intro-extended-depth | 0 | _vacant_ |
+| [HW](HW/README.md) | Hardware and embedded systems | Classical core | core-intro-extended-depth | 1 | _vacant_ |
 | [MAN](MAN/README.md) | Manipulation | Classical core | extended | 0 | _vacant_ |
 | [HRI](HRI/README.md) | Human-robot interaction | Classical core | extended | 0 | _vacant_ |
-| [PRO](PRO/README.md) | Professional practice | Cross-cutting | core | 1 | _vacant_ |
+| [PRO](PRO/README.md) | Professional practice | Cross-cutting | core | 9 | _vacant_ |
 <!-- END GENERATED:ka-table -->
 
 ## How the Knowledge Areas build on each other
@@ -74,21 +74,24 @@ flowchart LR
     EST["EST<br/>State estimation<br/>(1 items)"]
     PLAN["PLAN<br/>Planning<br/>(1 items)"]
     LRN["LRN<br/>Learning for robotics<br/>(0 items)"]
-    HW["HW<br/>Hardware and embedded systems<br/>(0 items)"]
+    HW["HW<br/>Hardware and embedded systems<br/>(1 items)"]
     MAN["MAN<br/>Manipulation<br/>(0 items)"]
     HRI["HRI<br/>Human-robot interaction<br/>(0 items)"]
   end
   subgraph cross_cutting["Cross-cutting"]
-    PRO["PRO<br/>Professional practice<br/>(1 items)"]
+    PRO["PRO<br/>Professional practice<br/>(9 items)"]
   end
   EST -->|1| PLAN
   KIN -->|1| EST
   KIN -->|1| SIM
   SIM -->|1| OPS
   SWE -->|2| AIE
+  SWE -->|1| PRO
   SWE -->|1| SIM
+  SYS -->|1| HW
   SYS -->|1| OPS
   SYS -->|1| PLAN
+  SYS -->|4| PRO
   SYS -->|1| SWE
   classDef gap fill:#E8EFF7,stroke:#002D5F,color:#002D5F;
   classDef core fill:#ffffff,stroke:#0096FF,color:#002D5F;
@@ -101,9 +104,9 @@ flowchart LR
 
 <!-- BEGIN GENERATED:stats -->
 - Version: **0.1.0-draft**
-- Knowledge Areas: **16**, items: **16** (core 15, extended 1)
-- Status: draft 16, review 0, stable 0, deprecated 0
-- Concepts: **32**, frameworks: **3**, crosswalk rows: **46**
+- Knowledge Areas: **16**, items: **25** (core 24, extended 1)
+- Status: draft 25, review 0, stable 0, deprecated 0
+- Concepts: **41**, frameworks: **3**, crosswalk rows: **61**
 - Programme mappings: **2**, job profiles: **2**, labs registered: **2**
 <!-- END GENERATED:stats -->
 

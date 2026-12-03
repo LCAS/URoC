@@ -33,23 +33,23 @@ SWE-3.2,C12,primary,Testing is systematic practical investigation of software be
 | C1 | Apply mathematics, science and engineering principles to complex problems | 2 | - |
 | C2 | Formulate and analyse complex problems to reach substantiated conclusions | 1 | 3 |
 | C3 | Select and apply computational and analytical techniques; recognise their limitations | 2 | 1 |
-| C4 | Select and evaluate technical literature and other sources | - | 1 |
-| C5 | Design solutions for complex problems that meet a combination of needs | 1 | 1 |
+| C4 | Select and evaluate technical literature and other sources | 1 | 1 |
+| C5 | Design solutions for complex problems that meet a combination of needs | 1 | 3 |
 | C6 | Apply an integrated or systems approach to complex problems | 2 | 1 |
-| C7 | Evaluate environmental and societal impact; minimise adverse impacts | - | 1 |
-| C8 | Identify and analyse ethical concerns; make reasoned ethical choices | 1 | 1 |
-| C9 | Use a risk management process to identify, evaluate and mitigate risks | 1 | - |
+| C7 | Evaluate environmental and societal impact; minimise adverse impacts | 1 | 1 |
+| C8 | Identify and analyse ethical concerns; make reasoned ethical choices | 1 | 2 |
+| C9 | Use a risk management process to identify, evaluate and mitigate risks | 1 | 1 |
 | C10 | Adopt a holistic and proportionate approach to mitigating security risks | 1 | - |
-| C11 | Adopt an inclusive approach to engineering practice | - | - |
-| C12 | Use practical laboratory and workshop skills to investigate complex problems | 2 | 1 |
-| C13 | Select and apply materials, equipment, technologies and processes; recognise limitations | - | 1 |
-| C14 | Discuss quality management systems and continuous improvement | - | 3 |
-| C15 | Apply engineering management principles, commercial context and legal matters | - | 1 |
-| C16 | Function effectively as an individual and as a member or leader of a team | 1 | 1 |
-| C17 | Communicate effectively with technical and non-technical audiences | - | 1 |
-| C18 | Plan and record self-learning and development | - | - |
+| C11 | Adopt an inclusive approach to engineering practice | 1 | - |
+| C12 | Use practical laboratory and workshop skills to investigate complex problems | 2 | 2 |
+| C13 | Select and apply materials, equipment, technologies and processes; recognise limitations | 1 | 1 |
+| C14 | Discuss quality management systems and continuous improvement | 1 | 3 |
+| C15 | Apply engineering management principles, commercial context and legal matters | 2 | 1 |
+| C16 | Function effectively as an individual and as a member or leader of a team | 1 | 2 |
+| C17 | Communicate effectively with technical and non-technical audiences | 1 | 1 |
+| C18 | Plan and record self-learning and development | 1 | - |
 
-Outcomes with no mapped BoK item: C11, C18.
+Outcomes with no mapped BoK item: none.
 
 ### ACM/IEEE-CS/AAAI Computer Science Curricula 2023, Knowledge Areas (`cs2023`)
 

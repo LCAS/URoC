@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-2.3
+title: Planning and recording professional development
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can reflect on their own competence against a professional framework, plan their learning to fill
+  the gaps, and keep a record of their development.
+evidenced_by: A personal development record maintained across the programme, with reflections mapped to a professional competence framework.
+concepts: [professional-development]
+example_assessment: Maintain a development record across two years and present a reflection mapped to the competences for professional registration, with a plan for the next year.
+notes: >
+  AHEP4 outcome 18 must be summatively assessed; a development record assessed within a project or placement
+  module is one way to do this.

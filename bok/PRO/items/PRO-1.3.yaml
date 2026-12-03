@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-1.3
+title: Inclusive design of robotic systems
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can identify how a robotic system and its development process could exclude or disadvantage
+  people because of their characteristics or circumstances, and apply inclusive design practices to address
+  this.
+evidenced_by: An inclusion review of a robot design or study, with the diverse users and stakeholders considered and the changes made as a result.
+concepts: [inclusive-design, requirements]
+indicative_content:
+  - Equality, diversity and inclusion in engineering practice and teams
+  - Bias in data sets, perception and learned models
+  - Accessibility and diverse users in human-robot interaction
+  - Inclusive requirements elicitation and user involvement
+example_assessment: Review a team robot project for who it might exclude, including bias in its perception data, and show the changes made to requirements and tests.
+requires: [SYS-1.1]

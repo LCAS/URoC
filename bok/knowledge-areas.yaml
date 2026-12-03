@@ -93,7 +93,9 @@ knowledge_areas:
     name: Hardware and embedded systems
     group: classical
     tier: core-intro-extended-depth
-    summary: Embedded systems, actuators, power and mechatronic integration.
+    summary: >
+      Embedded systems, sensors, actuators, power and mechatronic integration; selecting components and materials
+      against requirements.
     maintainers: []
   - code: MAN
     name: Manipulation
@@ -113,6 +115,7 @@ knowledge_areas:
     group: cross-cutting
     tier: core
     summary: >
-      Ethics, regulation, cyber-security of robots, sustainability, teamwork and communication, threaded through
-      every Knowledge Area.
+      Ethics, inclusion, sustainability, regulation, standards and intellectual property, cyber-security of robots,
+      project management and commercial context, quality management, critical use of sources, teamwork,
+      communication and professional development, threaded through every Knowledge Area.
     maintainers: []

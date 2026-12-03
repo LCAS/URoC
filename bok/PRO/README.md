@@ -24,6 +24,14 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
 | [PRO-1.1](items/PRO-1.1.yaml) | Ethics and accountability in AI-assisted engineering | core | draft | - | ethics, accountability | ahep4, cs2023 |
+| [PRO-1.2](items/PRO-1.2.yaml) | Sustainability and lifecycle impact of robotic systems | core | draft | SYS-1.1 | sustainability, ethics | ahep4 |
+| [PRO-1.3](items/PRO-1.3.yaml) | Inclusive design of robotic systems | core | draft | SYS-1.1 | inclusive-design, requirements | ahep4 |
+| [PRO-2.1](items/PRO-2.1.yaml) | Communicating with technical and non-technical audiences | core | draft | - | technical-communication | ahep4 |
+| [PRO-2.2](items/PRO-2.2.yaml) | Critical evaluation of technical sources | core | draft | - | critical-appraisal, verification | ahep4 |
+| [PRO-2.3](items/PRO-2.3.yaml) | Planning and recording professional development | core | draft | - | professional-development | ahep4 |
+| [PRO-3.1](items/PRO-3.1.yaml) | Project management and commercial context | core | draft | SYS-1.1 | project-management | ahep4 |
+| [PRO-3.2](items/PRO-3.2.yaml) | Regulation, standards and intellectual property | core | draft | SYS-4.1 | regulation-and-standards, functional-safety | ahep4 |
+| [PRO-3.3](items/PRO-3.3.yaml) | Quality management and continuous improvement | core | draft | SWE-3.2 | quality-management, reliability-metrics | ahep4 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other
@@ -32,6 +40,22 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 ```mermaid
 flowchart TD
   PRO_1_1["PRO-1.1<br/>Ethics and accountability in AI-assisted engineering"]:::core
+  PRO_1_2["PRO-1.2<br/>Sustainability and lifecycle impact of robotic systems"]:::core
+  PRO_1_3["PRO-1.3<br/>Inclusive design of robotic systems"]:::core
+  PRO_2_1["PRO-2.1<br/>Communicating with technical and non-technical audiences"]:::core
+  PRO_2_2["PRO-2.2<br/>Critical evaluation of technical sources"]:::core
+  PRO_2_3["PRO-2.3<br/>Planning and recording professional development"]:::core
+  PRO_3_1["PRO-3.1<br/>Project management and commercial context"]:::core
+  PRO_3_2["PRO-3.2<br/>Regulation, standards and intellectual property"]:::core
+  PRO_3_3["PRO-3.3<br/>Quality management and continuous improvement"]:::core
+  SYS_1_1 --> PRO_1_2
+  SYS_1_1 --> PRO_1_3
+  SYS_1_1 --> PRO_3_1
+  SYS_4_1 --> PRO_3_2
+  SWE_3_2 --> PRO_3_3
+  SWE_3_2(["SWE-3.2<br/>Testing robot software"]):::external
+  SYS_1_1(["SYS-1.1<br/>Requirements and operational context"]):::external
+  SYS_4_1(["SYS-4.1<br/>Hazard analysis and the hazard log"]):::external
   classDef core fill:#E8EFF7,stroke:#002D5F,color:#002D5F;
   classDef extended fill:#ffffff,stroke:#0096FF,stroke-dasharray: 4 2,color:#002D5F;
   classDef external fill:#f4f4f4,stroke:#999999,color:#555555;

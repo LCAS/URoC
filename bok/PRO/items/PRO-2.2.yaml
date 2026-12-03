@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-2.2
+title: Critical evaluation of technical sources
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can find, select and critically evaluate technical literature, standards, datasheets and other
+  sources, including AI-generated content, and use them with correct attribution to support engineering
+  decisions.
+evidenced_by: A literature and technology review for a project that justifies which sources were trusted and why, with references.
+concepts: [critical-appraisal, verification]
+indicative_content:
+  - Searching research literature, standards and technical documentation
+  - Judging credibility, relevance and reproducibility of claims
+  - Datasheets versus measured performance
+  - Provenance and attribution, including AI-generated content
+example_assessment: Review the state of the art for a robot capability, rate the evidence behind three competing approaches and recommend one.

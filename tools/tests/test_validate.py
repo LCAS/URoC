@@ -200,7 +200,8 @@ def test_framework_coverage_warns_on_outcomes_without_core_evidence(repo_copy):
 
 def test_framework_coverage_ignores_extended_items(repo_copy):
     path = repo_copy / "mappings" / "crosswalks" / "bok-ahep4.csv"
-    path.write_text(path.read_text() + "OPS-1.1,C18,primary,test row from an extended item\n")
+    rows = [line for line in path.read_text().splitlines() if ",C18," not in line]
+    path.write_text("\n".join(rows) + "\nOPS-1.1,C18,primary,test row from an extended item\n")
     assert "C18" in warnings(repo_copy).split("primary mapping from a Core item")[-1]
 
 

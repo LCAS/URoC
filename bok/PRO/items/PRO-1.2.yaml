@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-1.2
+title: Sustainability and lifecycle impact of robotic systems
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can evaluate the environmental and societal impact of a robotic system across its lifecycle, from
+  materials and energy use to end of life and effects on work and communities, and change the design to reduce
+  adverse impacts.
+evidenced_by: A lifecycle impact assessment of a robotic system with at least one design change justified by it.
+concepts: [sustainability, ethics]
+indicative_content:
+  - Lifecycle assessment (materials, manufacture, energy in use, repair, reuse and disposal)
+  - Batteries, electronic waste and right to repair
+  - Societal effects (employment, access and public acceptance)
+  - UN Sustainable Development Goals as a reference point
+example_assessment: Assess the lifecycle impact of a field robot design and propose two changes that reduce it, with estimated effect.
+requires: [SYS-1.1]

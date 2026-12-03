@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-3.2
+title: Regulation, standards and intellectual property
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can identify the legal and regulatory requirements, standards and intellectual property issues
+  that apply to a robotic product, and explain how a project must respond to them.
+evidenced_by: A regulatory and intellectual property assessment for a robotic product, naming the applicable requirements and the project's response.
+concepts: [regulation-and-standards, functional-safety]
+indicative_content:
+  - Product safety regulation and conformity assessment for machinery
+  - Role of harmonised and international standards
+  - Data protection for robots that record people
+  - Intellectual property (patents, copyright, software and data licences, open source)
+reference_implementation: [UK and EU machinery regulation and UKCA or CE marking, UK GDPR, ISO 10218, ISO 3691-4, ISO 13482]
+example_assessment: Produce a regulatory and IP assessment for a camera-equipped delivery robot, including the open-source licences in its software.
+requires: [SYS-4.1]

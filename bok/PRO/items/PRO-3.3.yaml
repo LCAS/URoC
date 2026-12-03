@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-3.3
+title: Quality management and continuous improvement
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can explain the role of quality management systems in engineering organisations and apply quality
+  and continuous-improvement practices to their own engineering work.
+evidenced_by: A quality plan for a project and evidence of at least one improvement cycle driven by measured defects or incidents.
+concepts: [quality-management, reliability-metrics]
+indicative_content:
+  - Quality management systems and their certification
+  - Plan-do-check-act and root-cause analysis
+  - Configuration management, reviews and audits
+  - Measuring quality (defects, escapes, interventions)
+reference_implementation: [ISO 9001]
+example_assessment: Write a quality plan for a team robot, then analyse its defect log and show one process change and its effect.
+requires: [SWE-3.2]

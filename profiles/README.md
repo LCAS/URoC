@@ -58,5 +58,14 @@ Share of the 2 profiles that need each item. Hints flag tier questions for maint
 | KIN-1.1 | Coordinate frames and transforms | core | 2 (100%) | 2 |  |
 | EST-1.1 | Probabilistic localisation | core | 2 (100%) | 1 |  |
 | PLAN-1.1 | Navigation in a known map | core | 2 (100%) | 1 |  |
+| HW-1.1 | Selecting sensors, actuators, components and materials | core | 0 (0%) | 0 | no profile needs it |
 | PRO-1.1 | Ethics and accountability in AI-assisted engineering | core | 2 (100%) | 2 |  |
+| PRO-1.2 | Sustainability and lifecycle impact of robotic systems | core | 0 (0%) | 0 | no profile needs it |
+| PRO-1.3 | Inclusive design of robotic systems | core | 0 (0%) | 0 | no profile needs it |
+| PRO-2.1 | Communicating with technical and non-technical audiences | core | 0 (0%) | 0 | no profile needs it |
+| PRO-2.2 | Critical evaluation of technical sources | core | 0 (0%) | 0 | no profile needs it |
+| PRO-2.3 | Planning and recording professional development | core | 0 (0%) | 0 | no profile needs it |
+| PRO-3.1 | Project management and commercial context | core | 0 (0%) | 0 | no profile needs it |
+| PRO-3.2 | Regulation, standards and intellectual property | core | 0 (0%) | 0 | no profile needs it |
+| PRO-3.3 | Quality management and continuous improvement | core | 0 (0%) | 0 | no profile needs it |
 <!-- END GENERATED:item-demand -->

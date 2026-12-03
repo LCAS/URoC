@@ -7,6 +7,20 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 ### Changed (AHEP4 alignment)
 - `mappings/crosswalks/bok-ahep4.csv` audited against the AHEP4 C outcomes. SWE-2.1 to C13, SWE-3.2 to C12 and AIE-1.1 to C3 are now `supporting`. New supporting rows: SWE-1.1 to C14, AIE-1.3 to C4, OPS-1.1 to C2 and C14, PRO-1.1 to C15.
 - The crosswalk README defines when a mapping is `primary`, for every framework.
+- PRO and HW summaries in `bok/knowledge-areas.yaml` widened to cover the new items below.
+
+### Added (items for AHEP4 gaps)
+- PRO-1.2 Sustainability and lifecycle impact of robotic systems (C7).
+- PRO-1.3 Inclusive design of robotic systems (C11).
+- PRO-2.1 Communicating with technical and non-technical audiences (C17).
+- PRO-2.2 Critical evaluation of technical sources (C4).
+- PRO-2.3 Planning and recording professional development (C18).
+- PRO-3.1 Project management and commercial context (C15).
+- PRO-3.2 Regulation, standards and intellectual property (C15).
+- PRO-3.3 Quality management and continuous improvement (C14).
+- HW-1.1 Selecting sensors, actuators, components and materials (C13).
+- Nine concepts in `bok/concepts.yaml`: sustainability, inclusive-design, technical-communication, critical-appraisal, professional-development, project-management, regulation-and-standards, quality-management, component-selection.
+- Every AHEP4 C outcome now has a primary mapping from at least one Core item.
 
 ### Added (framework coverage rules)
 - `framework_coverage` in `mappings/coverage-rules.yaml` (and its schema): for each listed framework, the minimum crosswalk strength every outcome needs from at least one Core item. `uroc validate` warns about outcomes that fall short. AHEP4 requires `primary`.
