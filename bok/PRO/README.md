@@ -23,15 +23,15 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [PRO-1.1](items/PRO-1.1.yaml) | Ethics and accountability in AI-assisted engineering | core | draft | - | ethics, accountability | ahep4, cs2023 |
-| [PRO-1.2](items/PRO-1.2.yaml) | Sustainability and lifecycle impact of robotic systems | core | draft | SYS-1.1 | sustainability, ethics | ahep4 |
-| [PRO-1.3](items/PRO-1.3.yaml) | Inclusive design of robotic systems | core | draft | SYS-1.1 | inclusive-design, requirements | ahep4 |
-| [PRO-2.1](items/PRO-2.1.yaml) | Communicating with technical and non-technical audiences | core | draft | - | technical-communication | ahep4 |
-| [PRO-2.2](items/PRO-2.2.yaml) | Critical evaluation of technical sources | core | draft | - | critical-appraisal, verification | ahep4 |
-| [PRO-2.3](items/PRO-2.3.yaml) | Planning and recording professional development | core | draft | - | professional-development | ahep4 |
-| [PRO-3.1](items/PRO-3.1.yaml) | Project management and commercial context | core | draft | SYS-1.1 | project-management | ahep4 |
-| [PRO-3.2](items/PRO-3.2.yaml) | Regulation, standards and intellectual property | core | draft | SYS-4.1 | regulation-and-standards, functional-safety | ahep4 |
-| [PRO-3.3](items/PRO-3.3.yaml) | Quality management and continuous improvement | core | draft | SWE-3.2 | quality-management, reliability-metrics | ahep4 |
+| [PRO-1.1](items/PRO-1.1.yaml) | Ethics and accountability in AI-assisted engineering | core | draft | - | ethics, accountability | ahep4, cs2023, st1317 |
+| [PRO-1.2](items/PRO-1.2.yaml) | Sustainability and lifecycle impact of robotic systems | core | draft | SYS-1.1 | sustainability, ethics | ahep4, st1317 |
+| [PRO-1.3](items/PRO-1.3.yaml) | Inclusive design of robotic systems | core | draft | SYS-1.1 | inclusive-design, requirements | ahep4, st1317 |
+| [PRO-2.1](items/PRO-2.1.yaml) | Communicating with technical and non-technical audiences | core | draft | - | technical-communication | ahep4, st1317 |
+| [PRO-2.2](items/PRO-2.2.yaml) | Critical evaluation of technical sources | core | draft | - | critical-appraisal, verification | ahep4, st1317 |
+| [PRO-2.3](items/PRO-2.3.yaml) | Planning and recording professional development | core | draft | - | professional-development | ahep4, st1317 |
+| [PRO-3.1](items/PRO-3.1.yaml) | Project management and commercial context | core | draft | SYS-1.1 | project-management | ahep4, st1317 |
+| [PRO-3.2](items/PRO-3.2.yaml) | Regulation, standards and intellectual property | core | draft | SYS-4.1 | regulation-and-standards, functional-safety | ahep4, st1317 |
+| [PRO-3.3](items/PRO-3.3.yaml) | Quality management and continuous improvement | core | draft | SWE-3.2 | quality-management, reliability-metrics | ahep4, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

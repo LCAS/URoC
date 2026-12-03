@@ -22,7 +22,7 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [EST-1.1](items/EST-1.1.yaml) | Probabilistic localisation | core | draft | KIN-1.1 | state-estimation, localisation | ahep4, cs2023 |
+| [EST-1.1](items/EST-1.1.yaml) | Probabilistic localisation | core | draft | KIN-1.1 | state-estimation, localisation | ahep4, cs2023, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

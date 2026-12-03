@@ -22,7 +22,7 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [PLAN-1.1](items/PLAN-1.1.yaml) | Navigation in a known map | core | draft | EST-1.1, SYS-2.1 | path-planning, navigation | ahep4, cs2023 |
+| [PLAN-1.1](items/PLAN-1.1.yaml) | Navigation in a known map | core | draft | EST-1.1, SYS-2.1 | path-planning, navigation | ahep4, cs2023, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

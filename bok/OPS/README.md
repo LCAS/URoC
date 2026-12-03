@@ -23,7 +23,7 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [OPS-1.1](items/OPS-1.1.yaml) | Field trials and incident reporting | extended | draft | SIM-2.3, SYS-4.1 | field-trials, reliability-metrics, observability | ahep4 |
+| [OPS-1.1](items/OPS-1.1.yaml) | Field trials and incident reporting | extended | draft | SIM-2.3, SYS-4.1 | field-trials, reliability-metrics, observability | ahep4, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

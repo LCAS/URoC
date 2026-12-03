@@ -23,10 +23,10 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [SWE-1.1](items/SWE-1.1.yaml) | Version control and code review | core | draft | - | version-control, code-review | ahep4, cs2023 |
+| [SWE-1.1](items/SWE-1.1.yaml) | Version control and code review | core | draft | - | version-control, code-review | ahep4, cs2023, st1317 |
 | [SWE-2.1](items/SWE-2.1.yaml) | Build, packaging and reproducible environments | core | draft | SWE-1.1 | build-systems, reproducible-environments | ahep4, cs2023 |
-| [SWE-3.2](items/SWE-3.2.yaml) | Testing robot software | core | draft | SWE-2.1 | testing, regression-testing, continuous-integration | ahep4, cs2023 |
-| [SWE-4.1](items/SWE-4.1.yaml) | Contributing to an existing codebase | core | draft | SWE-3.2, SYS-2.1 | code-review, observability, interfaces | ahep4, cs2023 |
+| [SWE-3.2](items/SWE-3.2.yaml) | Testing robot software | core | draft | SWE-2.1 | testing, regression-testing, continuous-integration | ahep4, cs2023, st1317 |
+| [SWE-4.1](items/SWE-4.1.yaml) | Contributing to an existing codebase | core | draft | SWE-3.2, SYS-2.1 | code-review, observability, interfaces | ahep4, cs2023, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

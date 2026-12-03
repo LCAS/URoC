@@ -22,7 +22,7 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [HW-1.1](items/HW-1.1.yaml) | Selecting sensors, actuators, components and materials | core | draft | SYS-1.1 | component-selection, requirements | ahep4 |
+| [HW-1.1](items/HW-1.1.yaml) | Selecting sensors, actuators, components and materials | core | draft | SYS-1.1 | component-selection, requirements | ahep4, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other
