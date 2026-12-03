@@ -6,7 +6,7 @@ Reference lists of the outcomes in external frameworks, one YAML file per framew
 |---|---|---|
 | `ahep4.yaml` | Engineering Council AHEP4, outcomes C1 to C18 | Paraphrased titles; `verified: false` |
 | `cs2023.yaml` | ACM/IEEE-CS/AAAI CS2023 Knowledge Areas | Knowledge Area level; `verified: false` |
-| `st1317.yaml` | Robotics engineer (degree) apprenticeship, Level 6 | Placeholder, KSBs not yet entered |
+| `st1317.yaml` | Robotics engineer (degree) apprenticeship, Level 6 | KSBs entered with short titles and codes by API order; not yet verified |
 
 ## Rules
 

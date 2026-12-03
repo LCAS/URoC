@@ -23,9 +23,9 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [SYS-1.1](items/SYS-1.1.yaml) | Requirements and operational context | core | draft | - | requirements, operational-context | ahep4 |
-| [SYS-2.1](items/SYS-2.1.yaml) | System architecture and interfaces | core | draft | SYS-1.1 | architecture, interfaces, middleware | ahep4, cs2023 |
-| [SYS-4.1](items/SYS-4.1.yaml) | Hazard analysis and the hazard log | core | draft | SYS-2.1 | hazard-analysis, functional-safety, security-by-design | ahep4, cs2023 |
+| [SYS-1.1](items/SYS-1.1.yaml) | Requirements and operational context | core | draft | - | requirements, operational-context | ahep4, st1317 |
+| [SYS-2.1](items/SYS-2.1.yaml) | System architecture and interfaces | core | draft | SYS-1.1 | architecture, interfaces, middleware | ahep4, cs2023, st1317 |
+| [SYS-4.1](items/SYS-4.1.yaml) | Hazard analysis and the hazard log | core | draft | SYS-2.1 | hazard-analysis, functional-safety, security-by-design | ahep4, cs2023, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

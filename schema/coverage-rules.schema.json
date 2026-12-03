@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "URoC coverage rules",
-  "description": "mappings/coverage-rules.yaml: thresholds for community recognition (stage 2).",
+  "description": "mappings/coverage-rules.yaml: thresholds for community recognition (stage 2) and per-framework coverage of the BoK.",
   "type": "object",
   "additionalProperties": false,
   "required": ["community_recognition"],
@@ -14,6 +14,19 @@
       "properties": {
         "min_core_assessed_share": {"type": "number", "minimum": 0, "maximum": 1},
         "required_knowledge_areas": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "framework_coverage": {
+      "type": "object",
+      "description": "Framework id -> rule that every outcome of that framework must meet through its crosswalk. Outcomes that fall short are reported as warnings by uroc validate.",
+      "propertyNames": {"pattern": "^[a-z0-9-]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["every_outcome"],
+        "properties": {
+          "every_outcome": {"enum": ["primary", "supporting"], "description": "Minimum strength of the mapping from at least one Core item to each outcome."}
+        }
       }
     }
   }

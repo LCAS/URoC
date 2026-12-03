@@ -5,3 +5,8 @@ status: illustrative, not yet agreed
 community_recognition:
   min_core_assessed_share: 0.7
   required_knowledge_areas: [SYS, SWE, AIE, SIM]
+# Per framework: the minimum crosswalk strength that every outcome needs from
+# at least one Core item. Outcomes that fall short are reported as warnings.
+framework_coverage:
+  ahep4:
+    every_outcome: primary

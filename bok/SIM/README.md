@@ -23,8 +23,8 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [SIM-1.1](items/SIM-1.1.yaml) | Physics simulation and sensor models | core | draft | KIN-1.1 | physics-simulation, sensor-models | ahep4, cs2023 |
-| [SIM-2.3](items/SIM-2.3.yaml) | Sim-to-real validation | core | draft | SIM-1.1, SWE-3.2 | sim-to-real, physics-simulation, hardware-in-the-loop | ahep4 |
+| [SIM-1.1](items/SIM-1.1.yaml) | Physics simulation and sensor models | core | draft | KIN-1.1 | physics-simulation, sensor-models | ahep4, cs2023, st1317 |
+| [SIM-2.3](items/SIM-2.3.yaml) | Sim-to-real validation | core | draft | SIM-1.1, SWE-3.2 | sim-to-real, physics-simulation, hardware-in-the-loop | ahep4, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

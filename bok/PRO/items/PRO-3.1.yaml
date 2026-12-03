@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-3.1
+title: Project management and commercial context
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can plan, resource and track a robotics project, manage change and risk to schedule and budget,
+  and explain the commercial case for a robotic product or service.
+evidenced_by: A project plan with schedule, budget and risk register, kept up to date through the project, and a short business case.
+concepts: [project-management]
+indicative_content:
+  - Planning methods (work breakdown, milestones, iterative and agile approaches)
+  - Estimating effort and cost; tracking progress
+  - Change management
+  - Business case, cost of ownership and return on investment for robotic automation
+example_assessment: Run a team project with a maintained plan and risk register, then present a business case for the robot to a customer.
+requires: [SYS-1.1]

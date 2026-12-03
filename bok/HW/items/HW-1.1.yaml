@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: HW-1.1
+title: Selecting sensors, actuators, components and materials
+ka: HW
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can select sensors, actuators, power components and materials for a robot from specifications and
+  requirements, justify the trade-offs, and test whether the selected parts meet the requirements, recognising
+  the limits of datasheet figures.
+evidenced_by: A component selection report with trade-off analysis and bench test results comparing measured and specified performance.
+concepts: [component-selection, requirements]
+indicative_content:
+  - Sensor characteristics (range, resolution, noise, bandwidth)
+  - Motors, gearing and drives; torque and power budgets
+  - Batteries and power distribution
+  - Structural materials and manufacturing processes for robot parts
+example_assessment: Choose the drive motors and battery for a mobile robot, then measure torque and endurance on the bench and compare with the datasheets.
+requires: [SYS-1.1]

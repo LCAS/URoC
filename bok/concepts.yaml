@@ -107,3 +107,30 @@ concepts:
   - id: ethics
     name: Engineering ethics
     definition: Reasoned ethical choices informed by professional codes of conduct and the impact of robots on people.
+  - id: sustainability
+    name: Sustainability
+    definition: "Reducing the environmental and societal harm of a system across its lifecycle, from materials and energy to end of life."
+  - id: inclusive-design
+    name: Inclusive design
+    definition: "Designing systems and processes so that they work for people of different abilities, backgrounds and circumstances, and do not disadvantage any group."
+  - id: technical-communication
+    name: Technical communication
+    definition: "Conveying technical work, results and limitations accurately to an audience, in the form that audience needs."
+  - id: critical-appraisal
+    name: Critical appraisal of sources
+    definition: "Judging the credibility, relevance and limits of information before relying on it."
+  - id: professional-development
+    name: Professional development
+    definition: "Reflecting on one's own competence and planning and recording learning throughout a career."
+  - id: project-management
+    name: Project management
+    definition: "Planning, resourcing, tracking and adapting work to deliver an outcome within time, cost and quality constraints."
+  - id: regulation-and-standards
+    name: Regulation, standards and intellectual property
+    definition: "The legal requirements, standards and rights in ideas and software that constrain how a product is designed, sold and used."
+  - id: quality-management
+    name: Quality management
+    definition: "Systematic processes that make an organisation's output meet requirements and improve over time."
+  - id: component-selection
+    name: Component selection
+    definition: "Choosing parts and materials against requirements, with explicit trade-offs and verification of their real performance."

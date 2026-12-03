@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schema/item.schema.json
+id: PRO-2.1
+title: Communicating with technical and non-technical audiences
+ka: PRO
+tier: core
+status: draft
+since: "0.1"
+outcome: >
+  The graduate can explain a robotic system, its results and its limitations clearly to technical and non-
+  technical audiences, in writing and in person, and adapt the message to what each audience needs to decide.
+evidenced_by: A technical report and a short presentation or briefing of the same work to a non-technical audience, with questions answered.
+concepts: [technical-communication]
+example_assessment: Write a design report for engineers and give a five-minute briefing on the same robot to a mock farm manager who must decide whether to buy it.

@@ -24,11 +24,39 @@ MERMAID_JS = Path("node_modules/mermaid/dist/mermaid.min.js")
 FENCE_RE = re.compile(r"```mermaid\n(.*?)```", re.S)
 
 
+# Item links in the generated crosswalk coverage table (relative to mappings/crosswalks/README.md)
+CROSSWALK_ITEM_LINK = re.compile(r"\(\.\./\.\./bok/([A-Z]{2,4})/items/([A-Z]{2,4}-\d+\.\d+)\.yaml\)")
+
+
+# A Markdown link whose text is an item id and that has no title yet
+ITEM_LINK = re.compile(r"\[([A-Z]{2,4}-\d+\.\d+)\]\(([^)\s\"]+)\)")
+
+
+def add_item_titles(repo: Repo, text: str) -> str:
+    """Give every link to an item its full title, shown when the mouse hovers over it."""
+    def sub(m: re.Match) -> str:
+        it = repo.items.get(m.group(1))
+        if not it:
+            return m.group(0)
+        return f'[{m.group(1)}]({m.group(2)} "{it["title"].replace(chr(34), chr(39))}")'
+    return ITEM_LINK.sub(sub, text)
+
+
 def anchor(item_id: str) -> str:
     return item_id.lower().replace(".", "-")
 
 
-def item_markdown(repo: Repo, it: dict, level: int = 3) -> str:
+def item_link(item_id: str, from_ka: str | None = None) -> str:
+    """Link target for an item: same-page anchor, or the other Knowledge Area's page on the site."""
+    ka = item_id.split("-")[0]
+    if from_ka is None or ka == from_ka:
+        return f"#{anchor(item_id)}"
+    return f"{ka}.md#{anchor(item_id)}"
+
+
+def item_markdown(repo: Repo, it: dict, level: int = 3, per_ka_pages: bool = False) -> str:
+    """One item as Markdown. per_ka_pages: links to other KAs point at their own pages (website)."""
+    from_ka = it["ka"] if per_ka_pages else None
     h = "#" * level
     lines = [f"{h} {it['id']}: {it['title']} {{#{anchor(it['id'])}}}", ""]
     meta = f"*Tier:* {it.get('tier')} · *Status:* {it.get('status')} · *Since:* {it.get('since')}"
@@ -41,7 +69,7 @@ def item_markdown(repo: Repo, it: dict, level: int = 3) -> str:
         lines += ["**Indicative content.**", ""] + [f"- {c}" for c in it["indicative_content"]] + [""]
     facts = []
     if it.get("requires"):
-        facts.append("Requires: " + ", ".join(f"[{r}](#{anchor(r)})" for r in it["requires"]))
+        facts.append("Requires: " + ", ".join(f"[{r}]({item_link(r, from_ka)})" for r in it["requires"]))
     if it.get("concepts"):
         facts.append("Concepts: " + ", ".join(repo.concepts.get(c, {}).get("name", c) for c in it["concepts"]))
     if it.get("reference_implementation"):
@@ -104,7 +132,8 @@ def bok_markdown(repo: Repo, include_programmes: bool = True) -> str:
         "",
         "How many BoK items provide evidence for each outcome of the frameworks with crosswalks.",
         "",
-        gen.framework_coverage(repo).replace("### ", "### Framework: "),
+        CROSSWALK_ITEM_LINK.sub(lambda m: f"(#{anchor(m.group(2))})",
+                                gen.framework_coverage(repo).replace("### ", "### Framework: ")),
         "",
         "## Open labs",
         "",
@@ -126,7 +155,7 @@ def bok_markdown(repo: Repo, include_programmes: bool = True) -> str:
         for p in repo.programmes:
             rep = markdown_report(repo, p)
             parts.append(re.sub(r"^(#+) ", lambda m: "#" * (len(m.group(1)) + 2) + " ", rep, flags=re.M))
-    return "\n".join(parts)
+    return add_item_titles(repo, "\n".join(parts))
 
 
 def markdown_to_html(text: str, title: str, mermaid_js: str | None) -> str:
@@ -236,7 +265,7 @@ def build_site_source(repo: Repo, out: Path) -> Path:
         text = readme.read_text(encoding="utf-8") if readme.exists() else f"# {ka['code']}\n"
         text = re.sub(r"\(items/([A-Z]{2,4}-\d+\.\d+)\.yaml\)", lambda m: f"(#{anchor(m.group(1))})", text)
         text = text.replace("](../", "](../")
-        details = "\n".join(item_markdown(repo, it) for it in repo.items_in(ka["code"]))
+        details = "\n".join(item_markdown(repo, it, per_ka_pages=True) for it in repo.items_in(ka["code"]))
         (out / "bok" / f"{ka['code']}.md").write_text(text + "\n\n## Item details\n\n" + details, encoding="utf-8")
     (out / "mappings").mkdir()
     for sub in ("frameworks", "crosswalks", "programmes"):
@@ -247,6 +276,8 @@ def build_site_source(repo: Repo, out: Path) -> Path:
             stems = {p["_path"].stem for p in repo.programmes}
             text = re.sub(r"\]\(([a-z0-9-]+)\.yaml\)",
                           lambda m: f"](report-{m.group(1)}.md)" if m.group(1) in stems else m.group(0), text)
+        if sub == "crosswalks":
+            text = CROSSWALK_ITEM_LINK.sub(lambda m: f"(../bok/{m.group(1)}.md#{anchor(m.group(2))})", text)
         (out / "mappings" / f"{sub}.md").write_text(text, encoding="utf-8")
     for p in repo.programmes:
         (out / "mappings" / f"report-{p['_path'].stem}.md").write_text(markdown_report(repo, p), encoding="utf-8")
@@ -263,4 +294,9 @@ def build_site_source(repo: Repo, out: Path) -> Path:
             dest = out / area / ("index.md" if f.name == "README.md" and f.parent.name == area else f.relative_to(repo.root / area))
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, dest)
+    for page in out.rglob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        titled = add_item_titles(repo, text)
+        if titled != text:
+            page.write_text(titled, encoding="utf-8")
     return out

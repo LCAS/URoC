@@ -22,7 +22,7 @@ _Vacant._ The maintainer reviews every change in this folder (enforced through `
 <!-- BEGIN GENERATED:ka-items -->
 | ID | Title | Tier | Status | Requires | Concepts | Frameworks |
 |---|---|---|---|---|---|---|
-| [KIN-1.1](items/KIN-1.1.yaml) | Coordinate frames and transforms | core | draft | - | transforms | ahep4, cs2023 |
+| [KIN-1.1](items/KIN-1.1.yaml) | Coordinate frames and transforms | core | draft | - | transforms | ahep4, cs2023, st1317 |
 <!-- END GENERATED:ka-items -->
 
 ## How the items build on each other

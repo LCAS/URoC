@@ -239,6 +239,31 @@ def check_crosswalks(repo: Repo) -> list[Finding]:
     return out
 
 
+def check_framework_coverage(repo: Repo) -> list[Finding]:
+    """Every outcome of a framework listed in coverage-rules.yaml needs Core evidence of the required strength."""
+    out = []
+    path = "mappings/coverage-rules.yaml"
+    rank = {"supporting": 1, "primary": 2}
+    for fw, rule in ((repo.coverage_rules or {}).get("framework_coverage") or {}).items():
+        if fw not in repo.frameworks:
+            out.append(_err(path, f"framework_coverage names unknown framework '{fw}'; "
+                                  f"add mappings/frameworks/{fw}.yaml or remove the rule"))
+            continue
+        need = rule.get("every_outcome", "primary")
+        best: dict[str, int] = {}
+        for r in repo.crosswalks.get(fw, []):
+            item = repo.items.get(r.get("bok_id"))
+            if not item or item.get("tier") != "core" or item.get("status") == "deprecated":
+                continue
+            best[r["outcome"]] = max(best.get(r["outcome"], 0), rank.get(r.get("strength"), 0))
+        short = [o["code"] for o in repo.frameworks[fw].get("outcomes") or [] if best.get(o["code"], 0) < rank[need]]
+        if short:
+            out.append(_warn(f"mappings/crosswalks/bok-{fw}.csv",
+                             f"{len(short)} {fw} outcome(s) have no {need} mapping from a Core item: {', '.join(short)}; "
+                             f"add or extend Core items and crosswalk rows (rule in {path})"))
+    return out
+
+
 def check_programmes(repo: Repo) -> list[Finding]:
     out = []
     for prog in repo.programmes:
@@ -402,6 +427,7 @@ def run_all(repo: Repo, uroc_commands: list[str]) -> list[Finding]:
     findings += check_knowledge_areas(repo)
     findings += check_items(repo)
     findings += check_crosswalks(repo)
+    findings += check_framework_coverage(repo)
     findings += check_institutions(repo)
     findings += check_programmes(repo)
     findings += check_labs(repo)

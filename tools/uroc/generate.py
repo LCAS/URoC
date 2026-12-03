@@ -196,6 +196,18 @@ def ka_items_table(repo: Repo, ka_code: str) -> str:
     return "\n".join(rows)
 
 
+def _item_links(ids: list[str] | None) -> str:
+    """Item ids linked to their YAML files, relative to mappings/crosswalks/README.md."""
+    if not ids:
+        return "-"
+    return ", ".join(f"[{i}](../../bok/{i.split('-')[0]}/items/{i}.yaml)" for i in sorted(ids, key=_id_key))
+
+
+def _id_key(item_id: str):
+    ka, num = item_id.split("-", 1)
+    return (ka, *(int(n) for n in num.split(".")))
+
+
 def framework_coverage(repo: Repo) -> str:
     out = []
     for fw_id, fw in sorted(repo.frameworks.items()):
@@ -205,13 +217,17 @@ def framework_coverage(repo: Repo) -> str:
         if not outcomes:
             out.append(f"_Outcome list not yet populated ({fw.get('note', 'see framework file')})._\n")
             continue
-        prim = Counter(r["outcome"] for r in rows if r.get("strength") == "primary")
-        supp = Counter(r["outcome"] for r in rows if r.get("strength") == "supporting")
+        prim: dict[str, list[str]] = {}
+        supp: dict[str, list[str]] = {}
+        for r in rows:
+            target = prim if r.get("strength") == "primary" else supp if r.get("strength") == "supporting" else None
+            if target is not None and r.get("bok_id"):
+                target.setdefault(r["outcome"], []).append(r["bok_id"])
         out.append("| Outcome | Title | Primary | Supporting |")
         out.append("|---|---|---|---|")
         for o in outcomes:
             c = o["code"]
-            out.append(f"| {c} | {o.get('title', '')} | {prim.get(c, 0) or '-'} | {supp.get(c, 0) or '-'} |")
+            out.append(f"| {c} | {o.get('title', '')} | {_item_links(prim.get(c))} | {_item_links(supp.get(c))} |")
         missing = [o["code"] for o in outcomes if not prim.get(o["code"]) and not supp.get(o["code"])]
         out.append("")
         out.append(f"Outcomes with no mapped BoK item: {', '.join(missing) if missing else 'none'}.\n")
@@ -221,13 +237,27 @@ def framework_coverage(repo: Repo) -> str:
 def programme_list(repo: Repo) -> str:
     if not repo.programmes:
         return "_No programme mappings yet._"
-    rows = ["| File | Programme | Institution | BoK version | Modules | Fictional example |", "|---|---|---|---|---|---|"]
+    from .programme import framework_coverage as coverage
+
+    fws = [f for f, fw in sorted(repo.frameworks.items()) if fw.get("outcomes")]
+    head = [repo.frameworks[f].get("short_name", f) for f in fws]
+    rows = ["| File | Programme | Institution | BoK version | Modules | Fictional example | " + " | ".join(head) + " |",
+            "|---|---|---|---|---|---|" + "---|" * len(fws)]
     for p in sorted(repo.programmes, key=lambda p: p["_path"].name):
+        cells = []
+        for f in fws:
+            met, total = coverage(repo, p, f)
+            cell = f"{met} of {total}"
+            cells.append(f"**{cell}**" if f in (p.get("accreditation_frameworks") or []) else cell)
         inst = repo.institution(p) or {}
         name = f'[{p.get("programme")}]({p["url"]})' if p.get("url") else p.get("programme")
         where = f'[{inst["name"]}]({inst["url"]})' if inst.get("url") else repo.institution_name(p)
         rows.append(f'| [{p["_path"].name}]({p["_path"].name}) | {name} | {where} | '
-                    f'{p.get("bok_version")} | {len(p.get("modules") or [])} | {"yes" if p.get("fictional") else "no"} |')
+                    f'{p.get("bok_version")} | {len(p.get("modules") or [])} | {"yes" if p.get("fictional") else "no"} | '
+                    + " | ".join(cells) + " |")
+    rows += ["", "Framework columns: outcomes assessed with primary evidence in compulsory modules, out of all outcomes. "
+                 "**Bold**: a framework the programme declares in `accreditation_frameworks`. "
+                 "Each programme's report has the full evidence matrix for every framework."]
     return "\n".join(rows)
 
 

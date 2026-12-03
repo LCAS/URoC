@@ -184,3 +184,30 @@ def test_validate_json_output(repo_copy, capsys):
     data = _json.loads(capsys.readouterr().out)
     assert code == 1
     assert any("SWE-9.9" in f["message"] and f["path"].endswith("SWE-3.2.yaml") for f in data["findings"])
+
+
+def warnings(root):
+    return " | ".join(f.message for f in run_all(load_repo(root), COMMANDS) if f.level == "warning")
+
+
+def test_framework_coverage_warns_on_outcomes_without_core_evidence(repo_copy):
+    path = repo_copy / "mappings" / "crosswalks" / "bok-ahep4.csv"
+    path.write_text("\n".join(line for line in path.read_text().splitlines() if ",C9," not in line) + "\n")
+    msg = warnings(repo_copy)
+    assert "have no primary mapping from a Core item" in msg
+    assert "C9" in msg
+
+
+def test_framework_coverage_ignores_extended_items(repo_copy):
+    path = repo_copy / "mappings" / "crosswalks" / "bok-ahep4.csv"
+    rows = [line for line in path.read_text().splitlines() if ",C18," not in line]
+    path.write_text("\n".join(rows) + "\nOPS-1.1,C18,primary,test row from an extended item\n")
+    assert "C18" in warnings(repo_copy).split("primary mapping from a Core item")[-1]
+
+
+def test_framework_coverage_unknown_framework(repo_copy):
+    path = repo_copy / "mappings" / "coverage-rules.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["framework_coverage"] = {"no-such-fw": {"every_outcome": "primary"}}
+    path.write_text(yaml.safe_dump(data))
+    assert "unknown framework 'no-such-fw'" in messages(repo_copy)
