@@ -105,3 +105,21 @@ def test_site_item_links_show_title_on_hover(tmp_path):
     untitled = [m.group(0) for f in out.rglob("*.md")
                 for m in re.finditer(r"\[[A-Z]{2,4}-\d+\.\d+\]\([^)\s]+\)", f.read_text())]
     assert untitled == []
+
+
+def test_report_covers_every_framework_declared_first():
+    repo, prog = example()
+    text = markdown_report(repo, prog)
+    names = [repo.frameworks[f]["name"] for f in ("ahep4", "cs2023", "st1317")]
+    positions = [text.index(f"## Evidence matrix: {n}") for n in names]
+    assert positions[0] == min(positions)  # ahep4 is declared by the example
+    assert "For reference: not declared" in text
+
+
+def test_programme_list_has_coverage_per_framework():
+    from uroc.generate import programme_list
+
+    repo, prog = example()
+    table = programme_list(repo)
+    assert "| AHEP4 | CS2023 | ST1317 |" in table
+    assert "**7 of 18**" in table

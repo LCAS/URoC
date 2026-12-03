@@ -13,7 +13,7 @@ Mapping your degree to URoC gives you:
 4. For each module, add the BoK items it covers under `covers`:
    - `assessed`: a summative assessment provides evidence for the item's outcome;
    - `taught`: the item is covered in teaching but not assessed.
-5. Set `accreditation_frameworks` to the frameworks you want matrices for (for example `[ahep4]`).
+5. Set `accreditation_frameworks` to the frameworks the programme is accredited against or seeks accreditation for (for example `[ahep4]`). The report has an evidence matrix for every framework in `mappings/frameworks/`; the declared ones come first.
 6. Run `make validate` and `make programme-reports`, or just open a pull request. CI comments with the report.
 
 ## Reading the report

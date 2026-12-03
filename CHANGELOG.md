@@ -22,6 +22,10 @@ All notable changes to the Body of Knowledge, by release. Item ids are listed so
 - Nine concepts in `bok/concepts.yaml`: sustainability, inclusive-design, technical-communication, critical-appraisal, professional-development, project-management, regulation-and-standards, quality-management, component-selection.
 - Every AHEP4 C outcome now has a primary mapping from at least one Core item.
 
+### Changed (programme reports)
+- Programme reports include an evidence matrix and coverage for every framework, declared ones first; the others are marked for reference.
+- The programme list in `mappings/programmes/README.md` shows, per framework, the outcomes assessed with primary evidence in compulsory modules.
+
 ### Added (ST1317 crosswalk)
 - `mappings/frameworks/st1317.yaml`: the 47 knowledge, skills and behaviours (KSBs) of the Robotics engineer (degree) apprenticeship standard, version 1.2, with short titles. Codes follow the order of the Skills England API and are not yet verified.
 - `mappings/crosswalks/bok-st1317.csv`: first draft crosswalk from BoK items to the KSBs.

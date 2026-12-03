@@ -94,6 +94,20 @@ def outcome_status(prog: dict, codes: list[str], rows: list[tuple[str, dict]]) -
     return status
 
 
+def report_frameworks(repo: Repo, prog: dict) -> list[str]:
+    """Every framework with outcomes: those the programme declares first, then the rest for reference."""
+    declared = [f for f in prog.get("accreditation_frameworks") or [] if f in repo.frameworks]
+    others = sorted(f for f in repo.frameworks if f not in declared)
+    return [f for f in declared + others if repo.frameworks[f].get("outcomes")]
+
+
+def framework_coverage(repo: Repo, prog: dict, fw_id: str) -> tuple[int, int]:
+    """(outcomes met, total outcomes) for one framework: met = assessed with primary evidence in a compulsory module."""
+    codes, rows = framework_matrix(repo, prog, fw_id)
+    status = outcome_status(prog, codes, rows)
+    return sum(1 for s in status.values() if s == "met"), len(codes)
+
+
 def _mark(level: str, strength: str) -> str:
     if level == "assessed":
         return "A" if strength == "primary" else "a"
@@ -141,16 +155,18 @@ def markdown_report(repo: Repo, prog: dict) -> str:
         f"- Taught but not assessed: {', '.join(res['taught_only']) or 'none'}",
         f"- Not covered: {', '.join(res['missing']) or 'none'}",
     ]
-    for fw_id in prog.get("accreditation_frameworks") or []:
-        if fw_id not in repo.frameworks:
-            continue
+    declared = set(prog.get("accreditation_frameworks") or [])
+    for fw_id in report_frameworks(repo, prog):
         fw = repo.frameworks[fw_id]
         codes, rows = framework_matrix(repo, prog, fw_id)
-        if not codes:
-            continue
+        role = ("Declared in `accreditation_frameworks`." if fw_id in declared else
+                "For reference: not declared in `accreditation_frameworks`.")
         lines += [
             "",
             f"## Evidence matrix: {fw.get('name')}",
+            "",
+            role + (" The framework's outcome list is not yet verified against the official source."
+                    if not fw.get("verified") else ""),
             "",
             "Derived from the module mapping and `mappings/crosswalks/"
             f"bok-{fw_id}.csv`. **A** assessed (primary mapping), **a** assessed (supporting), "

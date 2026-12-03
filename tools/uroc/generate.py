@@ -237,13 +237,27 @@ def framework_coverage(repo: Repo) -> str:
 def programme_list(repo: Repo) -> str:
     if not repo.programmes:
         return "_No programme mappings yet._"
-    rows = ["| File | Programme | Institution | BoK version | Modules | Fictional example |", "|---|---|---|---|---|---|"]
+    from .programme import framework_coverage as coverage
+
+    fws = [f for f, fw in sorted(repo.frameworks.items()) if fw.get("outcomes")]
+    head = [repo.frameworks[f].get("short_name", f) for f in fws]
+    rows = ["| File | Programme | Institution | BoK version | Modules | Fictional example | " + " | ".join(head) + " |",
+            "|---|---|---|---|---|---|" + "---|" * len(fws)]
     for p in sorted(repo.programmes, key=lambda p: p["_path"].name):
+        cells = []
+        for f in fws:
+            met, total = coverage(repo, p, f)
+            cell = f"{met} of {total}"
+            cells.append(f"**{cell}**" if f in (p.get("accreditation_frameworks") or []) else cell)
         inst = repo.institution(p) or {}
         name = f'[{p.get("programme")}]({p["url"]})' if p.get("url") else p.get("programme")
         where = f'[{inst["name"]}]({inst["url"]})' if inst.get("url") else repo.institution_name(p)
         rows.append(f'| [{p["_path"].name}]({p["_path"].name}) | {name} | {where} | '
-                    f'{p.get("bok_version")} | {len(p.get("modules") or [])} | {"yes" if p.get("fictional") else "no"} |')
+                    f'{p.get("bok_version")} | {len(p.get("modules") or [])} | {"yes" if p.get("fictional") else "no"} | '
+                    + " | ".join(cells) + " |")
+    rows += ["", "Framework columns: outcomes assessed with primary evidence in compulsory modules, out of all outcomes. "
+                 "**Bold**: a framework the programme declares in `accreditation_frameworks`. "
+                 "Each programme's report has the full evidence matrix for every framework."]
     return "\n".join(rows)
 
 
