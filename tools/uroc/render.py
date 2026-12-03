@@ -24,6 +24,10 @@ MERMAID_JS = Path("node_modules/mermaid/dist/mermaid.min.js")
 FENCE_RE = re.compile(r"```mermaid\n(.*?)```", re.S)
 
 
+# Item links in the generated crosswalk coverage table (relative to mappings/crosswalks/README.md)
+CROSSWALK_ITEM_LINK = re.compile(r"\(\.\./\.\./bok/([A-Z]{2,4})/items/([A-Z]{2,4}-\d+\.\d+)\.yaml\)")
+
+
 def anchor(item_id: str) -> str:
     return item_id.lower().replace(".", "-")
 
@@ -114,7 +118,8 @@ def bok_markdown(repo: Repo, include_programmes: bool = True) -> str:
         "",
         "How many BoK items provide evidence for each outcome of the frameworks with crosswalks.",
         "",
-        gen.framework_coverage(repo).replace("### ", "### Framework: "),
+        CROSSWALK_ITEM_LINK.sub(lambda m: f"(#{anchor(m.group(2))})",
+                                gen.framework_coverage(repo).replace("### ", "### Framework: ")),
         "",
         "## Open labs",
         "",
@@ -257,6 +262,8 @@ def build_site_source(repo: Repo, out: Path) -> Path:
             stems = {p["_path"].stem for p in repo.programmes}
             text = re.sub(r"\]\(([a-z0-9-]+)\.yaml\)",
                           lambda m: f"](report-{m.group(1)}.md)" if m.group(1) in stems else m.group(0), text)
+        if sub == "crosswalks":
+            text = CROSSWALK_ITEM_LINK.sub(lambda m: f"(../bok/{m.group(1)}.md#{anchor(m.group(2))})", text)
         (out / "mappings" / f"{sub}.md").write_text(text, encoding="utf-8")
     for p in repo.programmes:
         (out / "mappings" / f"report-{p['_path'].stem}.md").write_text(markdown_report(repo, p), encoding="utf-8")

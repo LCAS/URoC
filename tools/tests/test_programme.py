@@ -79,3 +79,15 @@ def test_site_cross_ka_requires_link_to_other_pages(tmp_path):
     page = (out / "bok" / "AIE.md").read_text()
     assert "[SWE-1.1](SWE.md#swe-1-1)" in page
     assert "[AIE-1.1](#aie-1-1)" in page
+
+
+def test_crosswalk_coverage_links_items_in_repo_and_site(tmp_path):
+    from uroc.generate import framework_coverage
+    from uroc.render import build_site_source
+
+    repo = load_repo(ROOT)
+    assert "[SYS-4.1](../../bok/SYS/items/SYS-4.1.yaml)" in framework_coverage(repo)
+    out = build_site_source(repo, tmp_path / "site")
+    page = (out / "mappings" / "crosswalks.md").read_text()
+    assert "[SYS-4.1](../bok/SYS.md#sys-4-1)" in page
+    assert ".yaml)" not in page.split("Coverage of each framework")[-1]

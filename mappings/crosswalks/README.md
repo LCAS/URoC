@@ -30,24 +30,24 @@ SWE-3.2,C12,primary,Testing is systematic practical investigation of software be
 
 | Outcome | Title | Primary | Supporting |
 |---|---|---|---|
-| C1 | Apply mathematics, science and engineering principles to complex problems | 2 | - |
-| C2 | Formulate and analyse complex problems to reach substantiated conclusions | 1 | 3 |
-| C3 | Select and apply computational and analytical techniques; recognise their limitations | 2 | 1 |
-| C4 | Select and evaluate technical literature and other sources | 1 | 1 |
-| C5 | Design solutions for complex problems that meet a combination of needs | 1 | 3 |
-| C6 | Apply an integrated or systems approach to complex problems | 2 | 1 |
-| C7 | Evaluate environmental and societal impact; minimise adverse impacts | 1 | 1 |
-| C8 | Identify and analyse ethical concerns; make reasoned ethical choices | 1 | 2 |
-| C9 | Use a risk management process to identify, evaluate and mitigate risks | 1 | 1 |
-| C10 | Adopt a holistic and proportionate approach to mitigating security risks | 1 | - |
-| C11 | Adopt an inclusive approach to engineering practice | 1 | - |
-| C12 | Use practical laboratory and workshop skills to investigate complex problems | 2 | 2 |
-| C13 | Select and apply materials, equipment, technologies and processes; recognise limitations | 1 | 1 |
-| C14 | Discuss quality management systems and continuous improvement | 1 | 3 |
-| C15 | Apply engineering management principles, commercial context and legal matters | 2 | 1 |
-| C16 | Function effectively as an individual and as a member or leader of a team | 1 | 2 |
-| C17 | Communicate effectively with technical and non-technical audiences | 1 | 1 |
-| C18 | Plan and record self-learning and development | 1 | - |
+| C1 | Apply mathematics, science and engineering principles to complex problems | [EST-1.1](../../bok/EST/items/EST-1.1.yaml), [KIN-1.1](../../bok/KIN/items/KIN-1.1.yaml) | - |
+| C2 | Formulate and analyse complex problems to reach substantiated conclusions | [SWE-4.1](../../bok/SWE/items/SWE-4.1.yaml) | [EST-1.1](../../bok/EST/items/EST-1.1.yaml), [OPS-1.1](../../bok/OPS/items/OPS-1.1.yaml), [SIM-2.3](../../bok/SIM/items/SIM-2.3.yaml) |
+| C3 | Select and apply computational and analytical techniques; recognise their limitations | [AIE-1.3](../../bok/AIE/items/AIE-1.3.yaml), [SIM-1.1](../../bok/SIM/items/SIM-1.1.yaml) | [AIE-1.1](../../bok/AIE/items/AIE-1.1.yaml) |
+| C4 | Select and evaluate technical literature and other sources | [PRO-2.2](../../bok/PRO/items/PRO-2.2.yaml) | [AIE-1.3](../../bok/AIE/items/AIE-1.3.yaml) |
+| C5 | Design solutions for complex problems that meet a combination of needs | [SYS-1.1](../../bok/SYS/items/SYS-1.1.yaml) | [HW-1.1](../../bok/HW/items/HW-1.1.yaml), [PRO-1.2](../../bok/PRO/items/PRO-1.2.yaml), [SYS-2.1](../../bok/SYS/items/SYS-2.1.yaml) |
+| C6 | Apply an integrated or systems approach to complex problems | [PLAN-1.1](../../bok/PLAN/items/PLAN-1.1.yaml), [SYS-2.1](../../bok/SYS/items/SYS-2.1.yaml) | [SYS-1.1](../../bok/SYS/items/SYS-1.1.yaml) |
+| C7 | Evaluate environmental and societal impact; minimise adverse impacts | [PRO-1.2](../../bok/PRO/items/PRO-1.2.yaml) | [PRO-1.1](../../bok/PRO/items/PRO-1.1.yaml) |
+| C8 | Identify and analyse ethical concerns; make reasoned ethical choices | [PRO-1.1](../../bok/PRO/items/PRO-1.1.yaml) | [AIE-1.3](../../bok/AIE/items/AIE-1.3.yaml), [PRO-1.3](../../bok/PRO/items/PRO-1.3.yaml) |
+| C9 | Use a risk management process to identify, evaluate and mitigate risks | [SYS-4.1](../../bok/SYS/items/SYS-4.1.yaml) | [PRO-3.2](../../bok/PRO/items/PRO-3.2.yaml) |
+| C10 | Adopt a holistic and proportionate approach to mitigating security risks | [SYS-4.1](../../bok/SYS/items/SYS-4.1.yaml) | - |
+| C11 | Adopt an inclusive approach to engineering practice | [PRO-1.3](../../bok/PRO/items/PRO-1.3.yaml) | - |
+| C12 | Use practical laboratory and workshop skills to investigate complex problems | [OPS-1.1](../../bok/OPS/items/OPS-1.1.yaml), [SIM-2.3](../../bok/SIM/items/SIM-2.3.yaml) | [HW-1.1](../../bok/HW/items/HW-1.1.yaml), [SWE-3.2](../../bok/SWE/items/SWE-3.2.yaml) |
+| C13 | Select and apply materials, equipment, technologies and processes; recognise limitations | [HW-1.1](../../bok/HW/items/HW-1.1.yaml) | [SWE-2.1](../../bok/SWE/items/SWE-2.1.yaml) |
+| C14 | Discuss quality management systems and continuous improvement | [PRO-3.3](../../bok/PRO/items/PRO-3.3.yaml) | [OPS-1.1](../../bok/OPS/items/OPS-1.1.yaml), [SWE-1.1](../../bok/SWE/items/SWE-1.1.yaml), [SWE-3.2](../../bok/SWE/items/SWE-3.2.yaml) |
+| C15 | Apply engineering management principles, commercial context and legal matters | [PRO-3.1](../../bok/PRO/items/PRO-3.1.yaml), [PRO-3.2](../../bok/PRO/items/PRO-3.2.yaml) | [PRO-1.1](../../bok/PRO/items/PRO-1.1.yaml) |
+| C16 | Function effectively as an individual and as a member or leader of a team | [SWE-1.1](../../bok/SWE/items/SWE-1.1.yaml) | [PRO-3.1](../../bok/PRO/items/PRO-3.1.yaml), [SWE-4.1](../../bok/SWE/items/SWE-4.1.yaml) |
+| C17 | Communicate effectively with technical and non-technical audiences | [PRO-2.1](../../bok/PRO/items/PRO-2.1.yaml) | [OPS-1.1](../../bok/OPS/items/OPS-1.1.yaml) |
+| C18 | Plan and record self-learning and development | [PRO-2.3](../../bok/PRO/items/PRO-2.3.yaml) | - |
 
 Outcomes with no mapped BoK item: none.
 
@@ -55,23 +55,23 @@ Outcomes with no mapped BoK item: none.
 
 | Outcome | Title | Primary | Supporting |
 |---|---|---|---|
-| AI | Artificial Intelligence | 2 | - |
+| AI | Artificial Intelligence | [EST-1.1](../../bok/EST/items/EST-1.1.yaml), [PLAN-1.1](../../bok/PLAN/items/PLAN-1.1.yaml) | - |
 | AL | Algorithmic Foundations | - | - |
 | AR | Architecture and Organization | - | - |
 | DM | Data Management | - | - |
 | FPL | Foundations of Programming Languages | - | - |
 | GIT | Graphics and Interactive Techniques | - | - |
 | HCI | Human-Computer Interaction | - | - |
-| MSF | Mathematical and Statistical Foundations | 1 | - |
+| MSF | Mathematical and Statistical Foundations | [KIN-1.1](../../bok/KIN/items/KIN-1.1.yaml) | - |
 | NC | Networking and Communication | - | - |
 | OS | Operating Systems | - | - |
-| PDC | Parallel and Distributed Computing | - | 1 |
+| PDC | Parallel and Distributed Computing | - | [SYS-2.1](../../bok/SYS/items/SYS-2.1.yaml) |
 | SDF | Software Development Fundamentals | - | - |
-| SE | Software Engineering | 7 | - |
-| SEC | Security | - | 1 |
-| SEP | Society, Ethics and Professionalism | 1 | 1 |
+| SE | Software Engineering | [AIE-1.1](../../bok/AIE/items/AIE-1.1.yaml), [AIE-1.3](../../bok/AIE/items/AIE-1.3.yaml), [SWE-1.1](../../bok/SWE/items/SWE-1.1.yaml), [SWE-2.1](../../bok/SWE/items/SWE-2.1.yaml), [SWE-3.2](../../bok/SWE/items/SWE-3.2.yaml), [SWE-4.1](../../bok/SWE/items/SWE-4.1.yaml), [SYS-2.1](../../bok/SYS/items/SYS-2.1.yaml) | - |
+| SEC | Security | - | [SYS-4.1](../../bok/SYS/items/SYS-4.1.yaml) |
+| SEP | Society, Ethics and Professionalism | [PRO-1.1](../../bok/PRO/items/PRO-1.1.yaml) | [AIE-1.3](../../bok/AIE/items/AIE-1.3.yaml) |
 | SF | Systems Fundamentals | - | - |
-| SPD | Specialized Platform Development | 1 | - |
+| SPD | Specialized Platform Development | [SIM-1.1](../../bok/SIM/items/SIM-1.1.yaml) | - |
 
 Outcomes with no mapped BoK item: AL, AR, DM, FPL, GIT, HCI, NC, OS, SDF, SF.
 
